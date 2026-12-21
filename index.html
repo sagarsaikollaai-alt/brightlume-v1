@@ -322,7 +322,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <a class="logo" href="#top" aria-label="Brightlume home"><svg class="mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blh"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blh)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg><span class="t">Brightlume</span></a>
     <nav aria-label="Main"><a href="#automations">Automations</a><a href="#voice">Voice AI</a><a href="#services">Services</a><a href="#engage">Pricing</a></nav>
     <a class="news" href="#engage"><b>NEW</b>Founding client spots open ›</a>
-    <a class="btn w" href="#contact">Book a demo</a>
+    <a class="btn w" href="#contact" data-book>Book a demo</a>
   </div>
 </header>
 
@@ -534,7 +534,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
         <a class="btn p" href="#contact">START A PILOT</a></div>
       <div class="offer rv"><h3>Growth autopilot</h3><div class="price">Monthly</div><p>AI automations, ads, pages and content, run together.</p>
         <ul><li>Multiple AI automations &amp; workflows</li><li>Paid ads &amp; landing pages</li><li>AI content: SEO, LinkedIn, video</li><li>Live dashboard &amp; weekly strategy call</li></ul>
-        <a class="btn o" href="#contact">Book a growth call</a></div>
+        <a class="btn o" href="#contact" data-book>Book a growth call</a></div>
     </div>
     <div class="founding rv"><div><b>Founding client programme</b><p>A small number of founding clients get a reduced rate. In return: honest feedback and, if results are good, permission to publish them as a case study.</p></div><a class="btn p" href="#contact">APPLY</a></div>
   </div>
@@ -575,6 +575,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
       <label>Business type<select id="f-industry" name="industry"><option>B2B services</option><option>Clinic / healthcare</option><option>Real estate</option><option>E-commerce</option><option>Education</option><option>Local services</option><option>SaaS / tech</option><option>Other</option></select></label>
       <label class="full">What would you like to automate?<textarea id="f-msg" name="message" rows="3" placeholder="For example: we miss WhatsApp enquiries at night"></textarea></label>
+      <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button></div>
       <div id="done" role="status"></div>
     </form>
@@ -756,14 +757,35 @@ document.querySelectorAll('#faqlist details').forEach(d => {
   });
 });
 
-/* audit form */
-$('audit').addEventListener('submit', e => {
-  e.preventDefault(); const v = id => $(id).value.trim(), done = $('done'); done.style.display = 'block';
+/* audit form: delivered by FormSubmit (free, no account). The first submission
+   sends a one-time activation email to LEAD_INBOX; click it and the form is live. */
+const LEAD_INBOX = 'growth@brightlume.agency';
+const BOOKING_URL = ''; // paste your Calendly or Cal.com link here, e.g. 'https://calendly.com/you/15min'
+if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+$('audit').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, v = id => $(id).value.trim(), done = $('done'), btn = form.querySelector('button[type=submit]');
+  done.style.display = 'block';
+  if ($('f-hp').value) return; // spam bot filled the hidden field
   const miss = ['f-name', 'f-email', 'f-company', 'f-site'].filter(id => !v(id));
   if (miss.length) { $(miss[0]).focus(); done.textContent = 'Please fill in the fields marked *.'; return; }
-  const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nCompany: ${v('f-company')}\nWebsite: ${v('f-site')}\nPhone: ${v('f-phone')}\nBusiness type: ${v('f-industry')}\n\n${v('f-msg')}`;
-  done.textContent = 'Your email app should open with your request filled in. If it doesn\'t, please email growth@brightlume.agency.';
-  location.href = 'mailto:growth@brightlume.agency?subject=' + encodeURIComponent('AI audit request: ' + v('f-company')) + '&body=' + encodeURIComponent(body);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) { $('f-email').focus(); done.textContent = 'Please check your email address.'; return; }
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'SENDING…'; done.textContent = 'Sending your request…';
+  const data = { name: v('f-name'), email: v('f-email'), company: v('f-company'), website: v('f-site'), phone: v('f-phone'), business_type: v('f-industry'), message: v('f-msg'),
+    _subject: 'AI audit request: ' + v('f-company'), _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
+  const first = data.name.split(' ')[0];
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + LEAD_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+    form.reset();
+    done.textContent = `Thanks, ${first}! Your request is in. We'll send your audit within two business days.`;
+    if (BOOKING_URL) { const a = document.createElement('a'); a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Want to talk sooner? Pick a call time →'; a.style.fontWeight = '600'; done.appendChild(a); }
+  } catch (err) {
+    done.textContent = "Sorry, that didn't go through. Please email us at ";
+    const a = document.createElement('a'); a.href = 'mailto:' + LEAD_INBOX + '?subject=' + encodeURIComponent('AI audit request: ' + data.company); a.textContent = LEAD_INBOX; a.style.fontWeight = '600'; done.appendChild(a);
+    done.appendChild(document.createTextNode(' and we will reply within one business day.'));
+  } finally { btn.disabled = false; btn.textContent = label; }
 });
 
 /* chat assistant */
