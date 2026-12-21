@@ -760,7 +760,7 @@ document.querySelectorAll('#faqlist details').forEach(d => {
 /* audit form: delivered by FormSubmit (free, no account). The first submission
    sends a one-time activation email to LEAD_INBOX; click it and the form is live. */
 const LEAD_INBOX = 'growth@brightlume.agency';
-const BOOKING_URL = ''; // paste your Calendly or Cal.com link here, e.g. 'https://calendly.com/you/15min'
+const BOOKING_URL = 'https://calendar.app.google/woJK4RyA2WthFBVm6'; // Google Calendar booking page
 if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
 $('audit').addEventListener('submit', async e => {
   e.preventDefault();
