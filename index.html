@@ -561,8 +561,8 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <p class="lede">No monthly fee. Pay once for setup, then recharge credits when you need them. Need something different? <a href="#custom">Build a custom plan</a>.</p></div>
     <div class="setups rv">
       <div><h3>One-time setup</h3><p>Paid once per location, in US dollars. We build it, connect your phone or chat, test it with you and put it live.</p></div>
-      <div><b>$199</b><p>AI calls or AI chat</p></div>
-      <div><b>$399</b><p>AI calls and AI chat together</p></div>
+      <div><b>$299</b><p>AI calls or AI chat</p></div>
+      <div><b>$449</b><p>AI calls and AI chat together</p></div>
     </div>
     <div class="offers">
       <div class="offer rv"><h3>100 credits</h3><div class="price">$39</div><div class="setup">$0.39 per credit</div><p>For a quiet month, or a top-up when you run low.</p>
@@ -859,7 +859,7 @@ $('audit').addEventListener('submit', async e => {
 });
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
-const creditMail = (n, price, chats) => [n + ' credits', 'I would like to start with ' + n + ' credits.\n\nRecharge: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)\nOne-time setup per location: $199 for calls or chat, $399 for both\n\nI need (calls, chat or both):'];
+const creditMail = (n, price, chats) => [n + ' credits', 'I would like to start with ' + n + ' credits.\n\nRecharge: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)\nOne-time setup per location: $299 for calls or chat, $449 for both\n\nI need (calls, chat or both):'];
 const PLAN_MAIL = { c100: creditMail(100, 39, '300'), c300: creditMail(300, 99, '900'), c800: creditMail(800, 239, '2,400') };
 const ABOUT = '\n\nMy name:\nCompany:\nWebsite:\nPhone / WhatsApp:\n';
 const mailLinks = (subject, text) => {
@@ -892,7 +892,7 @@ customPlan();
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'There is no monthly fee. You pay once for setup, then recharge credits when you need them.\n\nSetup, per location: $199 for calls or chat, $399 for both\n\nCredits:\n• 100 for $39\n• 300 for $99\n• 800 for $239\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'There is no monthly fee. You pay once for setup, then recharge credits when you need them.\n\nSetup, per location: $299 for calls or chat, $449 for both\n\nCredits:\n• 100 for $39\n• 300 for $99\n• 800 for $239\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
   [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled and the credits used.', ['Pricing', 'Book free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answer questions from your approved info, book appointments and transfer to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualify the lead and book them onto your calendar.', ['Voice receptionist', 'Pricing']],
