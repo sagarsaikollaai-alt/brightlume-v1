@@ -248,6 +248,39 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .offer.main{box-shadow:0 0 0 1.5px var(--acc),0 34px 70px -34px rgba(47,107,255,.5)}
 .offer.main .price{color:var(--acc)}
 .pop{position:absolute;top:-13px;left:34px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:6px 13px;border-radius:999px;background:var(--acc);color:#fff}
+.offer .setup{font-size:15px;font-weight:500;color:var(--ink);margin:0 0 12px}
+.setups{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);margin-top:52px;border-radius:24px;background:var(--bg2);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.setups>div{padding:30px 34px}.setups>div+div{box-shadow:-1px 0 0 var(--line)}
+.setups h3{margin-bottom:8px}.setups p{margin:0;color:var(--mute);font-size:15.5px}
+.setups b{display:block;font:300 38px/1 Outfit,sans-serif;letter-spacing:-.03em;margin-bottom:10px}
+.setups+.offers{margin-top:18px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.rules>div{padding:34px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15.5px;color:var(--mute)}.rules li::marker{color:var(--acc)}.rules li b{font-weight:500;color:var(--ink)}
+@media(max-width:860px){.setups,.rules{grid-template-columns:minmax(0,1fr)}.setups>div+div{box-shadow:0 -1px 0 var(--line)}}
+@media(max-width:560px){.setups>div,.rules>div{padding:26px 22px}}
+.mailhelp{margin:16px auto 0;text-align:center;font-size:15px;color:var(--mute);max-width:none}.mailhelp a,.cust .alt2 a{font-weight:500;color:var(--acc2)}
+.cust{margin-top:18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);overflow:hidden}
+.cust .pick{padding:34px}.cust .pick>p{color:var(--mute);margin-bottom:26px}
+.cust fieldset{border:0;padding:0;margin:0 0 24px}.cust legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:9px 17px;border-radius:999px;font-size:15px;line-height:1.3;box-shadow:inset 0 0 0 1px var(--line2);transition:background .25s,color .25s,box-shadow .25s}
+.chips label:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
+.chips input:checked+span{background:var(--acc);color:#fff;box-shadow:none}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.cust .flds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cust .flds label{display:grid;gap:7px;font-size:14px;font-weight:500;color:var(--mute)}.cust .flds .full{grid-column:1/-1}
+.cust .sum{padding:34px;background:var(--bg2);box-shadow:-1px 0 0 var(--line);display:flex;flex-direction:column}
+.cust .sum h4{margin:0 0 14px;font-size:18px;font-weight:500}
+.cust .sum ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:15.5px}
+.cust .sum li.none{color:var(--mute)}
+.cust .cost{margin-top:auto;padding-top:18px;border-top:1px solid var(--line2);font-size:15px;color:var(--mute)}
+.cust .sum .btn{width:100%}.cust .alt2{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
+.cust .msg{min-height:22px;margin:10px 0 0;font-size:14.5px;color:var(--ink)}
+@media(max-width:860px){.cust{grid-template-columns:minmax(0,1fr)}.cust .sum{box-shadow:0 -1px 0 var(--line)}}
+@media(max-width:560px){.cust .pick,.cust .sum{padding:26px 22px}.cust .flds{grid-template-columns:minmax(0,1fr)}}
 .founding{position:relative;overflow:hidden;margin-top:18px;padding:26px 30px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 .founding::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(47,107,255,.06) 50%,transparent 60%);transform:translateX(-100%);animation:shim 6s ease-in-out infinite}
 @keyframes shim{60%,100%{transform:translateX(100%)}}
@@ -365,7 +398,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <div class="stats">
         <div><b>&lt;60s</b><span>First reply</span></div>
         <div><b>24/7</b><span>Always on</span></div>
-        <div><b>$149</b><span>Per month, to start</span></div>
+        <div><b>$39</b><span>Smallest recharge</span></div>
       </div>
     </div>
   </div>
@@ -525,19 +558,53 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
   <div class="wrap">
     <div class="head c rv"><div class="pill">Pricing</div>
     <h2>Start small. <span class="lt">Scale what works.</span></h2>
-    <p class="lede">Monthly plans, priced per location in US dollars. Extra call minutes are $0.30 each. Ads, landing pages, content and custom workflows are quoted after the free audit.</p></div>
-    <div class="offers">
-      <div class="offer rv"><h3>AI audit</h3><div class="price">Free</div><p>A written review of where customers slip away, and what to automate first.</p>
-        <ul><li>Reply-speed test on your channels</li><li>Workflow &amp; tool map</li><li>Ads and landing page review</li><li>Three priority automations</li></ul>
-        <a class="btn o" href="#contact">Request the audit</a></div>
-      <div class="offer main rv"><span class="pop">Best place to start</span><h3>Starter</h3><div class="price">$149<small>/ month</small></div><p>Catch the calls and website enquiries you miss when the team is busy or closed.</p>
-        <ul><li>AI answers after-hours and overflow calls</li><li>300 call minutes a month included</li><li>AI chat on your website</li><li>Monthly report</li><li>Month to month, 30 days' notice</li></ul>
-        <a class="btn p" href="#contact">GET STARTED</a></div>
-      <div class="offer rv"><h3>Growth</h3><div class="price">$299<small>/ month</small></div><p>Every call answered day and night, and your Google profile looked after.</p>
-        <ul><li>Everything in Starter</li><li>AI answers calls 24/7</li><li>800 call minutes a month included</li><li>Google profile &amp; review replies</li><li>3+ locations: $249 each per month</li></ul>
-        <a class="btn o" href="#contact" data-book>Book a growth call</a></div>
+    <p class="lede">No monthly fee. Pay once for setup, then recharge credits when you need them. Need something different? <a href="#custom">Build a custom plan</a>.</p></div>
+    <div class="setups rv">
+      <div><h3>One-time setup</h3><p>Paid once per location, in US dollars. We build it, connect your phone or chat, test it with you and put it live.</p></div>
+      <div><b>$199</b><p>AI calls or AI chat</p></div>
+      <div><b>$399</b><p>AI calls and AI chat together</p></div>
     </div>
-    <div class="founding rv"><div><b>Founding client programme</b><p>A small number of founding clients get a reduced rate. In return: honest feedback and, if results are good, permission to publish them as a case study.</p></div><a class="btn p" href="#contact">APPLY</a></div>
+    <div class="offers">
+      <div class="offer rv"><h3>100 credits</h3><div class="price">$39</div><div class="setup">$0.39 per credit</div><p>For a quiet month, or a top-up when you run low.</p>
+        <ul><li>100 call minutes (about 40 calls)</li><li>Or 300 chats</li><li>Or a mix: 70 minutes and 90 chats</li><li>Valid for 90 days</li></ul>
+        <a class="btn o" href="mailto:growth@brightlume.agency?subject=100%20credits" data-mail="c100">Choose 100 credits</a></div>
+      <div class="offer main rv"><h3>300 credits</h3><div class="price">$99</div><div class="setup">$0.33 per credit</div><p>For missed calls, after-hours calls and website enquiries.</p>
+        <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li><li>Valid for 90 days</li></ul>
+        <a class="btn p" href="mailto:growth@brightlume.agency?subject=300%20credits" data-mail="c300">Choose 300 credits</a></div>
+      <div class="offer rv"><h3>800 credits</h3><div class="price">$239</div><div class="setup">$0.30 per credit</div><p>For businesses that want calls and chats answered day and night.</p>
+        <ul><li>800 call minutes (about 320 calls)</li><li>Or 2,400 chats</li><li>Or a mix: 600 minutes and 600 chats</li><li>Valid for 90 days</li></ul>
+        <a class="btn o" href="mailto:growth@brightlume.agency?subject=800%20credits" data-mail="c800">Choose 800 credits</a></div>
+    </div>
+    <p class="mailhelp" id="mailhelp" role="status" hidden></p>
+    <div class="rules">
+      <div class="rv"><h3>How credits work</h3>
+        <ul><li><b>1 credit = 1 call minute or 3 chats.</b> A chat is up to 10 messages. Call counts assume 2.5 minutes a call.</li><li><b>No charge</b> for spam, or for calls under 15 seconds.</li><li><b>We warn you</b> when 80% of your credits are used.</li><li><b>You decide when to recharge.</b> We never charge you without your yes.</li><li><b>If our system fails,</b> we give those credits back.</li><li><b>WhatsApp fees are separate.</b> Meta bills its own message fees to your account.</li></ul></div>
+      <div class="rv"><h3>We run it for you</h3>
+        <ul><li><b>A real person looks after your account.</b> You always know who to message.</li><li><b>We do the work:</b> setup, checks, fixes and changes. There is no software for you to learn.</li><li><b>A weekly update</b> shows the calls and chats handled, the credits used and what we improved.</li><li><b>You can check everything.</b> Ask to see any call or chat, and the credits it used.</li></ul></div>
+    </div>
+    <div class="cust rv" id="custom">
+      <div class="pick">
+        <h3>Custom plan</h3>
+        <p>Pick what you need. Your choices go into an email to us, and we reply with a fixed price.</p>
+        <fieldset><legend>Calls and messages</legend><div class="chips"><label><input type="checkbox" value="AI call answering"><span>AI call answering</span></label><label><input type="checkbox" value="Website chat"><span>Website chat</span></label><label><input type="checkbox" value="WhatsApp chat"><span>WhatsApp chat</span></label><label><input type="checkbox" value="Instagram and SMS replies"><span>Instagram and SMS replies</span></label><label><input type="checkbox" value="Lead follow-up"><span>Lead follow-up</span></label></div></fieldset>
+        <fieldset><legend>Systems</legend><div class="chips"><label><input type="checkbox" value="CRM and calendar setup"><span>CRM and calendar setup</span></label><label><input type="checkbox" value="Custom workflow"><span>Custom workflow</span></label><label><input type="checkbox" value="Reporting dashboard"><span>Reporting dashboard</span></label></div></fieldset>
+        <fieldset><legend>Marketing</legend><div class="chips"><label><input type="checkbox" value="Google profile and reviews"><span>Google profile and reviews</span></label><label><input type="checkbox" value="Paid ads"><span>Paid ads</span></label><label><input type="checkbox" value="Landing pages"><span>Landing pages</span></label><label><input type="checkbox" value="SEO content"><span>SEO content</span></label><label><input type="checkbox" value="LinkedIn content"><span>LinkedIn content</span></label><label><input type="checkbox" value="Short videos"><span>Short videos</span></label></div></fieldset>
+        <div class="flds">
+          <label>Number of locations<input id="c-loc" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
+          <label>Calls per month<select id="c-calls"><option>Not sure</option><option>Under 100</option><option>100 to 300</option><option>300 to 1,000</option><option>Over 1,000</option></select></label>
+          <label class="full">Anything else we should know?<textarea id="c-note" rows="3" maxlength="400" placeholder="For example: we need replies in English and Arabic"></textarea></label>
+        </div>
+      </div>
+      <div class="sum">
+        <h4>Your plan</h4>
+        <ul id="c-list" aria-live="polite"><li class="none">Nothing picked yet</li></ul>
+        <div class="cost">We quote the price and one-time setup by email. No charge until you agree.</div>
+        <a class="btn p" id="c-send" style="margin-top:18px" href="mailto:growth@brightlume.agency?subject=Custom%20plan">EMAIL MY PLAN</a>
+        <p class="msg" id="c-msg" role="status"></p>
+        <p class="alt2">No email app? <a id="c-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Open in Gmail</a>, or use the <a href="#contact">contact form</a>.</p>
+      </div>
+    </div>
+    <div class="founding rv"><div><b>Founding client programme</b><p>We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish them as a case study.</p></div><a class="btn p" href="#contact">APPLY</a></div>
   </div>
 </section>
 
@@ -548,6 +615,8 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <details><summary>Will customers know they're talking to AI?<i></i></summary><div class="ans"><p>Yes, and we recommend it. Our AI assistants sound natural and helpful, introduce themselves honestly, and pass the conversation to a person whenever the customer asks or the AI isn't sure.</p></div></details>
       <details><summary>What if the AI says something wrong?<i></i></summary><div class="ans"><p>The AI only answers from information you approve, follows rules we set together, and hands over when unsure. You can read every conversation, and we review them weekly.</p></div></details>
       <details><summary>Do you work with B2C businesses or only B2B?<i></i></summary><div class="ans"><p>Both. B2B teams use us for lead qualification and sales follow-up. B2C businesses like clinics, salons, real estate, education and online stores use us for bookings, support and re-engagement.</p></div></details>
+      <details><summary>Do I have to run anything myself?<i></i></summary><div class="ans"><p>No. A real person from Brightlume sets it up, checks it, fixes problems and makes changes for you. You get a weekly update showing the calls and chats handled and the credits used.</p></div></details>
+      <details><summary>What happens when my credits run out?<i></i></summary><div class="ans"><p>We warn you when 80% are used. If you don't recharge, the AI stops answering until you do. We never charge you without your yes. Credits last 90 days from the day you buy them.</p></div></details>
       <details><summary>Can I see case studies?<i></i></summary><div class="ans"><p>We're a young agency and we don't publish numbers we can't back up. On a call we'll show you how we'd build your workflow, and our founding clients' results will appear here as they come in.</p></div></details>
       <details><summary>Do you make cold AI calls?<i></i></summary><div class="ans"><p>No. Our AI voice receptionist answers inbound calls and call back people who asked to be contacted, in line with calling rules in the US, UK and UAE.</p></div></details>
       <details><summary>Who owns the accounts and data?<i></i></summary><div class="ans"><p>You do. Ad accounts, CRM, automations and conversation data are set up in your name. If we stop working together, everything stays with you.</p></div></details>
@@ -789,10 +858,42 @@ $('audit').addEventListener('submit', async e => {
   } finally { btn.disabled = false; btn.textContent = label; }
 });
 
+/* plan emails: buttons open the visitor's own email with the details filled in */
+const creditMail = (n, price, chats) => [n + ' credits', 'I would like to start with ' + n + ' credits.\n\nRecharge: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)\nOne-time setup per location: $199 for calls or chat, $399 for both\n\nI need (calls, chat or both):'];
+const PLAN_MAIL = { c100: creditMail(100, 39, '300'), c300: creditMail(300, 99, '900'), c800: creditMail(800, 239, '2,400') };
+const ABOUT = '\n\nMy name:\nCompany:\nWebsite:\nPhone / WhatsApp:\n';
+const mailLinks = (subject, text) => {
+  const su = encodeURIComponent(subject), body = encodeURIComponent(('Hi Brightlume,\n\n' + text).replace(/\n/g, '\r\n'));
+  return { app: 'mailto:' + LEAD_INBOX + '?subject=' + su + '&body=' + body, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LEAD_INBOX) + '&su=' + su + '&body=' + body };
+};
+document.querySelectorAll('[data-mail]').forEach(a => {
+  const [subject, text] = PLAN_MAIL[a.dataset.mail], l = mailLinks(subject + ' enquiry', text + '\nNumber of locations:' + ABOUT);
+  a.href = l.app;
+  a.addEventListener('click', () => {
+    const h = $('mailhelp'); h.hidden = false; h.textContent = subject + ': your email app should open now. If it doesn\'t, ';
+    const g = document.createElement('a'); g.href = l.gmail; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'open it in Gmail'; h.append(g, '.');
+  });
+});
+const picks = [...document.querySelectorAll('#custom input[type=checkbox]')];
+const customPlan = () => {
+  const on = picks.filter(c => c.checked).map(c => c.value), note = $('c-note').value.trim(), loc = Math.max(1, parseInt($('c-loc').value, 10) || 1);
+  $('c-list').replaceChildren(...(on.length ? on : ['Nothing picked yet']).map(t => { const li = document.createElement('li'); li.textContent = t; if (!on.length) li.className = 'none'; return li; }));
+  const l = mailLinks('Custom plan enquiry', 'I would like a quote for a custom plan.\n\nWhat I need:\n' + (on.length ? on.map(t => '- ' + t).join('\n') : '- See notes') + '\n\nNumber of locations: ' + loc + '\nCalls per month: ' + $('c-calls').value + (note ? '\nNotes: ' + note : '') + ABOUT);
+  $('c-send').href = l.app; $('c-gmail').href = l.gmail;
+  return on.length > 0 || note !== '';
+};
+$('custom').addEventListener('input', () => { customPlan(); $('c-msg').textContent = ''; });
+['c-send', 'c-gmail'].forEach(id => $(id).addEventListener('click', e => {
+  if (customPlan()) { $('c-msg').textContent = id === 'c-send' ? 'Your email app should open now.' : ''; return; }
+  e.preventDefault(); $('c-msg').textContent = 'Pick at least one option, or add a note.'; picks[0].focus();
+}));
+customPlan();
+
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget/i, 'Every project starts with a free AI audit. After that, plans are per location, month to month:\n• Starter, $149/month: after-hours and overflow calls (300 minutes), website chat and a monthly report\n• Growth, $299/month: 24/7 calls (800 minutes), plus Google profile and review replies. $249 each for 3+ locations\nExtra call minutes are $0.30. Ads, pages, content and custom workflows are quoted separately. Founding clients get a reduced rate.', ['Book free audit', 'What do you automate?']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'There is no monthly fee. You pay once for setup, then recharge credits when you need them.\n\nSetup, per location: $199 for calls or chat, $399 for both\n\nCredits:\n• 100 for $39\n• 300 for $99\n• 800 for $239\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
+  [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled and the credits used.', ['Pricing', 'Book free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answer questions from your approved info, book appointments and transfer to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualify the lead and book them onto your calendar.', ['Voice receptionist', 'Pricing']],
   [/automat|what do you|service|offer|do you do/i, 'We build:\n• AI chat & WhatsApp automation\n• AI voice receptionist\n• Workflow automation (n8n, Make, Zapier)\n• AI CRM & follow-up\n• AI-powered ads, landing pages and content\n• Reporting dashboards', ['Pricing', 'Who do you work with?']],
@@ -800,7 +901,7 @@ const KB = [
   [/who|industr|b2b|b2c|clinic|real estate|commerce|store|business/i, 'Both B2B and B2C. Clinics, real estate, e-commerce, education, salons and fitness on the B2C side; agencies, SaaS, industrial and professional services on the B2B side.', ['What do you automate?', 'Book free audit']],
   [/where|india|located|based|time ?zone|hours/i, 'We\'re based in Hyderabad, India, and work around your business hours in the US, UK or UAE. We reply within one business day.', ['Book free audit']],
   [/case|result|proof|example|client/i, 'We\'re a young agency, so we don\'t publish numbers we can\'t back up. Our founding clients\' results will be published as they come in, and on a call we\'ll show you exactly how we\'d build your workflow.', ['Founding clients', 'Book free audit']],
-  [/found/i, 'Founding clients get a reduced rate. In return we ask for honest feedback and, if results are good, permission to publish a case study.', ['Book free audit']],
+  [/found/i, 'We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish a case study.', ['Book free audit']],
   [/safe|wrong|mistake|data|privacy|own/i, 'The AI only answers from information you approve, hands over when unsure, and every conversation is visible to you. All accounts and data stay in your name.', ['Pricing', 'Book free audit']],
   [/\b(hi|hello|hey)\b|good (morning|evening|afternoon)/i, 'Hello! What would you like to automate: lead replies, bookings, support or follow-ups?', ['What do you automate?', 'Pricing', 'Voice receptionist']]
 ];
