@@ -239,6 +239,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .offer{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .offer:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line2),var(--sh2)}
 .offer .price{font:300 46px/1 Outfit,sans-serif;letter-spacing:-.04em;margin:12px 0 12px}
+.offer .price small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--mute);margin-left:8px}
 .offer p{color:var(--mute)}
 .offer ul{list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:11px;font-size:15.5px}
 .offer li{position:relative;padding-left:28px}
@@ -364,7 +365,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <div class="stats">
         <div><b>&lt;60s</b><span>First reply</span></div>
         <div><b>24/7</b><span>Always on</span></div>
-        <div><b>90 days</b><span>Pilot, then decide</span></div>
+        <div><b>$149</b><span>Per month, to start</span></div>
       </div>
     </div>
   </div>
@@ -524,16 +525,16 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
   <div class="wrap">
     <div class="head c rv"><div class="pill">Pricing</div>
     <h2>Start small. <span class="lt">Scale what works.</span></h2>
-    <p class="lede">Every scope is quoted after the free audit, so you only pay for what your business needs.</p></div>
+    <p class="lede">Monthly plans, priced per location in US dollars. Extra call minutes are $0.30 each. Ads, landing pages, content and custom workflows are quoted after the free audit.</p></div>
     <div class="offers">
       <div class="offer rv"><h3>AI audit</h3><div class="price">Free</div><p>A written review of where customers slip away, and what to automate first.</p>
         <ul><li>Reply-speed test on your channels</li><li>Workflow &amp; tool map</li><li>Ads and landing page review</li><li>Three priority automations</li></ul>
         <a class="btn o" href="#contact">Request the audit</a></div>
-      <div class="offer main rv"><span class="pop">Most popular</span><h3>90-day AI pilot</h3><div class="price">Fixed fee</div><p>One AI automation, live and measured against a target agreed up front.</p>
-        <ul><li>AI chat, WhatsApp or voice receptionist</li><li>CRM and calendar connected</li><li>Weekly report on replies, leads and bookings</li><li>Continue, change or stop at day 90</li></ul>
-        <a class="btn p" href="#contact">START A PILOT</a></div>
-      <div class="offer rv"><h3>Growth autopilot</h3><div class="price">Monthly</div><p>AI automations, ads, pages and content, run together.</p>
-        <ul><li>Multiple AI automations &amp; workflows</li><li>Paid ads &amp; landing pages</li><li>AI content: SEO, LinkedIn, video</li><li>Live dashboard &amp; weekly strategy call</li></ul>
+      <div class="offer main rv"><span class="pop">Best place to start</span><h3>Starter</h3><div class="price">$149<small>/ month</small></div><p>Catch the calls and website enquiries you miss when the team is busy or closed.</p>
+        <ul><li>AI answers after-hours and overflow calls</li><li>300 call minutes a month included</li><li>AI chat on your website</li><li>Monthly report</li><li>Month to month, 30 days' notice</li></ul>
+        <a class="btn p" href="#contact">GET STARTED</a></div>
+      <div class="offer rv"><h3>Growth</h3><div class="price">$299<small>/ month</small></div><p>Every call answered day and night, and your Google profile looked after.</p>
+        <ul><li>Everything in Starter</li><li>AI answers calls 24/7</li><li>800 call minutes a month included</li><li>Google profile &amp; review replies</li><li>3+ locations: $249 each per month</li></ul>
         <a class="btn o" href="#contact" data-book>Book a growth call</a></div>
     </div>
     <div class="founding rv"><div><b>Founding client programme</b><p>A small number of founding clients get a reduced rate. In return: honest feedback and, if results are good, permission to publish them as a case study.</p></div><a class="btn p" href="#contact">APPLY</a></div>
@@ -791,7 +792,7 @@ $('audit').addEventListener('submit', async e => {
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget/i, 'Every project starts with a free AI audit. After that you choose:\n• a 90-day AI pilot for a fixed fee, or\n• a monthly "growth autopilot" retainer.\nThe exact quote depends on your channels and volume. Founding clients get a reduced rate.', ['Book free audit', 'What do you automate?']],
+  [/price|cost|pricing|fee|charge|how much|budget/i, 'Every project starts with a free AI audit. After that, plans are per location, month to month:\n• Starter, $149/month: after-hours and overflow calls (300 minutes), website chat and a monthly report\n• Growth, $299/month: 24/7 calls (800 minutes), plus Google profile and review replies. $249 each for 3+ locations\nExtra call minutes are $0.30. Ads, pages, content and custom workflows are quoted separately. Founding clients get a reduced rate.', ['Book free audit', 'What do you automate?']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answer questions from your approved info, book appointments and transfer to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualify the lead and book them onto your calendar.', ['Voice receptionist', 'Pricing']],
   [/automat|what do you|service|offer|do you do/i, 'We build:\n• AI chat & WhatsApp automation\n• AI voice receptionist\n• Workflow automation (n8n, Make, Zapier)\n• AI CRM & follow-up\n• AI-powered ads, landing pages and content\n• Reporting dashboards', ['Pricing', 'Who do you work with?']],
