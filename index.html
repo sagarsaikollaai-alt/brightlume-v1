@@ -253,11 +253,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .setups>div{padding:30px 34px}.setups>div+div{box-shadow:-1px 0 0 var(--line)}
 .setups h3{margin-bottom:8px}.setups p{margin:0;color:var(--mute);font-size:15.5px}
 .setups b{display:block;font:300 38px/1 Outfit,sans-serif;letter-spacing:-.03em;margin-bottom:10px}
-.setups+.offers{margin-top:18px}
+.monthly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;align-items:center;margin-top:18px}
+.monthly ul{margin:0}.monthly .btn{margin-top:10px}
+.sub{margin:48px 0 6px}.sub+p{color:var(--mute);margin:0}.sub+p+.offers{margin-top:20px}
 .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
 .rules>div{padding:34px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .rules ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15.5px;color:var(--mute)}.rules li::marker{color:var(--acc)}.rules li b{font-weight:500;color:var(--ink)}
-@media(max-width:860px){.setups,.rules{grid-template-columns:minmax(0,1fr)}.setups>div+div{box-shadow:0 -1px 0 var(--line)}}
+@media(max-width:860px){.monthly{grid-template-columns:minmax(0,1fr)}.setups,.rules{grid-template-columns:minmax(0,1fr)}.setups>div+div{box-shadow:0 -1px 0 var(--line)}}
 @media(max-width:560px){.setups>div,.rules>div{padding:26px 22px}}
 .mailhelp{margin:16px auto 0;text-align:center;font-size:15px;color:var(--mute);max-width:none}.mailhelp a,.cust .alt2 a{font-weight:500;color:var(--acc2)}
 .cust{margin-top:18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);overflow:hidden}
@@ -398,7 +400,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <div class="stats">
         <div><b>&lt;60s</b><span>First reply</span></div>
         <div><b>24/7</b><span>Always on</span></div>
-        <div><b>$39</b><span>Smallest recharge</span></div>
+        <div><b>$199</b><span>Per month, plus setup</span></div>
       </div>
     </div>
   </div>
@@ -558,27 +560,34 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
   <div class="wrap">
     <div class="head c rv"><div class="pill">Pricing</div>
     <h2>Start small. <span class="lt">Scale what works.</span></h2>
-    <p class="lede">No monthly fee. Pay once for setup, then recharge credits when you need them. Need something different? <a href="#custom">Build a custom plan</a>.</p></div>
+    <p class="lede">Pay once for setup, then one monthly price with 300 credits and a real person running it for you. Need something different? <a href="#custom">Build a custom plan</a>.</p></div>
     <div class="setups rv">
       <div><h3>One-time setup</h3><p>Paid once per location, in US dollars. We build it, connect your phone or chat, test it with you and put it live.</p></div>
       <div><b>$299</b><p>AI calls or AI chat</p></div>
       <div><b>$449</b><p>AI calls and AI chat together</p></div>
     </div>
+    <div class="offer main monthly rv">
+      <div><h3>Monthly plan</h3><div class="price">$199<small>/ month</small></div><div class="setup">300 credits included every month</div><p>Per location. Your AI answers calls and chats, and we look after everything behind it.</p>
+        <a class="btn p" href="mailto:growth@brightlume.agency?subject=Monthly%20plan" data-mail="monthly">START MONTHLY PLAN</a></div>
+      <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li><li>A real person running your account</li><li>Checks, fixes and changes included</li><li>Weekly update on calls, chats and credits used</li><li>Month to month, 30 days' notice</li></ul>
+    </div>
+    <h3 class="sub">Need more? Top up any time</h3>
+    <p>For clients on the monthly plan. Buy extra credits only when you need them.</p>
     <div class="offers">
-      <div class="offer rv"><h3>100 credits</h3><div class="price">$39</div><div class="setup">$0.39 per credit</div><p>For a quiet month, or a top-up when you run low.</p>
-        <ul><li>100 call minutes (about 40 calls)</li><li>Or 300 chats</li><li>Or a mix: 70 minutes and 90 chats</li><li>Valid for 90 days</li></ul>
-        <a class="btn o" href="mailto:growth@brightlume.agency?subject=100%20credits" data-mail="c100">Choose 100 credits</a></div>
-      <div class="offer main rv"><h3>300 credits</h3><div class="price">$99</div><div class="setup">$0.33 per credit</div><p>For missed calls, after-hours calls and website enquiries.</p>
-        <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li><li>Valid for 90 days</li></ul>
-        <a class="btn p" href="mailto:growth@brightlume.agency?subject=300%20credits" data-mail="c300">Choose 300 credits</a></div>
-      <div class="offer rv"><h3>800 credits</h3><div class="price">$239</div><div class="setup">$0.30 per credit</div><p>For businesses that want calls and chats answered day and night.</p>
-        <ul><li>800 call minutes (about 320 calls)</li><li>Or 2,400 chats</li><li>Or a mix: 600 minutes and 600 chats</li><li>Valid for 90 days</li></ul>
-        <a class="btn o" href="mailto:growth@brightlume.agency?subject=800%20credits" data-mail="c800">Choose 800 credits</a></div>
+      <div class="offer rv"><h3>100 credits</h3><div class="price">$25</div><div class="setup">$0.25 per credit</div><p>For a few extra busy days.</p>
+        <ul><li>100 call minutes (about 40 calls)</li><li>Or 300 chats</li><li>Or a mix: 70 minutes and 90 chats</li></ul>
+        <a class="btn o" href="mailto:growth@brightlume.agency?subject=100%20credit%20top-up" data-mail="c100">Add 100 credits</a></div>
+      <div class="offer rv"><h3>300 credits</h3><div class="price">$75</div><div class="setup">$0.25 per credit</div><p>Doubles your monthly credits.</p>
+        <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li></ul>
+        <a class="btn o" href="mailto:growth@brightlume.agency?subject=300%20credit%20top-up" data-mail="c300">Add 300 credits</a></div>
+      <div class="offer rv"><h3>800 credits</h3><div class="price">$200</div><div class="setup">$0.25 per credit</div><p>For a busy season or a big campaign.</p>
+        <ul><li>800 call minutes (about 320 calls)</li><li>Or 2,400 chats</li><li>Or a mix: 600 minutes and 600 chats</li></ul>
+        <a class="btn o" href="mailto:growth@brightlume.agency?subject=800%20credit%20top-up" data-mail="c800">Add 800 credits</a></div>
     </div>
     <p class="mailhelp" id="mailhelp" role="status" hidden></p>
     <div class="rules">
       <div class="rv"><h3>How credits work</h3>
-        <ul><li><b>1 credit = 1 call minute or 3 chats.</b> A chat is up to 10 messages. Call counts assume 2.5 minutes a call.</li><li><b>No charge</b> for spam, or for calls under 15 seconds.</li><li><b>We warn you</b> when 80% of your credits are used.</li><li><b>You decide when to recharge.</b> We never charge you without your yes.</li><li><b>If our system fails,</b> we give those credits back.</li><li><b>WhatsApp fees are separate.</b> Meta bills its own message fees to your account.</li></ul></div>
+        <ul><li><b>1 credit = 1 call minute or 3 chats.</b> A chat is up to 10 messages. Call counts assume 2.5 minutes a call.</li><li><b>No charge</b> for spam, or for calls under 15 seconds.</li><li><b>We warn you</b> when 80% of your credits are used.</li><li><b>You decide when to top up.</b> Beyond your monthly plan, we never charge you without your yes.</li><li><b>Credits last 90 days,</b> so unused monthly credits carry over.</li><li><b>If our system fails,</b> we give those credits back.</li><li><b>WhatsApp fees are separate.</b> Meta bills its own message fees to your account.</li></ul></div>
       <div class="rv"><h3>We run it for you</h3>
         <ul><li><b>A real person looks after your account.</b> You always know who to message.</li><li><b>We do the work:</b> setup, checks, fixes and changes. There is no software for you to learn.</li><li><b>A weekly update</b> shows the calls and chats handled, the credits used and what we improved.</li><li><b>You can check everything.</b> Ask to see any call or chat, and the credits it used.</li></ul></div>
     </div>
@@ -616,10 +625,10 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <details><summary>What if the AI says something wrong?<i></i></summary><div class="ans"><p>The AI only answers from information you approve, follows rules we set together, and hands over when unsure. You can read every conversation, and we review them weekly.</p></div></details>
       <details><summary>Do you work with B2C businesses or only B2B?<i></i></summary><div class="ans"><p>Both. B2B teams use us for lead qualification and sales follow-up. B2C businesses like clinics, salons, real estate, education and online stores use us for bookings, support and re-engagement.</p></div></details>
       <details><summary>Do I have to run anything myself?<i></i></summary><div class="ans"><p>No. A real person from Brightlume sets it up, checks it, fixes problems and makes changes for you. You get a weekly update showing the calls and chats handled and the credits used.</p></div></details>
-      <details><summary>What happens when my credits run out?<i></i></summary><div class="ans"><p>We warn you when 80% are used. If you don't recharge, the AI stops answering until you do. We never charge you without your yes. Credits last 90 days from the day you buy them.</p></div></details>
+      <details><summary>What happens when my credits run out?<i></i></summary><div class="ans"><p>We warn you when 80% are used. If you don't top up, the AI stops answering until you do, or until your next month's credits arrive. Beyond your monthly plan, we never charge you without your yes. Each credit lasts 90 days.</p></div></details>
       <details><summary>Can I see case studies?<i></i></summary><div class="ans"><p>We're a young agency and we don't publish numbers we can't back up. On a call we'll show you how we'd build your workflow, and our founding clients' results will appear here as they come in.</p></div></details>
       <details><summary>Do you make cold AI calls?<i></i></summary><div class="ans"><p>No. Our AI voice receptionist answers inbound calls and call back people who asked to be contacted, in line with calling rules in the US, UK and UAE.</p></div></details>
-      <details><summary>Who owns the accounts and data?<i></i></summary><div class="ans"><p>You do. Ad accounts, CRM, automations and conversation data are set up in your name. If we stop working together, everything stays with you.</p></div></details>
+      <details><summary>Who owns the accounts and data?<i></i></summary><div class="ans"><p>Your ad accounts, CRM, WhatsApp account and customer data are yours. The AI calling and chat system runs on our accounts, because we manage it for you and its cost is covered by your credits. If we stop working together, you keep your accounts and we send you a copy of your call and chat records.</p></div></details>
       <details><summary>Where are you based?<i></i></summary><div class="ans"><p>Hyderabad, India. We plan our day around your business hours in the US, UK or UAE and reply within one business day.</p></div></details>
     </div>
   </div>
@@ -859,18 +868,21 @@ $('audit').addEventListener('submit', async e => {
 });
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
-const creditMail = (n, price, chats) => [n + ' credits', 'I would like to start with ' + n + ' credits.\n\nRecharge: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)\nOne-time setup per location: $299 for calls or chat, $449 for both\n\nI need (calls, chat or both):'];
-const PLAN_MAIL = { c100: creditMail(100, 39, '300'), c300: creditMail(300, 99, '900'), c800: creditMail(800, 239, '2,400') };
+const topUp = (n, price, chats) => [n + ' credit top-up', 'I would like to add ' + n + ' credits to my monthly plan.\n\nTop-up: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)'];
+const PLAN_MAIL = {
+  monthly: ['Monthly plan', 'I would like to start the monthly plan.\n\nPlan: $199/month per location, with 300 credits (300 call minutes, or 900 chats, or a mix)\nOne-time setup per location: $299 for calls or chat, $449 for both\n\nI need (calls, chat or both):\nNumber of locations:'],
+  c100: topUp(100, 25, '300'), c300: topUp(300, 75, '900'), c800: topUp(800, 200, '2,400')
+};
 const ABOUT = '\n\nMy name:\nCompany:\nWebsite:\nPhone / WhatsApp:\n';
 const mailLinks = (subject, text) => {
   const su = encodeURIComponent(subject), body = encodeURIComponent(('Hi Brightlume,\n\n' + text).replace(/\n/g, '\r\n'));
   return { app: 'mailto:' + LEAD_INBOX + '?subject=' + su + '&body=' + body, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LEAD_INBOX) + '&su=' + su + '&body=' + body };
 };
 document.querySelectorAll('[data-mail]').forEach(a => {
-  const [subject, text] = PLAN_MAIL[a.dataset.mail], l = mailLinks(subject + ' enquiry', text + '\nNumber of locations:' + ABOUT);
+  const [subject, text] = PLAN_MAIL[a.dataset.mail], l = mailLinks(subject + ' enquiry', text + ABOUT);
   a.href = l.app;
   a.addEventListener('click', () => {
-    const h = $('mailhelp'); h.hidden = false; h.textContent = subject + ': your email app should open now. If it doesn\'t, ';
+    const h = $('mailhelp'); (a.closest('.offers') || a.closest('.offer')).after(h); h.hidden = false; h.textContent = subject + ': your email app should open now. If it doesn\'t, ';
     const g = document.createElement('a'); g.href = l.gmail; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'open it in Gmail'; h.append(g, '.');
   });
 });
@@ -892,7 +904,7 @@ customPlan();
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'There is no monthly fee. You pay once for setup, then recharge credits when you need them.\n\nSetup, per location: $299 for calls or chat, $449 for both\n\nCredits:\n• 100 for $39\n• 300 for $99\n• 800 for $239\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'One-time setup, per location: $299 for calls or chat, $449 for both\n\nMonthly plan, per location: $199 with 300 credits, run for you by a real person\n\nTop-ups, only if you need more:\n• 100 credits for $25\n• 300 credits for $75\n• 800 credits for $200\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
   [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled and the credits used.', ['Pricing', 'Book free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answer questions from your approved info, book appointments and transfer to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualify the lead and book them onto your calendar.', ['Voice receptionist', 'Pricing']],
@@ -902,7 +914,7 @@ const KB = [
   [/where|india|located|based|time ?zone|hours/i, 'We\'re based in Hyderabad, India, and work around your business hours in the US, UK or UAE. We reply within one business day.', ['Book free audit']],
   [/case|result|proof|example|client/i, 'We\'re a young agency, so we don\'t publish numbers we can\'t back up. Our founding clients\' results will be published as they come in, and on a call we\'ll show you exactly how we\'d build your workflow.', ['Founding clients', 'Book free audit']],
   [/found/i, 'We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish a case study.', ['Book free audit']],
-  [/safe|wrong|mistake|data|privacy|own/i, 'The AI only answers from information you approve, hands over when unsure, and every conversation is visible to you. All accounts and data stay in your name.', ['Pricing', 'Book free audit']],
+  [/safe|wrong|mistake|data|privacy|own/i, 'The AI only answers from information you approve, hands over when unsure, and every conversation is visible to you. Your own accounts and customer data stay yours. The AI calling and chat system runs on our accounts, because we manage it for you.', ['Pricing', 'Book free audit']],
   [/\b(hi|hello|hey)\b|good (morning|evening|afternoon)/i, 'Hello! What would you like to automate: lead replies, bookings, support or follow-ups?', ['What do you automate?', 'Pricing', 'Voice receptionist']]
 ];
 const setQR = q => { qr.innerHTML = ''; q.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; qr.appendChild(b); }); };
