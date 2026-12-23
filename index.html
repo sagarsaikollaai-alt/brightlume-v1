@@ -261,10 +261,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .rules ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15.5px;color:var(--mute)}.rules li::marker{color:var(--acc)}.rules li b{font-weight:500;color:var(--ink)}
 @media(max-width:860px){.monthly{grid-template-columns:minmax(0,1fr)}.setups,.rules{grid-template-columns:minmax(0,1fr)}.setups>div+div{box-shadow:0 -1px 0 var(--line)}}
 @media(max-width:560px){.setups>div,.rules>div{padding:26px 22px}}
-.mailhelp{margin:16px auto 0;text-align:center;font-size:15px;color:var(--mute);max-width:none}.mailhelp a,.cust .alt2 a{font-weight:500;color:var(--acc2)}
-.cust{margin-top:18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);overflow:hidden}
-.cust .pick{padding:34px}.cust .pick>p{color:var(--mute);margin-bottom:26px}
-.cust fieldset{border:0;padding:0;margin:0 0 24px}.cust legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500}
+.mailhelp{margin:16px auto 0;text-align:center;font-size:15px;color:var(--mute);max-width:none}.mailhelp a,#c-done a{font-weight:500;color:var(--acc2)}
+.offer.own{background:var(--bg2);justify-content:center}.offer.own .btn{margin-top:18px}
+.cust{width:min(640px,calc(100vw - 24px));max-width:none;max-height:min(720px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:var(--sh2);overflow:hidden}
+.cust::backdrop{background:rgba(8,12,28,.55)}
+.cust form{max-height:inherit;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:28px 32px 0}#c-done{padding-bottom:32px}.cust .go{position:sticky;bottom:0;margin:0 -32px;padding:14px 32px 22px;background:#fff;box-shadow:0 -1px 0 var(--line)}.cust h3{margin:0 48px 6px 0}.cust p{color:var(--mute);margin:0 0 20px}.cust p b{color:var(--ink);font-weight:500}
+.cust .x{position:absolute;z-index:1;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg2);color:var(--ink);font:400 24px/1 Outfit,sans-serif;cursor:pointer}
+.cust fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}.cust legend{padding:0;margin-bottom:10px;font-size:15px;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
@@ -272,17 +275,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .chips label:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
 .chips input:checked+span{background:var(--acc);color:#fff;box-shadow:none}
 .chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
-.cust .flds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cust .flds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
 .cust .flds label{display:grid;gap:7px;font-size:14px;font-weight:500;color:var(--mute)}.cust .flds .full{grid-column:1/-1}
-.cust .sum{padding:34px;background:var(--bg2);box-shadow:-1px 0 0 var(--line);display:flex;flex-direction:column}
-.cust .sum h4{margin:0 0 14px;font-size:18px;font-weight:500}
-.cust .sum ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:15.5px}
-.cust .sum li.none{color:var(--mute)}
-.cust .cost{margin-top:auto;padding-top:18px;border-top:1px solid var(--line2);font-size:15px;color:var(--mute)}
-.cust .sum .btn{width:100%}.cust .alt2{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
-.cust .msg{min-height:22px;margin:10px 0 0;font-size:14.5px;color:var(--ink)}
-@media(max-width:860px){.cust{grid-template-columns:minmax(0,1fr)}.cust .sum{box-shadow:0 -1px 0 var(--line)}}
-@media(max-width:560px){.cust .pick,.cust .sum{padding:26px 22px}.cust .flds{grid-template-columns:minmax(0,1fr)}}
+.cust .via{margin-bottom:14px}@media(min-width:561px){.cust .via{display:flex}.cust .via legend{float:left;margin:0 16px 0 0;line-height:44px}}.cust .msg{margin:0 0 12px;font-size:15px;color:#b42318}.cust .msg:empty{display:none}
+#c-ask .btn{width:100%}#c-done{outline:none}
+@media(max-width:560px){.cust form{padding:24px 20px 0}.cust .go{margin:0 -20px;padding:12px 20px 16px}}
 .founding{position:relative;overflow:hidden;margin-top:18px;padding:26px 30px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 .founding::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(47,107,255,.06) 50%,transparent 60%);transform:translateX(-100%);animation:shim 6s ease-in-out infinite}
 @keyframes shim{60%,100%{transform:translateX(100%)}}
@@ -560,7 +557,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
   <div class="wrap">
     <div class="head c rv"><div class="pill">Pricing</div>
     <h2>Start small. <span class="lt">Scale what works.</span></h2>
-    <p class="lede">Pay once for setup, then one monthly price with 300 credits and a real person running it for you. Need something different? <a href="#custom">Build a custom plan</a>.</p></div>
+    <p class="lede">Pay once for setup, then one monthly price with 300 credits and a real person running it for you. Need something different? <a href="mailto:growth@brightlume.agency?subject=Custom%20plan" data-custom>Build a custom plan</a>.</p></div>
     <div class="setups rv">
       <div><h3>One-time setup</h3><p>Paid once per location, in US dollars. We build it, connect your phone or chat, test it with you and put it live.</p></div>
       <div><b>$299</b><p>AI calls or AI chat</p></div>
@@ -571,18 +568,17 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
         <a class="btn p" href="mailto:growth@brightlume.agency?subject=Monthly%20plan" data-mail="monthly">START MONTHLY PLAN</a></div>
       <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li><li>A real person running your account</li><li>Checks, fixes and changes included</li><li>Weekly update on calls, chats and credits used</li><li>Month to month, 30 days' notice</li></ul>
     </div>
-    <h3 class="sub">Need more? Top up any time</h3>
-    <p>For clients on the monthly plan. Buy extra credits only when you need them.</p>
+    <h3 class="sub">Need more credits, or something different?</h3>
+    <p>Top-ups are for clients on the monthly plan. $0.25 per credit, from 100 credits.</p>
     <div class="offers">
-      <div class="offer rv"><h3>100 credits</h3><div class="price">$25</div><div class="setup">$0.25 per credit</div><p>For a few extra busy days.</p>
-        <ul><li>100 call minutes (about 40 calls)</li><li>Or 300 chats</li><li>Or a mix: 70 minutes and 90 chats</li></ul>
-        <a class="btn o" href="mailto:growth@brightlume.agency?subject=100%20credit%20top-up" data-mail="c100">Add 100 credits</a></div>
-      <div class="offer rv"><h3>300 credits</h3><div class="price">$75</div><div class="setup">$0.25 per credit</div><p>Doubles your monthly credits.</p>
+      <div class="offer rv"><h3>300 credit top-up</h3><div class="price">$75</div><div class="setup">$0.25 per credit</div><p>Doubles your monthly credits.</p>
         <ul><li>300 call minutes (about 120 calls)</li><li>Or 900 chats</li><li>Or a mix: 240 minutes and 180 chats</li></ul>
         <a class="btn o" href="mailto:growth@brightlume.agency?subject=300%20credit%20top-up" data-mail="c300">Add 300 credits</a></div>
-      <div class="offer rv"><h3>800 credits</h3><div class="price">$200</div><div class="setup">$0.25 per credit</div><p>For a busy season or a big campaign.</p>
+      <div class="offer rv"><h3>800 credit top-up</h3><div class="price">$200</div><div class="setup">$0.25 per credit</div><p>For a busy season or a big campaign.</p>
         <ul><li>800 call minutes (about 320 calls)</li><li>Or 2,400 chats</li><li>Or a mix: 600 minutes and 600 chats</li></ul>
         <a class="btn o" href="mailto:growth@brightlume.agency?subject=800%20credit%20top-up" data-mail="c800">Add 800 credits</a></div>
+      <div class="offer own rv"><h3>Custom plan</h3><p>Pick exactly what you need.</p>
+        <a class="btn p" href="mailto:growth@brightlume.agency?subject=Custom%20plan" data-custom>CUSTOM</a></div>
     </div>
     <p class="mailhelp" id="mailhelp" role="status" hidden></p>
     <div class="rules">
@@ -591,31 +587,34 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <div class="rv"><h3>We run it for you</h3>
         <ul><li><b>A real person looks after your account.</b> You always know who to message.</li><li><b>We do the work:</b> setup, checks, fixes and changes. There is no software for you to learn.</li><li><b>A weekly update</b> shows the calls and chats handled, the credits used and what we improved.</li><li><b>You can check everything.</b> Ask to see any call or chat, and the credits it used.</li></ul></div>
     </div>
-    <div class="cust rv" id="custom">
-      <div class="pick">
-        <h3>Custom plan</h3>
-        <p>Pick what you need. Your choices go into an email to us, and we reply with a fixed price.</p>
-        <fieldset><legend>Calls and messages</legend><div class="chips"><label><input type="checkbox" value="AI call answering"><span>AI call answering</span></label><label><input type="checkbox" value="Website chat"><span>Website chat</span></label><label><input type="checkbox" value="WhatsApp chat"><span>WhatsApp chat</span></label><label><input type="checkbox" value="Instagram and SMS replies"><span>Instagram and SMS replies</span></label><label><input type="checkbox" value="Lead follow-up"><span>Lead follow-up</span></label></div></fieldset>
-        <fieldset><legend>Systems</legend><div class="chips"><label><input type="checkbox" value="CRM and calendar setup"><span>CRM and calendar setup</span></label><label><input type="checkbox" value="Custom workflow"><span>Custom workflow</span></label><label><input type="checkbox" value="Reporting dashboard"><span>Reporting dashboard</span></label></div></fieldset>
-        <fieldset><legend>Marketing</legend><div class="chips"><label><input type="checkbox" value="Google profile and reviews"><span>Google profile and reviews</span></label><label><input type="checkbox" value="Paid ads"><span>Paid ads</span></label><label><input type="checkbox" value="Landing pages"><span>Landing pages</span></label><label><input type="checkbox" value="SEO content"><span>SEO content</span></label><label><input type="checkbox" value="LinkedIn content"><span>LinkedIn content</span></label><label><input type="checkbox" value="Short videos"><span>Short videos</span></label></div></fieldset>
-        <div class="flds">
-          <label>Number of locations<input id="c-loc" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
-          <label>Calls per month<select id="c-calls"><option>Not sure</option><option>Under 100</option><option>100 to 300</option><option>300 to 1,000</option><option>Over 1,000</option></select></label>
-          <label class="full">Anything else we should know?<textarea id="c-note" rows="3" maxlength="400" placeholder="For example: we need replies in English and Arabic"></textarea></label>
-        </div>
-      </div>
-      <div class="sum">
-        <h4>Your plan</h4>
-        <ul id="c-list" aria-live="polite"><li class="none">Nothing picked yet</li></ul>
-        <div class="cost">We quote the price and one-time setup by email. No charge until you agree.</div>
-        <a class="btn p" id="c-send" style="margin-top:18px" href="mailto:growth@brightlume.agency?subject=Custom%20plan">EMAIL MY PLAN</a>
-        <p class="msg" id="c-msg" role="status"></p>
-        <p class="alt2">No email app? <a id="c-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Open in Gmail</a>, or use the <a href="#contact">contact form</a>.</p>
-      </div>
-    </div>
     <div class="founding rv"><div><b>Founding client programme</b><p>We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish them as a case study.</p></div><a class="btn p" href="#contact">APPLY</a></div>
   </div>
 </section>
+<dialog class="cust" id="custom" aria-labelledby="c-title">
+  <form id="c-form" novalidate>
+    <button type="button" class="x" id="c-x" aria-label="Close">&times;</button>
+    <h3 id="c-title">Custom plan</h3>
+    <div id="c-ask">
+      <p>Pick what you need. We reply with a fixed price.</p>
+      <fieldset><legend>Calls and messages</legend><div class="chips"><label><input type="checkbox" value="AI call answering"><span>AI call answering</span></label><label><input type="checkbox" value="Website chat"><span>Website chat</span></label><label><input type="checkbox" value="WhatsApp chat"><span>WhatsApp chat</span></label><label><input type="checkbox" value="Instagram and SMS replies"><span>Instagram and SMS replies</span></label><label><input type="checkbox" value="Lead follow-up"><span>Lead follow-up</span></label></div></fieldset>
+      <fieldset><legend>Systems</legend><div class="chips"><label><input type="checkbox" value="CRM and calendar setup"><span>CRM and calendar setup</span></label><label><input type="checkbox" value="Custom workflow"><span>Custom workflow</span></label><label><input type="checkbox" value="Reporting dashboard"><span>Reporting dashboard</span></label></div></fieldset>
+      <fieldset><legend>Marketing</legend><div class="chips"><label><input type="checkbox" value="Google profile and reviews"><span>Google profile and reviews</span></label><label><input type="checkbox" value="Paid ads"><span>Paid ads</span></label><label><input type="checkbox" value="Landing pages"><span>Landing pages</span></label><label><input type="checkbox" value="SEO content"><span>SEO content</span></label><label><input type="checkbox" value="LinkedIn content"><span>LinkedIn content</span></label><label><input type="checkbox" value="Short videos"><span>Short videos</span></label></div></fieldset>
+      <div class="flds">
+        <label>Number of locations<input id="c-loc" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
+        <label>Calls per month<select id="c-calls"><option>Not sure</option><option>Under 100</option><option>100 to 300</option><option>300 to 1,000</option><option>Over 1,000</option></select></label>
+        <label class="full">Anything else? (optional)<textarea id="c-note" rows="1" maxlength="400"></textarea></label>
+      </div>
+      <div class="go"><fieldset class="via"><legend>Send from</legend><div class="chips"><label><input type="radio" name="via" value="gmail" checked><span>Gmail</span></label><label><input type="radio" name="via" value="outlook"><span>Outlook</span></label><label><input type="radio" name="via" value="app"><span>My email app</span></label></div></fieldset><p class="msg" id="c-msg" role="alert"></p>
+      <button class="btn p" type="submit">SUBMIT</button></div>
+    </div>
+    <div id="c-done" tabindex="-1" hidden>
+      <p><b>One last step: press Send in your email.</b></p>
+      <p id="c-how"></p>
+      <p>Nothing opened? <a id="c-again" href="#" target="_blank" rel="noopener">Open the email again</a>, or write to <a href="mailto:growth@brightlume.agency">growth@brightlume.agency</a>.</p>
+      <button class="btn o" type="button" id="c-back">Change my choices</button>
+    </div>
+  </form>
+</dialog>
 
 <section class="band alt" id="faq">
   <div class="wrap two">
@@ -871,12 +870,13 @@ $('audit').addEventListener('submit', async e => {
 const topUp = (n, price, chats) => [n + ' credit top-up', 'I would like to add ' + n + ' credits to my monthly plan.\n\nTop-up: ' + n + ' credits, $' + price + ' (' + n + ' call minutes, or ' + chats + ' chats, or a mix)'];
 const PLAN_MAIL = {
   monthly: ['Monthly plan', 'I would like to start the monthly plan.\n\nPlan: $199/month per location, with 300 credits (300 call minutes, or 900 chats, or a mix)\nOne-time setup per location: $299 for calls or chat, $449 for both\n\nI need (calls, chat or both):\nNumber of locations:'],
-  c100: topUp(100, 25, '300'), c300: topUp(300, 75, '900'), c800: topUp(800, 200, '2,400')
+  c300: topUp(300, 75, '900'), c800: topUp(800, 200, '2,400')
 };
 const ABOUT = '\n\nMy name:\nCompany:\nWebsite:\nPhone / WhatsApp:\n';
 const mailLinks = (subject, text) => {
   const su = encodeURIComponent(subject), body = encodeURIComponent(('Hi Brightlume,\n\n' + text).replace(/\n/g, '\r\n'));
-  return { app: 'mailto:' + LEAD_INBOX + '?subject=' + su + '&body=' + body, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LEAD_INBOX) + '&su=' + su + '&body=' + body };
+  const o = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(LEAD_INBOX) + '&subject=' + su + '&body=' + body;
+  return { outlook: o, app: 'mailto:' + LEAD_INBOX + '?subject=' + su + '&body=' + body, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LEAD_INBOX) + '&su=' + su + '&body=' + body };
 };
 document.querySelectorAll('[data-mail]').forEach(a => {
   const [subject, text] = PLAN_MAIL[a.dataset.mail], l = mailLinks(subject + ' enquiry', text + ABOUT);
@@ -886,25 +886,30 @@ document.querySelectorAll('[data-mail]').forEach(a => {
     const g = document.createElement('a'); g.href = l.gmail; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'open it in Gmail'; h.append(g, '.');
   });
 });
-const picks = [...document.querySelectorAll('#custom input[type=checkbox]')];
-const customPlan = () => {
-  const on = picks.filter(c => c.checked).map(c => c.value), note = $('c-note').value.trim(), loc = Math.max(1, parseInt($('c-loc').value, 10) || 1);
-  $('c-list').replaceChildren(...(on.length ? on : ['Nothing picked yet']).map(t => { const li = document.createElement('li'); li.textContent = t; if (!on.length) li.className = 'none'; return li; }));
-  const l = mailLinks('Custom plan enquiry', 'I would like a quote for a custom plan.\n\nWhat I need:\n' + (on.length ? on.map(t => '- ' + t).join('\n') : '- See notes') + '\n\nNumber of locations: ' + loc + '\nCalls per month: ' + $('c-calls').value + (note ? '\nNotes: ' + note : '') + ABOUT);
-  $('c-send').href = l.app; $('c-gmail').href = l.gmail;
-  return on.length > 0 || note !== '';
-};
-$('custom').addEventListener('input', () => { customPlan(); $('c-msg').textContent = ''; });
-['c-send', 'c-gmail'].forEach(id => $(id).addEventListener('click', e => {
-  if (customPlan()) { $('c-msg').textContent = id === 'c-send' ? 'Your email app should open now.' : ''; return; }
-  e.preventDefault(); $('c-msg').textContent = 'Pick at least one option, or add a note.'; picks[0].focus();
-}));
-customPlan();
+/* custom plan pop-up: choices go into an email the visitor sends from their own account */
+const cust = $('custom'), picks = [...cust.querySelectorAll('input[type=checkbox]')];
+const custStep = done => { $('c-ask').hidden = done; $('c-done').hidden = !done; $('c-form').scrollTop = 0; };
+if (matchMedia('(pointer:coarse)').matches) cust.querySelector('[value=app]').checked = true; /* phones: the mail app keeps the filled-in text */
+document.querySelectorAll('[data-custom]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); custStep(false); $('c-msg').textContent = ''; cust.showModal(); }));
+$('c-x').addEventListener('click', () => cust.close());
+$('c-back').addEventListener('click', () => { custStep(false); picks[0].focus(); });
+cust.addEventListener('click', e => { if (e.target === cust) cust.close(); });
+$('c-form').addEventListener('input', () => { $('c-msg').textContent = ''; });
+$('c-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const on = picks.filter(c => c.checked).map(c => '- ' + c.value), note = $('c-note').value.trim(), loc = Math.max(1, parseInt($('c-loc').value, 10) || 1);
+  if (!on.length && !note) { $('c-msg').textContent = 'Pick at least one option, or add a note.'; return; }
+  const via = cust.querySelector('[name=via]:checked').value;
+  const url = mailLinks('Custom plan enquiry', 'I would like a quote for a custom plan.\n\nWhat I need:\n' + (on.length ? on.join('\n') : '- See notes') + '\n\nNumber of locations: ' + loc + '\nCalls per month: ' + $('c-calls').value + (note ? '\nNotes: ' + note : '') + ABOUT)[via];
+  const again = $('c-again'); again.href = url; again.target = via === 'app' ? '_self' : '_blank';
+  $('c-how').textContent = (via === 'app' ? 'Your email app should open' : (via === 'gmail' ? 'Gmail' : 'Outlook') + ' opens in a new tab. Log in if it asks,') + (via === 'app' ? ' with your choices filled in.' : ' and your choices will be filled in.') + ' We only get it once you press Send.';
+  again.click(); custStep(true); $('c-done').focus();
+});
 
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'One-time setup, per location: $299 for calls or chat, $449 for both\n\nMonthly plan, per location: $199 with 300 credits, run for you by a real person\n\nTop-ups, only if you need more:\n• 100 credits for $25\n• 300 credits for $75\n• 800 credits for $200\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, pick your options under "Custom plan" in the Pricing section.', ['Who runs it?', 'Book free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'One-time setup, per location: $299 for calls or chat, $449 for both\n\nMonthly plan, per location: $199 with 300 credits, run for you by a real person\n\nTop-ups, only if you need more:\n• 100 credits for $25\n• 300 credits for $75\n• 800 credits for $200\n\n1 credit = 1 call minute or 3 chats. Credits last 90 days, and we warn you before they run out. For anything else, press "Custom" in the Pricing section and pick what you need.', ['Who runs it?', 'Book free audit']],
   [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled and the credits used.', ['Pricing', 'Book free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answer questions from your approved info, book appointments and transfer to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualify the lead and book them onto your calendar.', ['Voice receptionist', 'Pricing']],
