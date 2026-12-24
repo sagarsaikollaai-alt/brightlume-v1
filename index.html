@@ -950,7 +950,7 @@ function runAudit(d) {
     areas: areas.map(x => [x.a.name, x.score]), top: gaps.slice(0, 3), more: gaps.slice(3), good: areas.filter(x => x.score === 100 && !x.asked).map(x => x.a.good),
     asked: gaps.filter(g => g.asked).map(g => g.name.toLowerCase()), extra: AUDIT_EXTRA.filter(([re]) => re.test(d.note)).map(x => x[1]),
     trends: [AUDIT_TRENDS.hours, ...(d.rev === 'na' ? [] : [AUDIT_TRENDS.rev])],
-    tip: { low: 'You get fewer than 50 enquiries a month, so start with the free steps above. Add automation for one gap at a time.', high: 'With more than 500 enquiries a month, doing this by hand will not keep up. Automate the first fix soon.' }[d.vol] || '',
+    tip: !gaps.length ? '' : { low: 'You get fewer than 50 enquiries a month, so start with the free steps above. Add automation for one gap at a time.', high: 'With more than 500 enquiries a month, doing this by hand will not keep up. Automate the first fix soon.' }[d.vol] || '',
     care: d.industry === 'Clinic / healthcare' ? 'For clinics: keep medical details out of chat. Use it for booking and general questions only, and check your local privacy rules.' : ''
   };
 }
