@@ -88,7 +88,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--acc);z-index:80}
 header{position:fixed;inset:16px 0 auto;z-index:60;padding-inline:max(3vw,10px);pointer-events:none}
-.nav{pointer-events:auto;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 12px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(10,15,31,.06),0 10px 30px -20px rgba(10,15,31,.3);transition:background .4s,box-shadow .4s}
+.nav{pointer-events:auto;max-width:1200px;white-space:nowrap;margin:0 auto;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 12px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(10,15,31,.06),0 10px 30px -20px rgba(10,15,31,.3);transition:background .4s,box-shadow .4s}
 header.scrolled .nav{background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line),0 14px 34px -20px rgba(10,15,31,.35)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px Outfit,sans-serif;letter-spacing:-.01em}
 .logo .mk{flex:none;width:52px;height:28px;color:var(--acc);overflow:visible}
@@ -100,7 +100,7 @@ header.scrolled .nav{background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(-
 .nav .news{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;text-decoration:none;letter-spacing:.03em;color:var(--mute)}
 .nav .news b{font-size:11px;color:var(--acc);background:var(--accsoft);padding:5px 8px;border-radius:999px;font-weight:600;letter-spacing:.06em}
 .nav .btn{min-height:44px;padding:10px 22px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:1120px){.nav .news{display:none}.nav nav{margin-left:auto}}
+@media(max-width:1260px){.nav .news{display:none}.nav nav{margin-left:auto}}
 .mbtn,.nav nav .mo{display:none}
 @media(max-width:860px){.nav{position:relative;gap:8px}.nav .btn{margin-left:auto}
 .mbtn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);cursor:pointer}
@@ -214,6 +214,10 @@ header.scrolled .nav{background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(-
 .ba p{margin:0}.ba .who{color:var(--mute);font-size:15px}
 .voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
 @media(max-width:980px){.voice{grid-template-columns:minmax(0,1fr)}}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.picks button{font:500 14.5px Outfit,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.picks button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.picks button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .call{border-radius:26px;padding:22px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh2)}
 .call-top{display:flex;align-items:center;gap:12px}
 .call-top .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:18px}
@@ -277,10 +281,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @media(max-width:900px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.inds{grid-template-columns:minmax(0,1fr)}}
 .ind{padding:26px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:opacity .4s,transform .4s,box-shadow .4s}
 .ind:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line2),var(--sh)}
-.ind.dim{opacity:.25;transform:scale(.97)}
+.ind[hidden]{display:none}
 .ind .k{font-size:11px;letter-spacing:.1em;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--tag);color:var(--tagink)}
 .ind .k.c{background:var(--accsoft);color:var(--acc)}
-.ind h3{margin:16px 0 6px}.ind p{color:var(--mute);font-size:15.5px;margin:0}
+.ind h3{margin:16px 0 10px}.ind .q{color:var(--ink);font-size:17px;line-height:1.4;margin-bottom:8px}.ind p{color:var(--mute);font-size:15.5px;margin:0}
+.anyb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;margin-top:34px}.anyb p{margin:0;font-size:18px}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px;align-items:stretch}
 @media(max-width:960px){.offers{grid-template-columns:minmax(0,1fr)}}
 .offer{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
@@ -431,7 +436,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
 <header id="hdr">
   <div class="nav">
     <a class="logo" href="#top" aria-label="Brightlume home"><svg class="mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blh"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blh)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg><span class="t">Brightlume</span></a>
-    <nav id="mnav" aria-label="Main"><a href="#automations">Automations</a><a href="#voice">Voice AI</a><a href="#services">Services</a><a href="#engage">Pricing</a><a class="mo" href="#faq">FAQ</a><a class="mo" href="#contact">Free AI audit</a></nav>
+    <nav id="mnav" aria-label="Main"><a href="#automations">Automations</a><a href="#voice">Voice AI</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#engage">Pricing</a><a class="mo" href="#faq">FAQ</a><a class="mo" href="#contact">Free AI audit</a></nav>
     <a class="news" href="#engage"><b>NEW</b>Founding client spots open ›</a>
     <a class="btn w" href="#contact" data-book>Book a demo</a>
     <button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -561,7 +566,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <div class="rv">
       <div class="pill">AI voice receptionist</div>
       <h2>A receptionist that <span class="lt">picks up every call.</span></h2>
-      <p class="lede">A natural-sounding AI voice receptionist answers inbound calls day or night, answers questions from your approved information, books appointments and passes hot leads to your team.</p>
+      <p class="lede">Whatever business you run, a natural-sounding AI voice receptionist answers inbound calls day or night, answers questions from your approved information, books appointments and passes hot leads to your team.</p>
       <ul class="feat">
         <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>No missed calls</b><span>After hours, weekends and busy periods are covered.</span></div></li>
         <li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg><div><b>Answers from your playbook</b><span>Only uses information you approve, and hands over when unsure.</span></div></li>
@@ -570,13 +575,15 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <a class="btn p" href="#contact" data-book>BOOK A VOICE DEMO</a>
     </div>
     <div class="rv">
+      <div class="label" id="picklabel">Choose a business to see its sample call</div>
+      <div class="picks" id="picks" role="group" aria-labelledby="picklabel"></div>
       <div class="call">
-        <div class="call-top"><div class="av">B</div><div><b>Bright Dental · AI receptionist</b><small>Inbound call · 9:47 pm</small></div><span class="t" id="ctime">00:00</span></div>
+        <div class="call-top"><div class="av"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><b id="cbiz">Your business</b><small id="cwhen">AI receptionist</small></div><span class="t" id="ctime">00:00</span></div>
         <canvas id="wave" aria-hidden="true"></canvas>
         <div class="tx" id="tx" aria-live="polite"></div>
         <div class="call-ctrl"><button class="btn p" type="button" id="playcall">▶ PLAY SAMPLE CALL</button></div>
       </div>
-      <div class="cap">Sample transcript of an AI voice receptionist call, for illustration. Business name is an example.</div>
+      <div class="cap">Sample transcripts, for illustration. Names, times and prices are made up. Yours is written around your business.</div>
     </div>
   </div>
 </section>
@@ -635,9 +642,10 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
 <section class="band alt" id="industries">
   <div class="wrap">
     <div class="head rv"><div class="pill">Who we help</div>
-    <h2>Built for businesses <span class="lt">that can't miss a customer.</span></h2></div>
+    <h2>Any industry <span class="lt">that can't miss a customer.</span></h2><p class="lede">If people call you, message you or fill in a form, we can help. We write the answers, questions and booking steps around how your business runs.</p></div>
     <div class="seg rv" role="group" aria-label="Filter industries"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="b2b" aria-pressed="false">B2B</button><button type="button" data-f="b2c" aria-pressed="false">B2C</button></div>
     <div class="inds" id="inds"></div>
+    <div class="anyb rv"><p>Don't see your industry? Tell us how customers reach you, and we'll tell you honestly if we can help.</p><a class="btn p" href="#contact">GET FREE AI AUDIT</a></div>
   </div>
 </section>
 
@@ -705,7 +713,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <div class="faq rv" id="faqlist">
       <details><summary>Will customers know they're talking to AI?<i></i></summary><div class="ans"><p>Yes, and we recommend it. Our AI assistants sound natural and helpful, introduce themselves honestly, and pass the conversation to a person whenever the customer asks or the AI isn't sure.</p></div></details>
       <details><summary>What if the AI says something wrong?<i></i></summary><div class="ans"><p>The AI only answers from information you approve, follows rules we set together, and hands over when unsure. You can read every conversation, and we review them weekly.</p></div></details>
-      <details><summary>Do you work with B2C businesses or only B2B?<i></i></summary><div class="ans"><p>Both. B2B teams use us for lead qualification and sales follow-up. B2C businesses like clinics, salons, real estate, education and online stores use us for bookings, support and re-engagement.</p></div></details>
+      <details><summary>Which industries do you work with?<i></i></summary><div class="ans"><p>Any business whose customers call, message or fill in a form. For B2C, that means bookings, support and follow-up for real estate, home services, restaurants, online stores, salons, clinics, garages, education and more. For B2B, it means lead qualification and sales follow-up. If AI is not a good fit for your business, we'll tell you.</p></div></details>
       <details><summary>Do I have to run anything myself?<i></i></summary><div class="ans"><p>No. A real person from Brightlume sets it up, checks it, fixes problems and makes changes for you. You get a weekly update showing the calls and chats handled.</p></div></details>
       <details><summary>What if I test it and don't like it?<i></i></summary><div class="ans"><p>Tell us what is wrong and we fix it. The second half of the setup fee is due only when you approve it. If you decide not to go live, you don't pay that half. The first half pays for the build work and is not refunded.</p></div></details>
       <details><summary>What happens if I use my full monthly allowance?<i></i></summary><div class="ans"><p>We warn you at 80%. If you want more, you approve it first. If you don't, the AI stops answering until your next month starts. We never charge you extra without your yes.</p></div></details>
@@ -736,7 +744,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Company *<input id="f-company" name="company" required autocomplete="organization"></label>
       <label>Website *<input id="f-site" name="website" required placeholder="example.com"></label>
       <label>Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-      <label>Business type<select id="f-industry" name="industry"><option>B2B services</option><option>Clinic / healthcare</option><option>Real estate</option><option>E-commerce</option><option>Education</option><option>Local services</option><option>SaaS / tech</option><option>Other</option></select></label>
+      <label>Business type<select id="f-industry" name="industry"><option>B2B services</option><option>Clinic / healthcare</option><option>E-commerce</option><option>Education</option><option>Garage / car dealer</option><option>Home / local services</option><option>Industrial / manufacturing</option><option>Legal / finance</option><option>Real estate</option><option>Restaurant / hotel</option><option>SaaS / tech</option><option>Salon / spa / fitness</option><option>Other</option></select></label>
       <div class="full a-sub"><b>Your business today</b><span>Eight quick questions. "Not sure" is fine.</span></div>
       <label>Enquiries per month<select data-q="vol" data-label="enquiries_per_month" name="enquiries_per_month" required><option value="">Choose one</option><option value="low">Under 50</option><option value="mid">50 to 200</option><option value="busy">200 to 500</option><option value="high">Over 500</option><option value="unsure">Not sure</option></select></label>
       <label>How fast do you usually reply?<select data-q="speed" data-label="reply_speed" name="reply_speed" required><option value="">Choose one</option><option value="now">Within 5 minutes</option><option value="hour">Within an hour</option><option value="day">The same day</option><option value="late">Next day or later</option><option value="unsure">Not sure</option></select></label>
@@ -835,13 +843,13 @@ $('tools').innerHTML = [...tools, ...tools].map(t => `<span>${t}</span>`).join('
 const UC = [
   { t: 'Lead response', k: 'B2B', who: 'Agencies, consultancies, SaaS, IT and financial services.', b: 'Form and ad leads wait hours for a reply. By then they have booked a call with a competitor.', a: 'Every lead gets a personal reply in under a minute, is qualified with your questions and booked straight onto a sales rep\'s calendar.',
     s: [['New lead arrives', 'Google Ads form, LinkedIn, website', '0s'], ['AI replies personally', 'Email + WhatsApp, in their language', '<60s'], ['Qualifies the lead', 'Budget, timeline, need, company size', '2 min'], ['Books the call', 'Picks a slot on your rep\'s calendar', '4 min'], ['Updates CRM & alerts rep', 'Score, notes and summary in Slack', 'instant']] },
-  { t: 'Appointment booking', k: 'B2C', who: 'Clinics, dentists, salons, spas, fitness studios and tutors.', b: 'Patients message at night or call when the front desk is busy. Many never get a reply and book elsewhere.', a: 'An AI receptionist answers chats and calls 24/7, books the right service and slot, and sends reminders to reduce no-shows.',
+  { t: 'Appointment booking', k: 'B2C', who: 'Salons, clinics, home services, garages, restaurants, fitness studios and tutors.', b: 'Customers message at night or call when the front desk is busy. Many never get a reply and book elsewhere.', a: 'An AI receptionist answers chats and calls 24/7, books the right service and slot, and sends reminders to reduce no-shows.',
     s: [['Customer messages or calls', 'WhatsApp, Instagram, phone', '0s'], ['AI answers questions', 'Prices, services, location', '<30s'], ['Finds a free slot', 'Checks your live booking calendar', '1 min'], ['Confirms the booking', 'Sends confirmation and directions', '2 min'], ['Sends reminders', '24h and 2h before the visit', 'auto']] },
   { t: 'Customer support', k: 'B2C', who: 'Online stores, subscription brands, education and service businesses.', b: 'The same 20 questions fill your inbox every day, and customers wait a day for simple answers.', a: 'An AI assistant answers common questions instantly from your help content, checks order status, and passes complex cases to your team with full context.',
     s: [['Question comes in', 'Chat, email, WhatsApp, DMs', '0s'], ['AI finds the answer', 'From your approved help content', '<10s'], ['Checks the order', 'Looks up status in Shopify or your system', '20s'], ['Resolves or hands over', 'Escalates with a summary', '1 min'], ['Logs & learns', 'Tags the topic for weekly review', 'auto']] },
   { t: 'Sales follow-up', k: 'B2B', who: 'B2B services, real estate, education and high-ticket sales.', b: 'Leads that were not ready to buy are forgotten after one or two follow-ups.', a: 'Automated, personalised follow-up keeps every lead warm for months, and alerts your team the moment someone is ready to talk.',
     s: [['Lead goes quiet', 'No reply after first contact', 'day 0'], ['AI writes follow-up', 'Personal, based on their enquiry', 'day 2'], ['Shares useful content', 'Guides, offers, answers', 'day 7'], ['Detects buying signal', 'Reply, click or revisit', 'live'], ['Alerts your team', 'Hot lead with full history', 'instant']] },
-  { t: 'Win-back & reviews', k: 'B2C', who: 'Restaurants, clinics, salons, stores and local services.', b: 'Happy customers never leave reviews, and past customers quietly stop coming back.', a: 'After each visit, AI asks happy customers for a Google review, catches unhappy ones privately, and invites lapsed customers back with a personal offer.',
+  { t: 'Win-back & reviews', k: 'B2C', who: 'Restaurants, hotels, salons, garages, stores and local services.', b: 'Happy customers never leave reviews, and past customers quietly stop coming back.', a: 'After each visit, AI asks happy customers for a Google review, catches unhappy ones privately, and invites lapsed customers back with a personal offer.',
     s: [['Visit or order completed', 'Triggered from your POS or CRM', '0'], ['AI checks satisfaction', 'Quick WhatsApp or SMS message', '2h'], ['Routes the answer', 'Happy: review link · unhappy: manager', 'instant'], ['Finds lapsed customers', 'No visit in their usual cycle', 'weekly'], ['Sends a win-back offer', 'Personal message and booking link', 'auto']] }
 ];
 const tabs = $('tabs'), pipe = $('pipe'); let uc = 0, ucStep = 0, ucTimer;
@@ -876,17 +884,82 @@ function drawWave() {
 const waveRO = new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); WW = wave.clientWidth; WH = wave.clientHeight; wave.width = WW * d; wave.height = WH * d; wx.setTransform(d, 0, 0, d, 0, 0); drawWave(); }); waveRO.observe(wave);
 const waveLoop = () => { if (callOn || amp > .09) drawWave(); requestAnimationFrame(waveLoop); };
 if (!RM) requestAnimationFrame(waveLoop);
-const CALL = [
-  ['ai', 'AI receptionist', 'Good evening, Bright Dental, this is the virtual assistant. How can I help you tonight?'],
-  ['cu', 'Caller', 'Hi, I\'ve had a toothache since this morning. Can I see someone tomorrow?'],
-  ['ai', 'AI receptionist', 'I\'m sorry to hear that. I have an emergency slot tomorrow at 9:30 am or 1:15 pm. Which suits you better?'],
-  ['cu', 'Caller', '9:30 please.'],
-  ['ai', 'AI receptionist', 'Done. May I have your full name and mobile number to confirm?'],
-  ['cu', 'Caller', 'It\'s Michael Torres, 555 0142.'],
-  ['ai', 'AI receptionist', 'Thank you, Michael. You\'re booked for 9:30 am tomorrow. I\'ve sent the details by text. Feel better soon.'],
-  ['sys', '', '✓ Appointment booked · SMS sent · summary emailed to front desk']
-];
-const tx = $('tx'), ctime = $('ctime'), pb = $('playcall'); let callTimers = [], clock;
+const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu = caller, sys = result)
+  ['Real estate', 'Your real estate agency', '8:12 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'Hi, is the two-bedroom flat on Park Road still available?'],
+    ['ai', 'Yes, it is. I can book you a viewing on Thursday at 5:30 pm or Saturday at 11 am. Which suits you?'],
+    ['cu', 'Saturday, please.'],
+    ['ai', 'Great. May I have your name and number? And when are you hoping to move?'],
+    ['cu', 'Laura Bennett, 555 0142. Within two months.'],
+    ['ai', 'Thank you, Laura. You\'re booked for Saturday at 11 am. I\'ve sent you the address by text.'],
+    ['sys', '✓ Viewing booked · text sent · agent notified']]],
+  ['Home services', 'Your plumbing company', '6:40 am', [
+    ['ai', 'Good morning, thanks for calling. I\'m the AI assistant. What do you need help with?'],
+    ['cu', 'My kitchen sink is leaking badly. Can someone come today?'],
+    ['ai', 'Sorry to hear that. We have a plumber free today at 9 am or 2 pm. Which is better?'],
+    ['cu', '9 am, please.'],
+    ['ai', 'Done. What is your name, address and phone number?'],
+    ['cu', 'Michael Torres, 18 Mill Lane, 555 0167.'],
+    ['ai', 'Thank you, Michael. You\'re booked for 9 am today. I\'ve sent the details by text and told the team it\'s urgent.'],
+    ['sys', '✓ Job booked · text sent · team alerted']]],
+  ['Restaurant', 'Your restaurant', '7:25 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. Would you like to book a table?'],
+    ['cu', 'Yes, a table for six tomorrow at eight. One of us has a nut allergy.'],
+    ['ai', 'For six people tomorrow I have 7:30 or 8:15 pm. Which would you like?'],
+    ['cu', '8:15 is fine.'],
+    ['ai', 'I\'ll pass the allergy to the team, and they\'ll call you to confirm it. May I have your name and number?'],
+    ['cu', 'Priya Shah, 555 0118.'],
+    ['ai', 'Thank you, Priya. Your table for six is booked for tomorrow at 8:15 pm.'],
+    ['sys', '✓ Table booked · allergy passed to the team · text sent']]],
+  ['Salon & spa', 'Your salon', '9:05 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'How much is a cut and colour, and do you have anything on Friday?'],
+    ['ai', 'A cut and colour starts from $120. On Friday I have 10 am or 3:30 pm. Would you like one of those?'],
+    ['cu', '3:30, with Emma if she\'s free.'],
+    ['ai', 'Emma is free at 3:30. May I have your name and number?'],
+    ['cu', 'Chloe Martin, 555 0185.'],
+    ['ai', 'You\'re booked, Chloe. Friday at 3:30 pm with Emma. I\'ll remind you the day before.'],
+    ['sys', '✓ Appointment booked · reminder set · calendar updated']]],
+  ['Online store', 'Your online store', '10:20 pm', [
+    ['ai', 'Hello, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'I ordered some running shoes last week. Where are they?'],
+    ['ai', 'I can check that for you. What is your order number?'],
+    ['cu', 'It\'s 4471.'],
+    ['ai', 'Thank you. Your order was sent on Monday and should arrive tomorrow. Shall I text you the tracking link?'],
+    ['cu', 'Yes please. If they don\'t fit, can I swap them?'],
+    ['ai', 'Yes, you can exchange them within 30 days. I\'ve put the steps in the same text.'],
+    ['sys', '✓ Question answered · tracking link sent · call logged']]],
+  ['Garage', 'Your garage', '5:55 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'My car needs a service and the brakes are making a noise.'],
+    ['ai', 'I can book both together. We have tomorrow at 8:30 am or Thursday at 1 pm. Which suits you?'],
+    ['cu', 'Tomorrow morning. How much will the brakes cost?'],
+    ['ai', 'The mechanic needs to look at them first, and will call you with a price before any work. What is your name and number plate?'],
+    ['cu', 'Omar Hassan, KT 2207.'],
+    ['ai', 'Thank you, Omar. You\'re booked for 8:30 am tomorrow.'],
+    ['sys', '✓ Service booked · brake note added · mechanic notified']]],
+  ['Clinic', 'Your clinic', '9:47 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'Can I see someone tomorrow?'],
+    ['ai', 'Yes. I have 9:30 am or 1:15 pm tomorrow. Which suits you better?'],
+    ['cu', '9:30. Will my insurance cover it?'],
+    ['ai', 'I can\'t confirm that, so I\'ll ask the front desk to check and call you. May I have your name and number?'],
+    ['cu', 'Daniel Price, 555 0133.'],
+    ['ai', 'Thank you, Daniel. You\'re booked for 9:30 am tomorrow, and the front desk will call you about insurance.'],
+    ['sys', '✓ Appointment booked · insurance question passed to front desk']]],
+  ['B2B services', 'Your company', '5:50 pm', [
+    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['cu', 'We need IT support for our office. Do you work with companies our size?'],
+    ['ai', 'Very likely. How many people are in your team, and when would you like to start?'],
+    ['cu', 'About 40 people, starting next month.'],
+    ['ai', 'That\'s a good fit. Our sales team can call you tomorrow at 10 am or 2 pm. Which is better?'],
+    ['cu', '10 am. It\'s Grace Cole, 555 0156.'],
+    ['ai', 'Thank you, Grace. The call is booked for 10 am tomorrow, and the team will have your notes.'],
+    ['sys', '✓ Sales call booked · lead scored · CRM updated']]]
+].map(([label, biz, when, lines]) => ({ label, biz, when, lines: lines.map(([k, t]) => [k, k === 'ai' ? 'AI receptionist' : k === 'cu' ? 'Caller' : '', t]) }));
+let CALL = CALLS[0].lines;
+const tx = $('tx'), ctime = $('ctime'), pb = $('playcall'); let callTimers = [], clock, picked = false;
 const addLine = (k, who, text) => { const p = document.createElement('p'); p.className = k; if (who) { const b = document.createElement('b'); b.textContent = who; p.appendChild(b); } p.appendChild(document.createTextNode(text)); tx.appendChild(p); tx.scrollTop = tx.scrollHeight; };
 function playCall() {
   callTimers.forEach(clearTimeout); callTimers = []; clearInterval(clock); tx.innerHTML = ''; callOn = true; let sec = 0; ctime.textContent = '00:00';
@@ -895,8 +968,17 @@ function playCall() {
   CALL.forEach(([k, who, text]) => { callTimers.push(setTimeout(() => { speaking = k === 'ai' ? 1 : k === 'cu' ? 2 : 0; addLine(k, who, text); }, t)); t += k === 'sys' ? 0 : Math.max(1800, text.length * 45); });
   callTimers.push(setTimeout(() => { speaking = 0; callOn = false; clearInterval(clock); pb.textContent = '↻ REPLAY SAMPLE CALL'; }, t + 600));
 }
-if (RM) { CALL.forEach(c => addLine(...c)); pb.style.display = 'none'; }
-else { pb.addEventListener('click', playCall); const vIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { playCall(); vIO.disconnect(); } }, { threshold: .5 }); vIO.observe(wave); }
+const callPicks = $('picks');
+callPicks.innerHTML = CALLS.map(c => `<button type="button">${c.label.replace('&', '&amp;')}</button>`).join('');
+function pickCall(i) {
+  CALL = CALLS[i].lines; $('cbiz').textContent = CALLS[i].biz; $('cwhen').textContent = 'AI receptionist · inbound call, ' + CALLS[i].when;
+  [...callPicks.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  if (RM) { tx.innerHTML = ''; CALL.forEach(c => addLine(...c)); tx.scrollTop = 0; }
+}
+pickCall(0);
+callPicks.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickCall([...callPicks.children].indexOf(b)); if (!RM) { picked = true; playCall(); } });
+if (RM) pb.style.display = 'none';
+else { pb.addEventListener('click', playCall); const vIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!picked) playCall(); vIO.disconnect(); } }, { threshold: .5 }); vIO.observe(wave); }
 
 document.querySelectorAll('.svc').forEach(c => c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - b.left + 'px'); c.style.setProperty('--y', e.clientY - b.top + 'px'); }));
 
@@ -917,10 +999,23 @@ function roi() {
 RG.forEach(r => r.addEventListener('input', roi)); roi();
 
 /* industries */
-const IND = [['b2c', 'Clinics & dental', 'Book appointments 24/7 and answer patient questions instantly.'], ['b2c', 'Real estate', 'Reply to property enquiries in seconds and book viewings.'], ['b2c', 'E-commerce', 'Answer order questions, recover carts and ask for reviews.'], ['b2c', 'Education & coaching', 'Qualify student enquiries and book counselling calls.'], ['b2c', 'Salons, spas & fitness', 'Fill the calendar and bring lapsed clients back.'], ['b2b', 'Agencies & consultancies', 'Qualify inbound leads and book discovery calls automatically.'], ['b2b', 'SaaS & technology', 'Route demo requests, follow up trials and alert sales.'], ['b2b', 'Industrial & manufacturing', 'Answer quote requests quickly and track every RFQ.'], ['b2b', 'Professional & financial services', 'Screen enquiries and keep prospects warm for months.']];
+const IND = [ // type, industry, what a customer asks, what the AI does
+  ['b2c', 'Real estate', 'Is this flat still available?', 'Replies in seconds, asks about budget and move date, and books the viewing.'],
+  ['b2c', 'Home services', 'Can someone come today?', 'Takes the job details, books a visit and flags urgent jobs to your team.'],
+  ['b2c', 'Restaurants & hotels', 'Do you have a table for six?', 'Books tables and rooms, and passes special requests to your team.'],
+  ['b2c', 'Online stores', 'Where is my order?', 'Checks order status, explains returns and follows up on abandoned carts.'],
+  ['b2c', 'Salons, spas & fitness', 'Anything free on Friday?', 'Fills the calendar, sends reminders and brings lapsed clients back.'],
+  ['b2c', 'Clinics & healthcare', 'Can I be seen tomorrow?', 'Books appointments and answers general questions. Medical questions go to your staff.'],
+  ['b2c', 'Garages & car dealers', 'Can I book a service?', 'Books services and test drives, and answers questions about your stock.'],
+  ['b2c', 'Education & coaching', 'When does the next course start?', 'Answers course questions, qualifies students and books counselling calls.'],
+  ['b2b', 'Agencies & consultancies', 'Can you help with our project?', 'Asks about budget, timeline and need, then books a discovery call.'],
+  ['b2b', 'SaaS & technology', 'Can I see a demo?', 'Books demos, follows up on trials and alerts sales.'],
+  ['b2b', 'Industrial & manufacturing', 'Can you quote for 500 units?', 'Collects the details, passes them to your team and follows up every quote.'],
+  ['b2b', 'Legal, finance & professional', 'Can you help with our contract?', 'Screens enquiries, books consultations and leaves advice to your experts.']
+];
 const inds = $('inds');
-inds.innerHTML = IND.map(([k, t, d]) => `<div class="ind" data-k="${k}"><span class="k${k === 'b2c' ? ' c' : ''}">${k.toUpperCase()}</span><h3>${t.replace('&', '&amp;')}</h3><p>${d}</p></div>`).join('');
-document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); [...inds.children].forEach(c => c.classList.toggle('dim', f !== 'all' && c.dataset.k !== f)); });
+inds.innerHTML = IND.map(([k, t, q, d]) => `<div class="ind" data-k="${k}"><span class="k${k === 'b2c' ? ' c' : ''}">${k.toUpperCase()}</span><h3>${t.replace('&', '&amp;')}</h3><p class="q">“${q}”</p><p>${d}</p></div>`).join('');
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); [...inds.children].forEach(c => c.hidden = f !== 'all' && c.dataset.k !== f); });
 
 /* FAQ */
 document.querySelectorAll('#faqlist details').forEach(d => {
@@ -941,7 +1036,7 @@ if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href 
    It judges only the answers given in the form, and says so in the report. */
 const AUDIT_WORDS = { // who they serve, one event, several events
   'Clinic / healthcare': ['patients', 'appointment', 'appointments'], 'Real estate': ['buyers', 'viewing', 'viewings'], 'E-commerce': ['shoppers', 'order', 'orders'],
-  'Education': ['students', 'counselling call', 'counselling calls'], 'Local services': ['customers', 'job', 'jobs'], 'SaaS / tech': ['prospects', 'demo', 'demos'],
+  'Education': ['students', 'counselling call', 'counselling calls'], 'Home / local services': ['customers', 'job', 'jobs'], 'Garage / car dealer': ['customers', 'visit', 'visits'], 'Industrial / manufacturing': ['buyers', 'sales call', 'sales calls'], 'Legal / finance': ['clients', 'consultation', 'consultations'], 'Restaurant / hotel': ['guests', 'reservation', 'reservations'], 'Salon / spa / fitness': ['clients', 'appointment', 'appointments'], 'SaaS / tech': ['prospects', 'demo', 'demos'],
   'B2B services': ['prospects', 'discovery call', 'discovery calls'], 'Other': ['customers', 'booking', 'bookings']
 };
 /* each area: weight, score per answer (null = not relevant), words to look for in the note, and the advice */
@@ -1133,7 +1228,7 @@ const KB = [
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualifies the lead and books them onto your calendar.', ['Voice receptionist', 'Pricing']],
   [/automat|what do you|service|offer|do you do/i, 'We build:\n• AI chat & WhatsApp automation\n• AI voice receptionist\n• Workflow automation (n8n, Make, Zapier)\n• AI CRM & follow-up\n• AI-powered ads, landing pages and content\n• Reporting dashboards', ['Pricing', 'Who do you work with?']],
   [/fast|long|time|launch|when|setup|weeks/i, 'Typical timeline: the free audit is instant, we plan the work together in week 1, build and test in weeks 2–3, live by week 4. We then review and improve every week.', ['Get free audit', 'Pricing']],
-  [/who|industr|b2b|b2c|clinic|real estate|commerce|store|business/i, 'Both B2B and B2C. Clinics, real estate, e-commerce, education, salons and fitness on the B2C side; agencies, SaaS, industrial and professional services on the B2B side.', ['What do you automate?', 'Get free audit']],
+  [/who|industr|b2b|b2c|clinic|dent|doctor|real estate|property|commerce|store|shop|restaurant|hotel|salon|spa\b|gym|plumb|garage|\bcars?\b|school|law|business/i, 'Any business whose customers call, message or fill in a form.\n\n• B2C: real estate, home services, restaurants and hotels, online stores, salons and fitness, clinics, garages, education\n• B2B: agencies, SaaS, industrial, legal, finance and professional services\n\nNot on the list? The free audit works for any business.', ['What do you automate?', 'Get free audit']],
   [/where|india|located|based|time ?zone|hours/i, 'We\'re based in Hyderabad, India, and work around your business hours in the US, UK or UAE. We reply within one business day.', ['Get free audit']],
   [/found/i, 'We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish a case study.', ['Get free audit']],
   [/case|result|proof|example|client/i, 'We\'re a young agency, so we don\'t publish numbers we can\'t back up. Our founding clients\' results will be published as they come in, and on a call we\'ll show you exactly how we\'d build your workflow.', ['Founding clients', 'Get free audit']],

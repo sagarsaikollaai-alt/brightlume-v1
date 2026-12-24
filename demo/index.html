@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>WhatsApp assistant demo | Brightlume</title>
-<meta name="description" content="See how an AI assistant answers a patient at night, books the visit and tells your team.">
+<meta name="description" content="See how an AI assistant answers a customer at night, books them in and tells your team. Pick a business like yours.">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
@@ -23,6 +23,7 @@ h2{font-weight:500;font-size:20px;line-height:1.3;margin:0 0 10px}
 button,.btn{font:500 16px Outfit,sans-serif;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .pri{background:var(--acc);border-color:var(--acc);color:#fff}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pickl{margin:0 0 10px;font-weight:500}.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.picks button{min-height:44px;padding:8px 16px}.picks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
 .chat{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:600px;position:relative}
 .bar{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -47,7 +48,7 @@ input{font:400 16px Outfit,sans-serif;flex:1;min-height:46px;padding:8px 16px;bo
 /* video layout: 1080 x 1350 */
 .card{display:none}
 body.v{width:1080px;height:1350px;overflow:hidden;background:var(--navy);font-size:36px;line-height:1.38}
-.v .page{padding:0;max-width:none}.v .top,.v .intro,.v .chips,.v form,.v .fine,.v .cta{display:none}
+.v .page{padding:0;max-width:none}.v .acts,.v .top,.v .intro,.v .pickl,.v .picks,.v .chips,.v form,.v .fine,.v .cta{display:none}
 .v .stage{display:block}.v .chat{height:980px;border:0;border-radius:0}
 .v .bar{padding:26px 48px}.v .bar b{font-size:38px}.v .bar small{font-size:28px}.v .bar time{font-size:38px}
 .v .log{padding:32px 48px;overflow:hidden}.v .log>div{gap:20px}.v .msg{padding:20px 28px;border-radius:28px;border-bottom-left-radius:8px}.v .msg.p{border-radius:28px 28px 8px 28px}
@@ -62,66 +63,133 @@ body.v{width:1080px;height:1350px;overflow:hidden;background:var(--navy);font-si
 <div class="card" id="card"><strong></strong><span></span></div>
 <div class="page">
 <div class="top"><a href="/">Brightlume</a></div>
-<div class="intro"><h1>A patient messages at 9:42 PM. Who replies?</h1>
-<p class="lede">Watch one evening conversation, or be the patient and type your own questions.</p>
-<div class="acts"><button class="pri" id="play">Watch the demo</button><button id="try">Try it yourself</button></div></div>
+<div class="intro"><h1>A customer messages at 9:42 PM. Who replies?</h1>
+<p class="lede">Pick a business like yours. Watch one evening conversation, or be the customer and type your own questions.</p>
+</div>
+<p class="pickl" id="pickl">Choose a business</p><div class="picks" id="picks" role="group" aria-labelledby="pickl"></div>
+<div class="acts"><button class="pri" id="play">Watch the demo</button><button id="try">Try it yourself</button></div>
 <div class="stage">
-<section class="chat" aria-label="Chat with the clinic assistant">
-<div class="bar"><div><b id="cn">Your Dental Clinic</b><small>AI assistant</small></div><time id="clock">9:42 PM</time></div>
+<section class="chat" aria-label="Chat with the assistant">
+<div class="bar"><div><b id="cn">Your business</b><small>AI assistant</small></div><time id="clock">9:42 PM</time></div>
 <div class="log" id="log" tabindex="0" aria-label="Messages"><div id="list" aria-live="polite"></div></div>
 <div class="chips" id="chips"></div>
-<form id="f"><input id="q" aria-label="Type as a patient" placeholder="Type as a patient" autocomplete="off" maxlength="200"><button class="pri">Send</button></form>
+<form id="f"><input id="q" aria-label="Type as a customer" placeholder="Type as a customer" autocomplete="off" maxlength="200"><button class="pri">Send</button></form>
 </section>
-<section class="team"><div><h2>Tomorrow's calendar</h2><ul class="slots" id="slots"></ul></div>
+<section class="team"><div><h2 id="cal">Tomorrow's calendar</h2><ul class="slots" id="slots"></ul></div>
 <div><h2>For your team</h2><p class="note" id="note">Nothing waiting.</p></div></section>
 </div>
-<p class="fine">This is a sample. The dentist, patients, prices and times are made up, and the replies are pre-written. Your own assistant answers from information you approve.</p>
-<div class="cta"><h2>Want to see this for your clinic?</h2><p class="lede">You pay half the setup fee to start, and the other half only after you've tested it and approved it.</p><a class="btn pri" href="https://calendar.app.google/woJK4RyA2WthFBVm6">Book a 15-minute call</a></div>
+<p class="fine">This is a sample. The businesses, people, prices and times are made up, and the replies are pre-written. Your own assistant answers from information you approve.</p>
+<div class="cta"><h2>Want to see this for your business?</h2><p class="lede">Not on the list? It works for any business whose customers call or message. You pay half the setup fee to start, and the other half only after you've tested it and approved it.</p><a class="btn pri" href="https://calendar.app.google/woJK4RyA2WthFBVm6">Book a 15-minute call</a></div>
 </div>
 <script>
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search),V=P.has('video');
-const clinic=(P.get('clinic')||'Your Dental Clinic').slice(0,48);$('cn').textContent=clinic;
-const SL=['10:30 AM','1:00 PM','5:30 PM'];let booked={},timers=[],raf=0,st,name='';
-function board(b,n){$('slots').innerHTML='';[['9:00 AM','Existing patient'],...SL.map(s=>[s,b[s]||'Open'])].forEach(([t,w])=>{const l=document.createElement('li'),a=document.createElement('time'),c=document.createElement('span');a.textContent=t;c.textContent=b[t]?w+' (new)':w;if(b[t])c.className='new';l.append(a,c);$('slots').append(l)});$('note').textContent=n||'Nothing waiting.';$('note').className='note'+(n?' on':'')}
+/* one sample per business. script: customer and assistant take turns, ending with a question for the team */
+const PACKS={
+home:{label:'Home services',biz:'Your Plumbing Company',who:'A customer',busy:'Existing job',slots:['10:30 AM','1:00 PM','5:30 PM'],open:'We are open Monday to Saturday, 8 AM to 6 PM.',back:'when we open at 8 AM',
+place:'We cover the whole city and come to you.',offer:'A plumber is free tomorrow at',done:s=>`A plumber will visit tomorrow at ${s}.`,visit:'a visit',
+price:'A call-out is $80, and that includes the first half hour. The plumber agrees any other cost with you before starting.',quick:'A call-out is $80.',prices:[],
+urgent:[/gas|spark|fire|smoke|electric shock|burst|flood/,'URGENT: a customer reports a possible emergency. Call them now.',"That may be urgent. I've alerted the team now. For a burst pipe, turn off your main water valve if you can. If you smell gas or see sparks, leave the building and call the emergency line."],
+expert:[/how do i|fix it myself|what('?s| is) wrong|need replac|new (boiler|pipe|tap)|(do|will) i need/,'A customer has a technical question. Please reply.',"The plumber needs to see it to answer that. I've passed your question to the team."],
+extra:[/guarantee|warranty|insur/,'A customer asked about guarantees. Please reply.',"I'll ask the team to confirm that in writing for you."],
+trouble:[/leak|drip|block|clog|no hot water|broken|not working|toilet|sink|boiler|heater|\btap\b|pipe/,'Sorry to hear that. ',' If water is pouring out or you smell gas, tell me now.'],
+script:['Hi, my kitchen sink is leaking. Can someone come tomorrow?',"Hi, I'm the company's AI assistant. Sorry to hear that. Is water pouring out, or is it a slow drip?",'A slow drip under the sink','Thanks. A plumber is free tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?','10:30. How much is the visit?','A call-out is $80, and any other cost is agreed with you first. To book 10:30, what is your full name?','Maria Fernandes',"You're booked, Maria. A plumber will visit tomorrow at 10:30 AM. I'll remind you in the morning.",'Will I need a new pipe?',"The plumber needs to see it to answer that. I've passed your question to the team."],
+ask:'Maria asks if a new pipe is needed. Please reply.',chips:['My sink is leaking','How much is a visit?','Are you open on Saturday?','A pipe has burst','Do you guarantee the work?','Can I speak to a person?']},
+estate:{label:'Real estate',biz:'Your Real Estate Agency',who:'A customer',busy:'Existing viewing',slots:['10:30 AM','1:00 PM','5:30 PM'],open:'We are open Monday to Saturday, 9 AM to 6 PM.',back:'when we open at 9 AM',
+place:'The flat is on Park Road, five minutes from the station.',offer:'I can arrange a viewing tomorrow at',done:s=>`Your viewing is tomorrow at ${s}.`,visit:'a viewing',
+price:'The two-bedroom flat on Park Road is $1,850 a month. The deposit is one month of rent.',quick:'The rent is $1,850 a month.',prices:[[/deposit/,'The deposit is one month of rent, $1,850.']],
+urgent:[/gas|fire|smoke|flood|burst|locked out/,'URGENT: a tenant reports a possible emergency. Call them now.',"That may be urgent. I've alerted the team now. If anyone is in danger, leave the building and call the emergency services."],
+expert:[/negotia|take less|lower|discount|offer|contract|legal|mortgage/,'A customer has a question for the agent. Please reply.',"Only the agent can answer that. I've passed your question to the team."],
+extra:[/\bpets?\b|\bdogs?\b|\bcats?\b|furnish|balcony|lift|elevator/,'A customer asked for a detail about the flat. Please check.',"I don't have that detail, so I've asked the agent to check it for you."],
+trouble:[/still available|two.?bed|2.?bed|flat|apartment|house|property|\brent/,'Yes, the two-bedroom flat on Park Road is available. ',''],
+script:['Hi, is the two-bedroom flat on Park Road still available?',"Hi, I'm the agency's AI assistant. Yes, it is. When are you hoping to move?",'Within two months','Great. I can arrange a viewing tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?','10:30. How much is the rent?','The rent is $1,850 a month. To book 10:30, what is your full name?','Maria Fernandes',"You're booked, Maria. Your viewing is tomorrow at 10:30 AM. I'll remind you in the morning.",'Would the owner take less?',"Only the agent can answer that. I've passed your question to the team."],
+ask:'Maria asks if the owner would take less rent. Please reply.',chips:['Is the flat still available?','How much is the rent?','Where is it?','Can I bring my dog?','Would the owner take less?','Can I speak to a person?']},
+food:{label:'Restaurant',biz:'Your Restaurant',who:'A guest',cal:"Tomorrow's tables",busy:'Existing table',slots:['6:30 PM','7:45 PM','9:15 PM'],open:'We are open every day, noon to 11 PM.',back:'as soon as they are free',
+place:'We are on Sample Street, next to the metro, with parking behind the building.',offer:'I have a table tomorrow at',done:s=>`Your table is booked for tomorrow at ${s}.`,visit:'a table',
+price:'Main courses are $16 to $28, and the set menu is $35 a person.',quick:'The set menu is $35 a person.',prices:[[/kid|child/,"The children's menu is $12."]],
+urgent:[/allerg|\bnuts?\b|gluten|coeliac|celiac/,'ALLERGY: a guest mentioned an allergy. Please call them before the visit.',"Thank you for telling me. I've passed this to the team, and a person will confirm with you what is safe to eat."],
+expert:[/ingredient|contain|halal|kosher/,'A guest asked what is in the food. Please reply.',"I won't guess about ingredients. I've passed your question to the team."],
+extra:[/birthday|cake|party(?! of)|private|large group/,'A guest asked about a special occasion. Please reply.',"That sounds lovely. I've asked the team to contact you about it."],
+trouble:[/vegan|vegetarian|menu|terrace|outside|high ?chair/,'Yes, we do. ',''],
+script:['Hi, do you have a table for four tomorrow evening?',"Hi, I'm the restaurant's AI assistant. Yes, we do. Would you like to sit inside or on the terrace?",'The terrace, please','I have a table tomorrow at 6:30 PM, 7:45 PM or 9:15 PM. Which suits you?','7:45. Do you have vegetarian dishes?','Yes, we have a vegetarian menu. To book 7:45, what is your full name?','Maria Fernandes',"You're booked, Maria. Your table is booked for tomorrow at 7:45 PM. I'll remind you in the afternoon.",'One of us has a nut allergy',"Thank you for telling me. I've passed this to the team, and a person will confirm with you what is safe to eat."],
+pick:1,ask:'ALLERGY: Maria says one guest has a nut allergy. Please call before the visit.',remind:"I'll remind you in the afternoon.",chips:['Do you have a table tomorrow?','How much is the set menu?','Do you have vegetarian dishes?','I have a nut allergy','Can you do a birthday cake?','Can I speak to a person?']},
+salon:{label:'Salon & spa',biz:'Your Salon',who:'A client',busy:'Existing client',slots:['10:30 AM','1:00 PM','5:30 PM'],open:'We are open Tuesday to Sunday, 10 AM to 8 PM.',back:'when we open at 10 AM',
+place:'We are on Sample Street, next to the metro.',offer:'Emma is free tomorrow at',done:s=>`Tomorrow at ${s} with Emma.`,visit:'an appointment',
+price:'A cut is $55, a cut and colour starts from $120, and a massage is $90.',quick:'A cut is $55, and a cut and colour starts from $120.',prices:[[/colou?r|highlight|balayage/,'A cut and colour starts from $120. Emma confirms the price before she starts.'],[/massage/,'A one-hour massage is $90.'],[/nail|manicure/,'A manicure is $40.']],
+urgent:[/burn|swell|swollen|reaction|rash|bleed/,'URGENT: a client reports a reaction. Call them now.',"I've alerted the team now. If you have trouble breathing or your face is swelling, call the emergency services."],
+expert:[/will it suit|damage|bleach|correct|pregnan|do i need/,'A client has a question for the stylist. Please reply.',"The stylist needs to answer that. I've passed your question to the team."],
+extra:[/gift|voucher|package|member/,'A client asked about vouchers or packages. Please reply.',"I've asked the team to send you the options."],
+trouble:[/hair|cut|colou?r|nail|massage|facial|beard/,'Yes, we can do that. ',''],
+script:['Hi, can I get a cut and colour tomorrow?',"Hi, I'm the salon's AI assistant. Yes, we can do that. Is your hair short, medium or long?",'Medium','Thanks. Emma is free tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?','10:30. How much will it be?','A cut and colour starts from $120. Emma confirms the price before she starts. To book 10:30, what is your full name?','Maria Fernandes',"You're booked, Maria. Tomorrow at 10:30 AM with Emma. I'll remind you in the morning.",'Will bleach damage my hair?',"The stylist needs to answer that. I've passed your question to the team."],
+ask:'Maria asks if bleach will damage her hair. Please reply.',chips:['Can I get a haircut?','How much is a cut and colour?','Are you open on Sunday?','Do you sell gift vouchers?','Will bleach damage my hair?','Can I speak to a person?']},
+b2b:{label:'B2B services',biz:'Your Company',who:'A prospect',busy:'Existing meeting',slots:['10:30 AM','1:00 PM','5:30 PM'],open:'We are open Monday to Friday, 9 AM to 6 PM.',back:'when we open at 9 AM',
+place:'We work with clients online and visit your office when needed.',offer:'Our sales team is free for a call tomorrow at',done:s=>`Our sales team will call you tomorrow at ${s}.`,visit:'a call',
+price:'IT support starts from $45 a person each month. The sales team gives you an exact quote after a short call.',quick:'Support starts from $45 a person each month.',prices:[],
+urgent:[/hack|breach|ransom|(system|server|network|website|email|everything)( is|s are)? down/,'URGENT: a company reports a serious IT problem. Call them now.',"That sounds urgent. I've alerted the team now and asked them to call you."],
+expert:[/contract|terms|discount|custom|integrat|\bsla\b/,'A prospect has a detailed question. Please reply.',"I want you to get an exact answer, so I've passed your question to the sales team."],
+extra:[/example|case stud|reference|clients/,'A prospect asked for examples of past work. Please reply.',"I've asked the team to send you examples that match your business."],
+trouble:[/support|help|\bit\b|service|project|quote|people|staff|team/,'Yes, we can help with that. ',''],
+script:['Hi, we need IT support for our office. Can you help?',"Hi, I'm the company's AI assistant. Yes, we can. How many people work in your office?",'About 40','Thanks. Our sales team is free for a call tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?','10:30. What does it cost?','It starts from $45 a person each month, and you get an exact quote after the call. To book 10:30, what is your full name?','Maria Fernandes',"You're booked, Maria. Our sales team will call you tomorrow at 10:30 AM. I'll remind you in the morning.",'Can we have a monthly contract?',"I want you to get an exact answer, so I've passed your question to the sales team."],
+ask:'Maria (about 40 people) asks for a monthly contract. Please reply.',chips:['We need IT support','What does it cost?','Do you visit our office?','Can you send examples?','Our server is down','Can I speak to a person?']},
+dental:{label:'Clinic',biz:'Your Clinic',who:'A patient',busy:'Existing patient',slots:['10:30 AM','1:00 PM','5:30 PM'],open:'We are open Monday to Saturday, 9 AM to 7 PM.',back:'when the clinic opens at 9 AM',
+place:'We are on Sample Street, next to the metro, with free parking behind the building.',offer:'Dr. Sana is free tomorrow at',done:s=>`Tomorrow at ${s} with Dr. Sana.`,visit:'a visit',
+price:'A check-up is AED 200, a cleaning is AED 300 and whitening is AED 900.',quick:'The check-up is AED 200.',prices:[[/whiten/,'Whitening is AED 900.'],[/clean/,'A cleaning is AED 300.'],[/brace|align|implant|crown|veneer/,'That depends on what you need, so the dentist gives you a price after a check-up. The check-up is AED 200.']],
+urgent:[/swell|swollen|fever|bleed|can'?t breathe|breathing|swallow|accident|emergency|knocked/,'URGENT: a patient reports a possible emergency. Call them now.',"That may need urgent care. I've alerted the team now. If you have trouble breathing or swallowing, or bleeding that won't stop, go to the nearest emergency department."],
+expert:[/root canal|extract|diagnos|antibiotic|medicine|painkiller|normal\?|do i need/,'A patient has a clinical question. Please reply.',"Only the dentist can advise on that after an exam. I've passed your question to the team."],
+extra:[/insur/,'A patient asked about insurance cover. Please check.',"Cover depends on your plan, so I've asked the team to check it. Which insurer are you with?"],
+trouble:[/pain|hurt|ache|sore|sensitive|broken|chipped/,"Sorry you're in pain. ",' If you have swelling, fever or bleeding, tell me now.'],help:/whiten|clean|brace|implant|crown|veneer|filling|kids|child/,
+script:['Hi, my tooth has hurt since this morning. Can I see a dentist tomorrow?',"Hi, I'm the clinic's AI assistant. Sorry you're in pain. Do you have any swelling, fever or bleeding?",'No, it just hurts when I bite','Thanks. Dr. Sana is free tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?','10:30. How much is the check-up?','The check-up is AED 200. The dentist agrees any treatment price with you first. To book 10:30, what is your full name?','Maria Fernandes',"You're booked, Maria. Tomorrow at 10:30 AM with Dr. Sana. I'll remind you in the morning.",'Will I need a root canal?',"Only the dentist can tell you that after an exam. I've passed your question to the team."],
+ask:'Maria asks if a root canal is needed. Please reply.',chips:['My tooth hurts','How much is a cleaning?','Are you open on Saturday?','My face is swollen','Do you take insurance?','Can I speak to a person?']}
+};
+/* links: /demo/?for=salon opens one business; /demo/?clinic=Name still opens the clinic with that name */
+const named=P.get('clinic');let K=V||named?'dental':PACKS[P.get('for')]?P.get('for'):'home',B=PACKS[K],SL=B.slots;
+const TIMES=[4.6,8,13,16.2,21.4,24.8,31,34,41,44.4];let S=[];
+const guest='Maria Fernandes',taken=()=>({[SL[B.pick||0]]:guest});
+let booked={},timers=[],raf=0,st,name='';
+function board(b,n){$('slots').innerHTML='';[[B.first||(K=='food'?'5:30 PM':'9:00 AM'),B.busy],...SL.map(s=>[s,b[s]||'Open'])].forEach(([t,w])=>{const l=document.createElement('li'),a=document.createElement('time'),c=document.createElement('span');a.textContent=t;c.textContent=b[t]?w+' (new)':w;if(b[t])c.className='new';l.append(a,c);$('slots').append(l)});$('note').textContent=n||'Nothing waiting.';$('note').className='note'+(n?' on':'')}
 function bubble(who,t){const d=document.createElement('div');d.className='msg'+(who=='p'?' p':'');if(t==null){d.className+=' dots';d.innerHTML='<i></i><i></i><i></i>';d.setAttribute('aria-label','Typing')}else d.textContent=t;return d}
-/* scripted minute: [second, who, text] ; who t = typing until next reply */
-const S=[[4.6,'p','Hi, my tooth has hurt since this morning. Can I see a dentist tomorrow?'],[6,'t'],[8,'a',"Hi, I'm the clinic's AI assistant. Sorry you're in pain. Do you have any swelling, fever or bleeding?"],[13,'p','No, it just hurts when I bite'],[14.4,'t'],[16.2,'a','Thanks. Dr. Sana is free tomorrow at 10:30 AM, 1:00 PM or 5:30 PM. Which suits you?'],[21.4,'p','10:30. How much is the check-up?'],[22.8,'t'],[24.8,'a','The check-up is AED 200. The dentist agrees any treatment price with you first. To book 10:30, what is your full name?'],[31,'p','Maria Fernandes'],[32.2,'t'],[34,'a',"You're booked, Maria. Tomorrow at 10:30 AM with Dr. Sana. I'll remind you in the morning."],[41,'p','Will I need a root canal?'],[42.4,'t'],[44.4,'a',"Only the dentist can tell you that after an exam. I've passed your question to the team."]];
 const END=53,LEN=60,ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);let shown=-1;
 function at(t){let n=S.filter(e=>e[0]<=t).length;if(n!==shown){shown=n;const L=$('list');L.innerHTML='';S.slice(0,n).forEach((e,i)=>{if(e[1]=='t'){if(i==n-1)L.append(bubble('a',null))}else L.append(bubble(e[1],e[2]))});
-board(t>=34?{'10:30 AM':'Maria Fernandes'}:{},t>=44.4?'Maria asks if a root canal is needed. Please reply.':'');$('log').scrollTop=1e6}
+board(t>=34?taken():{},t>=44.4?B.ask:'');$('log').scrollTop=1e6}
 const L=$('list'),l=L.lastElementChild;if(l){const a=t-S[n-1][0],k=ease(a/.35);L.style.transform=S[n-1][1]=='a'?'':`translateY(${(1-k)*l.offsetHeight*.6}px)`;l.style.opacity=.15+.85*k;if(S[n-1][1]=='t')[...l.children].forEach((d,i)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(t*6-i*.8)))}
 if(V){const c=$('card'),o=t<4?1-ease((t-3.6)/.4):ease((t-END)/.5);c.style.opacity=o;c.style.visibility=o>0?'':'hidden';const s=t<10?['It\'s 9:42 PM.\nYour clinic is closed.\nA patient messages.','Sample demo. Names, prices and times are made up.']:['Every patient gets an answer, day or night.','Test it before you pay the rest.\nbrightlume.agency'];c.children[0].textContent=s[0];c.children[1].textContent=s[1]}}
 function stop(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];$('list').style.transform='';shown=-1}
-function play(){stop();$('list').innerHTML='';board({},'');const z=performance.now()-4300;const f=n=>{const t=(n-z)/1000;at(t);if(t<50)raf=requestAnimationFrame(f);else{stop();st='idle';booked={'10:30 AM':'Maria Fernandes'}}};raf=requestAnimationFrame(f)}
+function play(){stop();$('list').innerHTML='';board({},'');const z=performance.now()-4300;const f=n=>{const t=(n-z)/1000;at(t);if(t<50)raf=requestAnimationFrame(f);else{stop();st='idle';booked=taken()}};raf=requestAnimationFrame(f)}
 /* try-it mode */
 let slot='',note='';
 function say(t){const d=bubble('a',null);$('list').append(d);$('log').scrollTop=1e6;timers.push(setTimeout(()=>{d.replaceWith(bubble('a',t));board(booked,note);$('log').scrollTop=1e6},900))}
-function start(){stop();$('list').innerHTML='';booked={};note='';slot='';st='idle';board({},'');$('list').append(bubble('a',"Hi, I'm the clinic's AI assistant. I can answer questions or book a visit. How can I help?"));$('q').focus({preventScroll:true})}
-const open=()=>SL.filter(s=>!booked[s]),offer=()=>{const o=open();if(!o.length){note='A patient wants a visit but tomorrow is full. Please call them.';st='idle';return "Tomorrow is now full. I've asked the team to contact you with another time."}st='slot';return 'Dr. Sana is free tomorrow at '+(o.length>1?o.slice(0,-1).join(', ')+' or ':'')+o.at(-1)+(o.length>1?'. Which suits you?':'. Does that work for you?')};
-function pick(x){return open().find(s=>{const[h,m]=s.split(/[: ]/);return new RegExp('(^|\\D)'+h+'([:. ]?'+m+')?(?!\\d)').test(x)})||(/morning|first|earliest/.test(x)&&open()[0])||(/evening|last|latest/.test(x)&&open().at(-1))||(st=='slot'&&open().length==1&&/^(yes|ok|sure|fine)/.test(x)&&open()[0])||''}
-function reply(raw){const x=raw.toLowerCase();
-if(/swell|swollen|fever|bleed|can'?t breathe|breathing|swallow|accident|emergency|knocked/.test(x)&&!/^no\b/.test(x)){st='idle';note='URGENT: a patient reports a possible emergency. Call them now.';return "That may need urgent care. I've alerted the team now. If you have trouble breathing or swallowing, or bleeding that won't stop, go to the nearest emergency department."}
-if(/human|real person|speak to|talk to|call me|receptionist|complain|refund/.test(x)){st='idle';note='A patient asked to speak to a person. Please reply.';return "Of course. I've asked the team to contact you here when the clinic opens at 9 AM."}
-if(/cancel|reschedul|change my/.test(x)){st='idle';note='A patient wants to change or cancel a visit.';return "No problem. I've passed this to the team and they'll confirm the change with you."}
-if(st=='name'&&!/\?|price|cost|how much|insur|where|when/.test(x)){const n=raw.replace(/^(yes( please)?|my name is|i am|i'm|it'?s|this is)[, ]*/i,'').trim();if(n.replace(/[^\p{L}]/gu,'').length<2)return 'What full name should I put on the booking?';booked[slot]=n.slice(0,40);st='idle';return `You're booked, ${n.split(' ')[0].slice(0,20)}. Tomorrow at ${slot} with Dr. Sana. I'll remind you in the morning.`}
-const s=pick(x);if(s&&(st=='slot'||/\d[:.]\d\d|\d ?[ap]m\b|book|appoint|tomorrow/.test(x))){slot=s;st='name';return (/much|price|cost/.test(x)?'The check-up is AED 200. ':'')+`To book ${s}, what is your full name?`}
+function start(){stop();$('list').innerHTML='';booked={};note='';slot='';st='idle';board({},'');$('list').append(bubble('a',`Hi, I'm the AI assistant. I can answer questions or book ${B.visit}. How can I help?`));}
+const open=()=>SL.filter(s=>!booked[s]),offer=()=>{const o=open();if(!o.length){note=`${B.who} wants ${B.visit} but tomorrow is full. Please call them.`;st='idle';return "Tomorrow is now full. I've asked the team to contact you with another time."}st='slot';return B.offer+' '+(o.length>1?o.slice(0,-1).join(', ')+' or ':'')+o.at(-1)+(o.length>1?'. Which suits you?':'. Does that work for you?')};
+function pick(x){return open().find(s=>{const[h,m]=s.split(/[: ]/);return new RegExp('(^|\\D)'+h+'([:. ]?'+m+')?(?!\\d)').test(x)})||(st=='slot'&&/morning|first|earliest/.test(x)&&open()[0])||(st=='slot'&&/evening|last|latest/.test(x)&&open().at(-1))||(st=='slot'&&open().length==1&&/^(yes|ok|sure|fine)/.test(x)&&open()[0])||''}
+function reply(raw){const x=raw.toLowerCase(),pass=r=>{note=r[1];return r[2]};
+if(B.urgent[0].test(x)&&!/^no\b/.test(x)){if(K!='food')st='idle';return pass(B.urgent)}
+if(/human|real person|speak to|talk to|call me|receptionist|complain|refund/.test(x)){st='idle';note=B.who+' asked to speak to a person. Please reply.';return "Of course. I've asked the team to contact you here "+B.back+'.'}
+if(/cancel|reschedul|change my/.test(x)){st='idle';note=`${B.who} wants to change or cancel ${B.visit}.`;return "No problem. I've passed this to the team and they'll confirm the change with you."}
+if(st=='name'&&!/\?|price|cost|how much|insur|where|when/.test(x)){const n=raw.replace(/^(yes( please)?|my name is|i am|i'm|it'?s|this is)[, ]*/i,'').trim();if(n.replace(/[^\p{L}]/gu,'').length<2)return 'What full name should I put on the booking?';booked[slot]=n.slice(0,40);st='idle';return `You're booked, ${n.split(' ')[0].slice(0,20)}. ${B.done(slot)} ${B.remind||"I'll remind you in the morning."}`}
+/* numbers that are not times: "table for 6", "2 bedrooms", "40 people" */
+const y=x.replace(/\b(table for|party of|for|of)\s+\d+(?![\d:.]|\s*[ap]m)/g,' ').replace(/\d+[- ]?(bed|people|guests|adults|kids|children|of us|staff|users|years?|months?|weeks?|days?)/g,' ');
+const s=pick(y);if(s&&(st=='slot'||/\d[:.]\d\d|\d ?[ap]m\b|book|appoint|tomorrow/.test(y))){slot=s;st='name';return (K=='food'&&/vegan|vegetarian/.test(x)?'Yes, we do. ':'')+(/much|price|cost/.test(x)?B.quick+' ':'')+`To book ${s}, what is your full name?`}
 const back=st=='slot'?' Which time would you like tomorrow?':st=='name'?` And what name should I use for ${slot}?`:'';
-if(/root canal|extract|diagnos|antibiotic|medicine|painkiller|normal\?|do i need/.test(x)){note='A patient has a clinical question. Please reply.';return "Only the dentist can advise on that after an exam. I've passed your question to the team."+back}
-if(/price|cost|how much|fee|expensive|charge/.test(x)){if(/whiten/.test(x))return 'Whitening is AED 900.'+back;if(/clean/.test(x))return 'A cleaning is AED 300.'+back;if(/brace|align|implant|crown|veneer/.test(x))return 'That depends on what you need, so the dentist gives you a price after a check-up. The check-up is AED 200.'+back;return 'A check-up is AED 200, a cleaning is AED 300 and whitening is AED 900.'+back}
-if(/insur/.test(x)){note='A patient asked about insurance cover. Please check.';return "Cover depends on your plan, so I've asked the team to check it. Which insurer are you with?"}
-if(/where|address|location|parking|directions/.test(x))return 'We are on Sample Street, next to the metro, with free parking behind the building.'+back;
-if(/hours|open|close|friday|sunday|weekend/.test(x))return 'We are open Monday to Saturday, 9 AM to 7 PM.'+back;
-if(/book|appoint|slot|visit|tomorrow|see a dentist|available|availab/.test(x))return offer();
-if(/pain|hurt|ache|sore|sensitive|broken|chipped/.test(x))return "Sorry you're in pain. "+offer()+' If you have swelling, fever or bleeding, tell me now.';
-if(/whiten|clean|brace|implant|crown|veneer|filling|kids|child/.test(x))return 'Yes, we can help with that. '+offer();
+if(B.expert[0].test(x))return pass(B.expert)+back;
+if(/price|cost|how much|fee\b|fees|expensive|charge/.test(x)||(K=='estate'&&/deposit/.test(x)))return ((B.prices.find(p=>p[0].test(x))||[])[1]||B.price)+back;
+if(B.extra[0].test(x))return pass(B.extra)+(K=='dental'?'':back);
+if(/where|address|location|parking|directions|visit our/.test(x))return B.place+back;
+if(/hours|\bopen\b|close|friday|saturday|sunday|weekend/.test(x))return B.open+back;
+if(/book|appoint|slot|visit|viewing|table|tomorrow|see a dentist|availab/.test(x)&&!B.trouble[0].test(x))return offer();
+if(B.trouble[0].test(x))return B.trouble[1]+offer()+B.trouble[2];
+if(B.help&&B.help.test(x))return 'Yes, we can help with that. '+offer();
 if(/thank|great|perfect/.test(x))return "You're welcome. Is there anything else I can help with?";
-if(/^(hi|hello|hey|salam|good)\b/.test(x))return 'Hello! Would you like to book a visit or ask a question?';
+if(/^(hi|hello|hey|salam|good)\b/.test(x))return `Hello! Would you like to book ${B.visit} or ask a question?`;
 if(st=='slot')return 'Please choose one of these times tomorrow: '+open().join(', ')+'.';
-note='A patient asked something the assistant could not answer: "'+raw.slice(0,80)+'"';return "I'm not sure about that, so I won't guess. I've passed your question to the team."}
+note=B.who+' asked something the assistant could not answer: "'+raw.slice(0,80)+'"';return "I'm not sure about that, so I won't guess. I've passed your question to the team."}
 function send(t){t=t.trim();if(!t)return;if(!st||raf&&shown>=0)start();$('list').append(bubble('p',t));say(reply(t))}
-['My tooth hurts','How much is a cleaning?','Are you open on Saturday?','My face is swollen','Do you take insurance?','Can I speak to a person?'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);$('chips').append(b)});
-$('f').onsubmit=e=>{e.preventDefault();send($('q').value);$('q').value=''};$('play').onclick=()=>{play();if(innerWidth<800)$('log').scrollIntoView({block:'center'})};$('try').onclick=()=>{start();if(innerWidth<800)$('log').scrollIntoView({block:'center'})};
-if(V){document.body.classList.add('v');window.seek=at;window.LEN=LEN;at(0)}else start(),document.activeElement.blur();
+function load(k){K=k;B=PACKS[k];SL=B.slots;$('cn').textContent=k=='dental'&&named?named.slice(0,48):k=='dental'&&V?'Your Dental Clinic':B.biz;$('cal').textContent=B.cal||"Tomorrow's calendar";
+S=[];B.script.forEach((t,i)=>{if(i%2)S.push([TIMES[i-1]+1.4,'t']);S.push([TIMES[i],i%2?'a':'p',t])});
+$('q').placeholder='Type as '+B.who.toLowerCase();$('q').setAttribute('aria-label',$('q').placeholder);
+$('chips').replaceChildren(...B.chips.map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);return b}));$('chips').scrollLeft=0;
+[...$('picks').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))}
+Object.entries(PACKS).forEach(([k,p])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=p.label;b.onclick=()=>{load(k);start()};$('picks').append(b)});load(K);
+$('f').onsubmit=e=>{e.preventDefault();send($('q').value);$('q').value=''};$('play').onclick=()=>{play();if(innerWidth<800)$('log').scrollIntoView({block:'center'})};$('try').onclick=()=>{start();$('q').focus({preventScroll:true});if(innerWidth<800)$('log').scrollIntoView({block:'center'})};
+if(V){document.body.classList.add('v');window.seek=at;window.LEN=LEN;at(0)}else start();
 </script>
 </body>
 </html>
