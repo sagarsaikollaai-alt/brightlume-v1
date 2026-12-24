@@ -412,7 +412,7 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
     </div>
     <div class="rv">
       <div class="call">
-        <div class="call-top"><div class="av"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><select id="cpick" aria-label="Choose a business to see its sample call"></select><small id="cwhen">AI receptionist</small></div><span class="t" id="ctime">00:00</span></div>
+        <div class="call-top"><div class="av"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><select id="cpick" aria-label="Choose a business to see its sample call"></select><small id="cwhen">Sophie, AI receptionist</small></div><span class="t" id="ctime">00:00</span></div>
         <canvas id="wave" aria-hidden="true"></canvas>
         <div class="tx" id="tx" tabindex="0" role="region" aria-label="Sample call"></div>
       </div>
@@ -512,7 +512,7 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   <div class="wrap two">
     <div class="sticky rv"><h2>Questions, <span class="lt">answered.</span></h2><p class="lede">Or ask our chat assistant, bottom right.</p></div>
     <div class="faq rv" id="faqlist">
-      <details><summary>Will customers know it's AI?<i></i></summary><div class="ans"><p>Yes. It says so, and it passes the customer to a person when they ask or when it isn't sure.</p></div></details>
+      <details><summary>Will customers know it's AI?<i></i></summary><div class="ans"><p>It talks naturally and uses a name you choose. If a customer asks, it says it's an AI. Where the law says callers must be told at the start, we add that to the greeting. It passes the customer to a person when they ask or when it isn't sure.</p></div></details>
       <details><summary>What if the AI gets something wrong?<i></i></summary><div class="ans"><p>It only answers from information you approve. You can read every conversation, and we review them weekly.</p></div></details>
       <details><summary>What do I get for the price?<i></i></summary><div class="ans"><p>A fixed price in writing before any work starts, and a monthly allowance of call minutes and chats. A real person sets it up, fixes problems, makes changes and sends you a weekly update. Ad budgets, and WhatsApp message fees that Meta bills to your account, are paid separately.</p></div></details>
       <details><summary>What if I test it and don't like it?<i></i></summary><div class="ans"><p>Tell us what is wrong and we fix it. If you decide not to go live, you don't pay the second half of the setup fee. The first half pays for the build work and is not refunded.</p></div></details>
@@ -574,13 +574,13 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   </div>
 </footer>
 
-<button id="cbtn" type="button" aria-label="Open Brightlume AI assistant" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot">1</span></button>
-<div id="chat" role="dialog" aria-label="Brightlume AI assistant">
-  <div class="ch-top"><div class="av"><svg class="cm-mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blc"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blc)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg></div><div><b>Brightlume assistant</b><small>● Online · automated replies</small></div><button type="button" id="cclose" aria-label="Close assistant">×</button></div>
+<button id="cbtn" type="button" aria-label="Open chat with Sophie" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="dot">1</span></button>
+<div id="chat" role="dialog" aria-label="Chat with Sophie">
+  <div class="ch-top"><div class="av"><svg class="cm-mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blc"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blc)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg></div><div><b>Sophie from Brightlume</b><small>● Online · automated replies</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
   <div id="cmsgs" aria-live="polite"></div>
   <div class="qr" id="qr"></div>
   <form id="cform"><input id="cin" placeholder="Ask about AI automations, pricing…" autocomplete="off" aria-label="Message"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
-  <div class="ch-note">Automated assistant. For anything specific, our founder replies by email.</div>
+  <div class="ch-note">Automated replies. For anything specific, our founder replies by email.</div>
 </div>
 
 <script>
@@ -647,7 +647,7 @@ const waveLoop = () => { if (callOn || amp > .09) drawWave(); requestAnimationFr
 if (!RM) requestAnimationFrame(waveLoop);
 const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu = caller, sys = result)
   ['Real estate', 'Your real estate agency', '8:12 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'Hi, is the two-bedroom flat on Park Road still available?'],
     ['ai', 'Yes, it is. I can book you a viewing on Thursday at 5:30 pm or Saturday at 11 am. Which suits you?'],
     ['cu', 'Saturday, please.'],
@@ -656,7 +656,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Thank you, Laura. You\'re booked for Saturday at 11 am. I\'ve sent you the address by text.'],
     ['sys', '✓ Viewing booked · text sent · agent notified']]],
   ['Home services', 'Your plumbing company', '6:40 am', [
-    ['ai', 'Good morning, thanks for calling. I\'m the AI assistant. What do you need help with?'],
+    ['ai', 'Good morning, thanks for calling. This is Sophie. What do you need help with?'],
     ['cu', 'My kitchen sink is leaking badly. Can someone come today?'],
     ['ai', 'Sorry to hear that. We have a plumber free today at 9 am or 2 pm. Which is better?'],
     ['cu', '9 am, please.'],
@@ -665,7 +665,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Thank you, Michael. You\'re booked for 9 am today. I\'ve sent the details by text and told the team it\'s urgent.'],
     ['sys', '✓ Job booked · text sent · team alerted']]],
   ['Restaurant', 'Your restaurant', '7:25 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. Would you like to book a table?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. Would you like to book a table?'],
     ['cu', 'Yes, a table for six tomorrow at eight. One of us has a nut allergy.'],
     ['ai', 'For six people tomorrow I have 7:30 or 8:15 pm. Which would you like?'],
     ['cu', '8:15 is fine.'],
@@ -674,7 +674,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Thank you, Priya. Your table for six is booked for tomorrow at 8:15 pm.'],
     ['sys', '✓ Table booked · allergy passed to the team · text sent']]],
   ['Salon & spa', 'Your salon', '9:05 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'How much is a cut and colour, and do you have anything on Friday?'],
     ['ai', 'A cut and colour starts from $120. On Friday I have 10 am or 3:30 pm. Would you like one of those?'],
     ['cu', '3:30, with Emma if she\'s free.'],
@@ -683,7 +683,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'You\'re booked, Chloe. Friday at 3:30 pm with Emma. I\'ll remind you the day before.'],
     ['sys', '✓ Appointment booked · reminder set · calendar updated']]],
   ['Online store', 'Your online store', '10:20 pm', [
-    ['ai', 'Hello, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Hello, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'I ordered some running shoes last week. Where are they?'],
     ['ai', 'I can check that for you. What is your order number?'],
     ['cu', 'It\'s 4471.'],
@@ -692,7 +692,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Yes, you can exchange them within 30 days. I\'ve put the steps in the same text.'],
     ['sys', '✓ Question answered · tracking link sent · call logged']]],
   ['Garage', 'Your garage', '5:55 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'My car needs a service and the brakes are making a noise.'],
     ['ai', 'I can book both together. We have tomorrow at 8:30 am or Thursday at 1 pm. Which suits you?'],
     ['cu', 'Tomorrow morning. How much will the brakes cost?'],
@@ -701,7 +701,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Thank you, Omar. You\'re booked for 8:30 am tomorrow.'],
     ['sys', '✓ Service booked · brake note added · mechanic notified']]],
   ['Clinic', 'Your clinic', '9:47 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'Can I see someone tomorrow?'],
     ['ai', 'Yes. I have 9:30 am or 1:15 pm tomorrow. Which suits you better?'],
     ['cu', '9:30. Will my insurance cover it?'],
@@ -710,7 +710,7 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['ai', 'Thank you, Daniel. You\'re booked for 9:30 am tomorrow, and the front desk will call you about insurance.'],
     ['sys', '✓ Appointment booked · insurance question passed to front desk']]],
   ['B2B services', 'Your IT company', '5:50 pm', [
-    ['ai', 'Good evening, thanks for calling. I\'m the AI assistant. How can I help?'],
+    ['ai', 'Good evening, thanks for calling. This is Sophie. How can I help?'],
     ['cu', 'We need IT support for our office. Do you work with companies our size?'],
     ['ai', 'Very likely. How many people are in your team, and when would you like to start?'],
     ['cu', 'About 40 people, starting next month.'],
@@ -718,11 +718,11 @@ const CALLS = [ // button, business, time of call, lines (ai = receptionist, cu 
     ['cu', '10 am. It\'s Grace Cole, 555 0156.'],
     ['ai', 'Thank you, Grace. The call is booked for 10 am tomorrow, and the team will have your notes.'],
     ['sys', '✓ Sales call booked · lead scored · CRM updated']]]
-].map(([label, biz, when, lines]) => ({ label, biz, when, lines: lines.map(([k, t]) => [k, k === 'ai' ? 'AI receptionist' : k === 'cu' ? 'Caller' : '', t]) }));
+].map(([label, biz, when, lines]) => ({ label, biz, when, lines: lines.map(([k, t]) => [k, k === 'ai' ? 'Sophie' : k === 'cu' ? 'Caller' : '', t]) }));
 let CALL = CALLS[0].lines;
 const tx = $('tx'), ctime = $('ctime'), cpick = $('cpick'); let callTimers = [], clock, picked = false, callNo = 0, callSeen = false, callDone = false;
 const addLine = (k, who, text) => { const p = document.createElement('p'); p.className = k; if (who) { const b = document.createElement('b'); b.textContent = who; p.appendChild(b); } p.appendChild(document.createTextNode(text)); tx.appendChild(p); tx.scrollTop = tx.scrollHeight; };
-function pickCall(i) { callNo = i; CALL = CALLS[i].lines; cpick.value = i; $('cwhen').textContent = 'AI receptionist · ' + CALLS[i].when; }
+function pickCall(i) { callNo = i; CALL = CALLS[i].lines; cpick.value = i; $('cwhen').textContent = 'Sophie, AI receptionist · ' + CALLS[i].when; }
 function playCall() {
   callTimers.forEach(clearTimeout); callTimers = []; clearInterval(clock); tx.innerHTML = ''; callOn = true; callDone = false; let sec = 0; ctime.textContent = '00:00';
   clock = setInterval(() => { sec++; ctime.textContent = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }, 1000);
@@ -810,7 +810,7 @@ const AUDIT_AREAS = {
   calls: { name: 'Missed calls', w: 16, score: { rare: 100, some: 50, often: 10, none: null, unsure: 30 }, note: /miss\w*.{0,20}calls?|phone|voicemail|receptionist|unanswered|pick up/i,
     see: { some: 'You miss calls at busy times.', often: 'You miss calls often. Each one could be a new customer.', unsure: 'You are not sure how many calls you miss. Your phone or call log can tell you.' },
     good: 'You rarely miss a call.', why: 'A caller usually wants an answer now, and the next business is one tap away.',
-    self: 'Check your call log every evening and message back each missed number with a link to book.', build: 'An AI receptionist that says it is an AI, answers questions, books {events} and passes urgent calls to your team.' },
+    self: 'Check your call log every evening and message back each missed number with a link to book.', build: 'An AI receptionist that answers questions, books {events} and passes urgent calls to your team.' },
   book: { name: 'Booking and buying', w: 12, score: { self: 100, manual: 45, na: null }, note: /book|appointment|schedul|calendar|no.?show|viewing/i,
     see: { manual: 'You arrange {events} by hand, with messages going back and forth.' },
     good: 'Customers can book or buy online by themselves.', why: 'Each extra message is another chance for someone to drop out.',
@@ -999,12 +999,13 @@ const bot = (t, q) => { const ty = document.createElement('div'); ty.className =
 const me = t => { const d = document.createElement('div'); d.className = 'cm me'; d.textContent = t; cm.appendChild(d); cm.scrollTop = cm.scrollHeight; };
 function toggle(open) {
   chat.classList.toggle('open', open); cbtn.setAttribute('aria-expanded', open); const dot = cbtn.querySelector('.dot'); if (dot) dot.remove();
-  if (open) { if (!greeted) { greeted = true; bot('Hi, I\'m the Brightlume assistant. I can explain how our AI automations work, what they cost and how fast we launch. What brings you here?', ['What do you automate?', 'Pricing', 'Voice receptionist', 'Get free audit']); } setTimeout(() => $('cin').focus({ preventScroll: true }), 300); }
+  if (open) { if (!greeted) { greeted = true; bot('Hi, I\'m Sophie from Brightlume. I can explain how our AI automations work, what they cost and how fast we launch. What brings you here?', ['What do you automate?', 'Pricing', 'Voice receptionist', 'Get free audit']); } setTimeout(() => $('cin').focus({ preventScroll: true }), 300); }
 }
 function answer(t) {
+  if (/\b(are you|r u|is this|is it|am i (talking|speaking|chatting) (to|with))\b.*\b(human|robot|bot|chatbot|ai|machine|computer|automated|a (real |actual )?person|real person)\b|\bare you real\b/i.test(t)) { bot('I\'m Brightlume\'s AI assistant, so my replies are automated. To talk to a person, use the email or phone number in the contact section.', ['Get free audit', 'Pricing']); return; }
   if (/book|audit|meeting|talk|human|founder|contact|demo/i.test(t)) { bot('Great. I\'ll take you to the free AI audit. You\'ll see your results right away. To talk to a person, use the email or phone number beside it.', []); setTimeout(() => { toggle(false); $('contact').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => $('f-name').focus({ preventScroll: true }), 700); }, RM ? 300 : 2200); return; }
   const hit = KB.find(([re]) => re.test(t));
-  if (hit) bot(hit[1], hit[2]); else bot('Good question. I\'m an automated assistant, so our founder will answer that one personally. Want me to open the audit form so you can ask?', ['Get free audit', 'What do you automate?']);
+  if (hit) bot(hit[1], hit[2]); else bot('Good question. Our founder will answer that one personally. Want me to open the audit form so you can ask?', ['Get free audit', 'What do you automate?']);
 }
 qr.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { me(b.textContent); qr.innerHTML = ''; answer(b.textContent); } });
 $('cform').addEventListener('submit', e => { e.preventDefault(); const i = $('cin'), t = i.value.trim(); if (!t) return; i.value = ''; me(t); qr.innerHTML = ''; answer(t); });
