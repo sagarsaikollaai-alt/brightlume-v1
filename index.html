@@ -245,6 +245,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .offer li{position:relative;padding-left:28px}
 .offer li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accsoft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6bff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
 .offer .btn{margin-top:auto;align-self:flex-start}
+.inq{min-width:150px}
+.btn.inq::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.6) 50%,transparent 68%);transform:translateX(-120%);transition:none}
+@keyframes shine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+.btn.inq:focus-visible::after{animation:shine 1.4s ease-in-out infinite}
+@media(hover:hover){.btn.inq:hover{background:var(--acc);color:#fff;transform:translateY(-2px);box-shadow:0 0 0 4px rgba(47,107,255,.16),0 18px 34px -14px rgba(47,107,255,.8)}.btn.inq:hover::after{animation:shine 1.4s ease-in-out infinite}}
 .offer.main{box-shadow:0 0 0 1.5px var(--acc),0 34px 70px -34px rgba(47,107,255,.5)}
 .offer.main .price{color:var(--acc)}
 .pop{position:absolute;top:-13px;left:34px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:6px 13px;border-radius:999px;background:var(--acc);color:#fff}
@@ -580,15 +585,15 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <h2>One missed customer <span class="lt">can cost more.</span></h2>
     <p class="lede">One setup fee, then one monthly fee. We do the work, and a real person looks after your account. Prices are in US dollars, per location.</p></div>
     <div class="offers tiers">
-      <div class="offer rv"><h3>Never Miss a Lead</h3><div class="price"><i>from</i>$500<small>/ month</small></div><div class="setup">+ from $1,500 one-time setup</div><p>Best for small teams, up to 10 people.</p>
+      <div class="offer rv"><h3>Never Miss a Lead</h3><div class="price"><i>from</i>$500<small>/ month</small></div><div class="setup">+ from $1,200 one-time setup</div><p>Best for small teams, up to 10 people.</p>
         <ul><li>AI replies on WhatsApp and website chat</li><li>Questions answered and leads qualified</li><li>Appointments booked in your calendar</li><li>Follow-up for leads that go quiet</li><li>Weekly update from a real person</li></ul>
-        <a class="btn o" href="mailto:growth@brightlume.agency?subject=Never%20Miss%20a%20Lead" data-mail="lead">ASK ABOUT THIS</a></div>
+        <a class="btn o inq" href="mailto:growth@brightlume.agency?subject=Never%20Miss%20a%20Lead" data-mail="lead" aria-label="Inquire about Never Miss a Lead">INQUIRE</a></div>
       <div class="offer main rv"><h3>Front Desk</h3><div class="price"><i>from</i>$800<small>/ month</small></div><div class="setup">+ from $1,500 one-time setup</div><p>Best for busy teams of 11 to 50 people.</p>
         <ul><li><b>Everything in Never Miss a Lead</b></li><li>AI voice receptionist, day and night</li><li>Books and reschedules by phone</li><li>Hot calls passed to your team</li><li>A summary of every call</li></ul>
-        <a class="btn p" href="mailto:growth@brightlume.agency?subject=Front%20Desk" data-mail="desk">ASK ABOUT THIS</a></div>
+        <a class="btn p inq" href="mailto:growth@brightlume.agency?subject=Front%20Desk" data-mail="desk" aria-label="Inquire about Front Desk">INQUIRE</a></div>
       <div class="offer rv"><h3>Full System</h3><div class="price"><i>from</i>$1,300<small>/ month</small></div><div class="setup">+ from $2,500 one-time setup</div><p>Best for larger teams, 51 people or more.</p>
         <ul><li><b>Everything in Front Desk</b></li><li>CRM setup and lead scoring</li><li>Review requests and win-back offers</li><li>Dashboard of leads, bookings and revenue</li><li>Start with one branch, then add more</li></ul>
-        <a class="btn o" href="mailto:growth@brightlume.agency?subject=Full%20System" data-mail="full">ASK ABOUT THIS</a></div>
+        <a class="btn o inq" href="mailto:growth@brightlume.agency?subject=Full%20System" data-mail="full" aria-label="Inquire about Full System">INQUIRE</a></div>
     </div>
     <p class="under">Not sure, or need ads, pages or content too? <a href="mailto:growth@brightlume.agency?subject=Custom%20plan" data-custom>Tell us what you need</a> and we reply with a fixed price.</p>
     <p class="mailhelp" id="mailhelp" role="status" hidden></p>
@@ -888,7 +893,7 @@ $('audit').addEventListener('submit', async e => {
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
 const PLAN_MAIL = {
-  lead: ['Never Miss a Lead', 'I would like to know more about Never Miss a Lead.\n\nPlan: from $500/month per location, plus setup from $1,500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
+  lead: ['Never Miss a Lead', 'I would like to know more about Never Miss a Lead.\n\nPlan: from $500/month per location, plus setup from $1,200\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
   desk: ['Front Desk', 'I would like to know more about Front Desk.\n\nPlan: from $800/month per location, plus setup from $1,500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
   full: ['Full System', 'I would like to know more about Full System.\n\nPlan: from $1,300/month per location, plus setup from $2,500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):']
 };
@@ -898,18 +903,22 @@ const mailLinks = (subject, text) => {
   const o = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(LEAD_INBOX) + '&subject=' + su + '&body=' + body;
   return { outlook: o, app: 'mailto:' + LEAD_INBOX + '?subject=' + su + '&body=' + body, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LEAD_INBOX) + '&su=' + su + '&body=' + body };
 };
+const PHONE = matchMedia('(pointer:coarse)').matches; /* phones: the mail app keeps the filled-in text */
 document.querySelectorAll('[data-mail]').forEach(a => {
   const [subject, text] = PLAN_MAIL[a.dataset.mail], l = mailLinks(subject + ' enquiry', text + ABOUT);
-  a.href = l.app;
+  const link = (via, label) => { const k = document.createElement('a'); k.href = l[via]; k.textContent = label; if (via !== 'app') { k.target = '_blank'; k.rel = 'noopener'; } return k; };
+  a.href = PHONE ? l.app : l.gmail;
+  if (!PHONE) { a.target = '_blank'; a.rel = 'noopener'; }
   a.addEventListener('click', () => {
-    const h = $('mailhelp'); (a.closest('.offers') || a.closest('.offer')).after(h); h.hidden = false; h.textContent = subject + ': your email app should open now. If it doesn\'t, ';
-    const g = document.createElement('a'); g.href = l.gmail; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'open it in Gmail'; h.append(g, '.');
+    const h = $('mailhelp'); (a.closest('.offers') || a.closest('.offer')).after(h); h.hidden = false;
+    if (PHONE) h.replaceChildren(subject + ': your email app should open. Press Send to reach us. Nothing opened? Use ', link('gmail', 'Gmail'), ' or ', link('outlook', 'Outlook'), '.');
+    else h.replaceChildren(subject + ': Gmail opens in a new tab. Log in if it asks, then press Send. Not on Gmail? Use ', link('outlook', 'Outlook'), ' or ', link('app', 'your email app'), '.');
   });
 });
 /* custom plan pop-up: choices go into an email the visitor sends from their own account */
 const cust = $('custom'), picks = [...cust.querySelectorAll('input[type=checkbox]')];
 const custStep = done => { $('c-ask').hidden = done; $('c-done').hidden = !done; $('c-form').scrollTop = 0; };
-if (matchMedia('(pointer:coarse)').matches) cust.querySelector('[value=app]').checked = true; /* phones: the mail app keeps the filled-in text */
+if (PHONE) cust.querySelector('[value=app]').checked = true;
 document.querySelectorAll('[data-custom]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); custStep(false); $('c-msg').textContent = ''; cust.showModal(); }));
 $('c-x').addEventListener('click', () => cust.close());
 $('c-back').addEventListener('click', () => { custStep(false); picks[0].focus(); });
@@ -929,7 +938,7 @@ $('c-form').addEventListener('submit', e => {
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead: from $500/month + $1,500 setup\n• Front Desk (adds AI calls): from $800/month + $1,500 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Book free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead: from $500/month + $1,200 setup\n• Front Desk (adds AI calls): from $800/month + $1,500 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Book free audit']],
   [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled.', ['Pricing', 'Book free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answers questions from your approved info, books appointments and transfers to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualifies the lead and books them onto your calendar.', ['Voice receptionist', 'Pricing']],
