@@ -680,7 +680,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
         <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Office</b>1st Floor, H. No. 7-1-28/12/1, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016, India</div></li>
       </ul>
     </div>
-    <form id="audit" class="rv" novalidate>
+    <form id="audit" class="rv" action="https://formspree.io/f/xlgkeqrl" method="POST">
       <label>Full name *<input id="f-name" name="name" required autocomplete="name"></label>
       <label>Work email *<input id="f-email" name="email" type="email" required autocomplete="email"></label>
       <label>Company *<input id="f-company" name="company" required autocomplete="organization"></label>
@@ -688,14 +688,14 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
       <label>Business type<select id="f-industry" name="industry"><option>B2B services</option><option>Clinic / healthcare</option><option>Real estate</option><option>E-commerce</option><option>Education</option><option>Local services</option><option>SaaS / tech</option><option>Other</option></select></label>
       <div class="full a-sub"><b>Your business today</b><span>Eight quick questions. "Not sure" is fine.</span></div>
-      <label>Enquiries per month<select data-q="vol" data-label="enquiries_per_month"><option value="">Choose one</option><option value="low">Under 50</option><option value="mid">50 to 200</option><option value="busy">200 to 500</option><option value="high">Over 500</option><option value="unsure">Not sure</option></select></label>
-      <label>How fast do you usually reply?<select data-q="speed" data-label="reply_speed"><option value="">Choose one</option><option value="now">Within 5 minutes</option><option value="hour">Within an hour</option><option value="day">The same day</option><option value="late">Next day or later</option><option value="unsure">Not sure</option></select></label>
-      <label>What happens after hours?<select data-q="hours" data-label="after_hours"><option value="">Choose one</option><option value="yes">They get a real answer</option><option value="auto">Voicemail or auto-reply</option><option value="no">Nobody replies</option><option value="unsure">Not sure</option></select></label>
-      <label>Do you miss phone calls?<select data-q="calls" data-label="missed_calls"><option value="">Choose one</option><option value="rare">Rarely</option><option value="some">Sometimes</option><option value="often">Often</option><option value="none">We don't take calls</option><option value="unsure">Not sure</option></select></label>
-      <label>How do customers book or buy?<select data-q="book" data-label="booking"><option value="">Choose one</option><option value="self">Online, by themselves</option><option value="manual">We arrange it by hand</option><option value="na">Doesn't apply to us</option></select></label>
-      <label>If a lead goes quiet?<select data-q="follow" data-label="follow_up"><option value="">Choose one</option><option value="auto">Automatic follow-up</option><option value="manual">We chase by hand</option><option value="no">No follow-up</option><option value="unsure">Not sure</option></select></label>
-      <label>Where do you keep your leads?<select data-q="track" data-label="lead_tracking"><option value="">Choose one</option><option value="crm">In a CRM</option><option value="sheet">In a spreadsheet</option><option value="none">Inboxes, chats or notes</option></select></label>
-      <label>Your Google reviews<select data-q="rev" data-label="google_reviews"><option value="">Choose one</option><option value="fresh">20 or more, new ones monthly</option><option value="old">20 or more, few recent</option><option value="few">Fewer than 20</option><option value="na">Don't matter for us</option><option value="unsure">Not sure</option></select></label>
+      <label>Enquiries per month<select data-q="vol" data-label="enquiries_per_month" name="enquiries_per_month" required><option value="">Choose one</option><option value="low">Under 50</option><option value="mid">50 to 200</option><option value="busy">200 to 500</option><option value="high">Over 500</option><option value="unsure">Not sure</option></select></label>
+      <label>How fast do you usually reply?<select data-q="speed" data-label="reply_speed" name="reply_speed" required><option value="">Choose one</option><option value="now">Within 5 minutes</option><option value="hour">Within an hour</option><option value="day">The same day</option><option value="late">Next day or later</option><option value="unsure">Not sure</option></select></label>
+      <label>What happens after hours?<select data-q="hours" data-label="after_hours" name="after_hours" required><option value="">Choose one</option><option value="yes">They get a real answer</option><option value="auto">Voicemail or auto-reply</option><option value="no">Nobody replies</option><option value="unsure">Not sure</option></select></label>
+      <label>Do you miss phone calls?<select data-q="calls" data-label="missed_calls" name="missed_calls" required><option value="">Choose one</option><option value="rare">Rarely</option><option value="some">Sometimes</option><option value="often">Often</option><option value="none">We don't take calls</option><option value="unsure">Not sure</option></select></label>
+      <label>How do customers book or buy?<select data-q="book" data-label="booking" name="booking" required><option value="">Choose one</option><option value="self">Online, by themselves</option><option value="manual">We arrange it by hand</option><option value="na">Doesn't apply to us</option></select></label>
+      <label>If a lead goes quiet?<select data-q="follow" data-label="follow_up" name="follow_up" required><option value="">Choose one</option><option value="auto">Automatic follow-up</option><option value="manual">We chase by hand</option><option value="no">No follow-up</option><option value="unsure">Not sure</option></select></label>
+      <label>Where do you keep your leads?<select data-q="track" data-label="lead_tracking" name="lead_tracking" required><option value="">Choose one</option><option value="crm">In a CRM</option><option value="sheet">In a spreadsheet</option><option value="none">Inboxes, chats or notes</option></select></label>
+      <label>Your Google reviews<select data-q="rev" data-label="google_reviews" name="google_reviews" required><option value="">Choose one</option><option value="fresh">20 or more, new ones monthly</option><option value="old">20 or more, few recent</option><option value="few">Fewer than 20</option><option value="na">Don't matter for us</option><option value="unsure">Not sure</option></select></label>
       <label class="full">What would you like to automate?<textarea id="f-msg" name="message" rows="3" placeholder="For example: we miss WhatsApp enquiries at night"></textarea></label>
       <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button><p class="a-fine">You see your audit straight away. We also get a copy, so we can help if you want us to.</p></div>
@@ -884,7 +884,7 @@ document.querySelectorAll('#faqlist details').forEach(d => {
 });
 
 /* audit form: delivered by Formspree. Leads go to the Formspree account and its notification email. */
-const LEAD_FORM = 'https://formspree.io/f/xlgkeqrl';
+const LEAD_FORM = $('audit').action; // the form also posts there by itself if this script cannot run
 const LEAD_INBOX = 'growth@brightlume.agency';
 const BOOKING_URL = 'https://calendar.app.google/woJK4RyA2WthFBVm6'; // Google Calendar booking page
 if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
@@ -979,6 +979,7 @@ function showAudit(r, d) {
   box.hidden = false; box.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); title.focus({ preventScroll: true });
 }
 let auditSent = '';
+$('audit').noValidate = true; // the script shows its own messages
 $('audit').addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), done = $('done'), say = t => { done.style.display = 'block'; done.textContent = t; };
