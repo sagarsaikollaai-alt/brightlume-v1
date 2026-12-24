@@ -314,16 +314,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .clist b{display:block;color:var(--ink);font-weight:500;font-size:14px}
 #audit{padding:clamp(24px,3vw,36px);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--sh2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:560px){#audit{grid-template-columns:minmax(0,1fr)}}
-#audit label{display:grid;gap:7px;font-size:13.5px;font-weight:500;color:var(--mute)}
+#audit label{display:grid;align-content:start;gap:7px;font-size:13.5px;font-weight:500;color:var(--mute)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;min-height:48px;width:100%;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .3s}
 input:focus,select:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc),0 0 0 4px rgba(47,107,255,.1)}
 .full{grid-column:1/-1}
+#audit [aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #dc2626}.f-err{font-size:13.5px;color:#b91c1c}
 #done{display:none;grid-column:1/-1;padding:13px 15px;border-radius:12px;background:var(--accsoft);font-size:15px;color:#1a3a8f}
 .a-sub{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:14px;color:var(--mute)}.a-sub b{font-weight:500;font-size:17px;color:var(--ink)}
 .a-fine{margin:12px 0 0;font-size:14px;color:var(--mute)}
 #report{margin-top:32px;padding:clamp(24px,4vw,48px);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--acc),var(--sh2);scroll-margin-top:110px}
 #report h3,#report h4{margin:0;font-weight:500}#report h4{font-size:19px}#report p{margin:0;max-width:none}.r-title{outline:none;font-size:clamp(24px,3vw,32px);overflow-wrap:anywhere}
-.r-head{display:flex;justify-content:space-between;align-items:center;gap:24px}.r-verdict{font-size:19px;margin:8px 0 6px!important}.r-small{font-size:14.5px;color:var(--mute)}
+.r-head{display:flex;justify-content:space-between;align-items:center;gap:24px}.r-verdict{font-size:19px;margin:8px 0 6px!important}.r-sent{font-size:15px;color:var(--acc2);margin-bottom:6px!important}.r-small{font-size:14.5px;color:var(--mute)}
 .r-score{flex:none;width:124px;height:124px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--accsoft)}.r-score b{font:400 44px/1 Outfit,sans-serif;color:var(--acc2)}.r-score span{font-size:13px;color:var(--mute);margin-top:4px}
 #report ul{list-style:none;margin:0;padding:0}.r-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 28px;margin:30px 0!important}
 .r-bars span{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:7px}.r-bars b{font-weight:500}.r-bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.r-bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}.r-bars .mid i{background:#d97706}.r-bars .lo i{background:#dc2626}
@@ -697,7 +698,6 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Where do you keep your leads?<select data-q="track" data-label="lead_tracking" name="lead_tracking" required><option value="">Choose one</option><option value="crm">In a CRM</option><option value="sheet">In a spreadsheet</option><option value="none">Inboxes, chats or notes</option></select></label>
       <label>Your Google reviews<select data-q="rev" data-label="google_reviews" name="google_reviews" required><option value="">Choose one</option><option value="fresh">20 or more, new ones monthly</option><option value="old">20 or more, few recent</option><option value="few">Fewer than 20</option><option value="na">Don't matter for us</option><option value="unsure">Not sure</option></select></label>
       <label class="full">What would you like to automate?<textarea id="f-msg" name="message" rows="3" placeholder="For example: we miss WhatsApp enquiries at night"></textarea></label>
-      <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button><p class="a-fine">You see your audit straight away. We also get a copy, so we can help if you want us to.</p></div>
       <div id="done" role="status"></div>
     </form>
@@ -958,6 +958,7 @@ const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (c
 const linkTo = (href, text, cls) => { const a = el('a', cls, text); a.href = href; if (/^http/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
 function showAudit(r, d) {
   const box = $('report'), title = el('h3', 'r-title', 'Your audit: ' + d.company); title.tabIndex = -1;
+  const sent = el('p', 'r-sent'); sent.setAttribute('role', 'status');
   const bars = el('ul', 'r-bars', ...r.areas.map(([n, s]) => { const i = el('i'); i.style.width = Math.max(s, 4) + '%'; const li = el('li', s < 50 ? 'lo' : s < 80 ? 'mid' : 'hi', el('span', '', n, el('b', '', s + '')), el('div', 'r-bar', i)); return li; }));
   const fix = (g, i) => el('div', 'r-fix', el('div', 'r-n', i + 1 + ''), el('div', '', el('h4', '', g.name), el('p', '', g.see + ' ' + g.why),
     el('p', '', el('b', '', 'Do this week: '), g.self), el('p', 'r-we', el('b', '', 'What we would build: '), g.build)));
@@ -966,7 +967,7 @@ function showAudit(r, d) {
   const card = r.plan && document.querySelector('[data-mail=' + r.plan + ']').closest('.offer'), usd = q => card.querySelector(q).textContent.match(/\$[\d,]+/)[0]; /* prices come from the pricing cards */
   const offer = card ? 'The closest match is ' + card.querySelector('h3').textContent + ': from ' + usd('.price') + ' a month, plus setup from ' + usd('.setup') + '. You get a fixed price in writing before you decide.' : 'You may not need a full plan. Tell us the one thing you want to fix, and we will quote only for that.';
   box.replaceChildren(
-    el('div', 'r-head', el('div', '', title, el('p', 'r-verdict', r.verdict), el('p', 'r-small', 'This is an automated audit based only on your answers. We have not looked inside your website or systems.')), el('div', 'r-score', el('b', '', r.score + ''), el('span', '', 'out of 100'))),
+    el('div', 'r-head', el('div', '', title, el('p', 'r-verdict', r.verdict), sent, el('p', 'r-small', 'This is an automated audit based only on your answers. We have not looked inside your website or systems.')), el('div', 'r-score', el('b', '', r.score + ''), el('span', '', 'out of 100'))),
     bars,
     ...(d.note && (r.asked.length || r.extra.length) ? [el('div', 'r-note', ...(r.asked.length ? [el('p', '', 'From your note, we gave extra weight to: ' + r.asked.join(', ') + '.')] : []), ...r.extra.map(t => el('p', '', t)))] : []),
     el('h4', 'r-h', r.top.length ? 'Fix these first' : 'No urgent gaps'),
@@ -977,32 +978,46 @@ function showAudit(r, d) {
     el('div', 'r-cta', el('div', '', el('h4', '', 'Want us to fix this for you?'), el('p', '', offer)), el('div', 'r-btns', linkTo(BOOKING_URL || '#contact', 'BOOK A FREE CALL', 'btn p'), linkTo(PHONE ? mail.app : mail.gmail, 'EMAIL US THIS AUDIT', 'btn o')))
   );
   box.hidden = false; box.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); title.focus({ preventScroll: true });
+  return sent;
 }
-let auditSent = '';
+let auditSent = ''; // last copy we received, so pressing twice does not send it twice
+const auditErr = (f, text) => { /* message right under the field */
+  const old = f.parentNode.querySelector('.f-err'); if (old) old.remove();
+  if (text) { f.setAttribute('aria-invalid', 'true'); f.after(el('span', 'f-err', text)); } else f.removeAttribute('aria-invalid');
+};
 $('audit').noValidate = true; // the script shows its own messages
+['input', 'change'].forEach(t => $('audit').addEventListener(t, e => auditErr(e.target)));
 $('audit').addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), done = $('done'), say = t => { done.style.display = 'block'; done.textContent = t; };
-  if ($('f-hp').value) return; // spam bot filled the hidden field
-  const miss = ['f-name', 'f-email', 'f-company', 'f-site'].find(id => !v(id));
-  if (miss) { $(miss).focus(); say('Please fill in the fields marked *.'); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) { $('f-email').focus(); say('Please check your email address.'); return; }
-  const qs = [...document.querySelectorAll('#audit [data-q]')], open = qs.find(q => !q.value);
-  if (open) { open.focus(); say('Please answer all the quick questions. "Not sure" is fine.'); return; }
+  const btn = $('audit').querySelector('[type=submit]'), qs = [...document.querySelectorAll('#audit [data-q]')], bad = [];
+  if (btn.disabled) return; // a copy is being sent
+  const check = (f, text) => { auditErr(f, text); if (text) bad.push(f); };
+  ['f-name', 'f-email', 'f-company', 'f-site'].forEach(id => check($(id), !v(id) ? 'Please fill this in.' : id === 'f-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(id)) ? 'Please check this email address.' : ''));
+  qs.forEach(q => check(q, q.value ? '' : 'Please choose an answer.'));
+  if (bad.length) {
+    say(bad.length === 1 ? 'One answer is missing or needs a fix. It is marked in red above.' : bad.length + ' answers are missing or need a fix. They are marked in red above.');
+    bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return;
+  }
   const d = { name: v('f-name'), company: v('f-company'), site: v('f-site'), industry: v('f-industry'), note: v('f-msg') };
   qs.forEach(q => { d[q.dataset.q] = q.value; });
-  const r = runAudit(d); say('Your audit is ready below.'); showAudit(r, d);
-  /* copy of the answers and result to us, once per email address per visit (the free Formspree plan counts 50 a month) */
+  const r = runAudit(d), sent = showAudit(r, d), tell = t => { sent.textContent = t; say('Your audit is ready below. ' + t); };
+  /* copy of the answers and result to us */
   const data = { name: d.name, email: v('f-email'), company: d.company, website: d.site, phone: v('f-phone'), business_type: d.industry, message: d.note };
   qs.forEach(q => { data[q.dataset.label] = q.selectedOptions[0].textContent; });
   Object.assign(data, { audit_score: r.score + ' out of 100', fix_first: r.top.map(g => g.name).join(', ') || 'No urgent gaps', suggested_plan: r.plan ? PLAN_MAIL[r.plan][0] : 'Custom',
     _subject: 'AI audit request: ' + d.company + ' (score ' + r.score + ')' });
-  const who = data.email.toLowerCase(); if (who === auditSent) return; auditSent = who;
+  const body = JSON.stringify(data), got = 'We received your copy.';
+  if (body === auditSent) { tell(got); return; }
+  btn.disabled = true; tell('Sending us your copy...');
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
-    const res = await fetch(LEAD_FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+    const res = await fetch(LEAD_FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body, signal: stop.signal });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) throw new Error(res.status);
-  } catch (err) { auditSent = ''; say('Your audit is ready below, but we did not receive your copy. To reach us, use the buttons under your audit.'); }
+    auditSent = body; tell(got);
+  } catch (err) { tell('We could not confirm that your copy reached us. Please use the "Email us this audit" button at the end of your audit.'); }
+  finally { clearTimeout(timer); btn.disabled = false; }
 });
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
