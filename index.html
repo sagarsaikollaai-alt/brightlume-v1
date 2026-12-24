@@ -319,6 +319,19 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 
 input:focus,select:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc),0 0 0 4px rgba(47,107,255,.1)}
 .full{grid-column:1/-1}
 #done{display:none;grid-column:1/-1;padding:13px 15px;border-radius:12px;background:var(--accsoft);font-size:15px;color:#1a3a8f}
+.a-sub{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:14px;color:var(--mute)}.a-sub b{font-weight:500;font-size:17px;color:var(--ink)}
+.a-fine{margin:12px 0 0;font-size:14px;color:var(--mute)}
+#report{margin-top:32px;padding:clamp(24px,4vw,48px);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--acc),var(--sh2);scroll-margin-top:110px}
+#report h3,#report h4{margin:0;font-weight:500}#report h4{font-size:19px}#report p{margin:0;max-width:none}.r-title{outline:none;font-size:clamp(24px,3vw,32px);overflow-wrap:anywhere}
+.r-head{display:flex;justify-content:space-between;align-items:center;gap:24px}.r-verdict{font-size:19px;margin:8px 0 6px!important}.r-small{font-size:14.5px;color:var(--mute)}
+.r-score{flex:none;width:124px;height:124px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--accsoft)}.r-score b{font:400 44px/1 Outfit,sans-serif;color:var(--acc2)}.r-score span{font-size:13px;color:var(--mute);margin-top:4px}
+#report ul{list-style:none;margin:0;padding:0}.r-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 28px;margin:30px 0!important}
+.r-bars span{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:7px}.r-bars b{font-weight:500}.r-bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.r-bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}.r-bars .mid i{background:#d97706}.r-bars .lo i{background:#dc2626}
+.r-note{margin:22px 0;padding:16px 20px;border-radius:14px;background:var(--accsoft);font-size:15.5px;display:grid;gap:8px}.r-h{margin:32px 0 6px!important;font-size:24px!important}
+.r-fix{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}.r-fix>div:last-child{display:grid;gap:8px}.r-n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-content:center;background:var(--acc);color:#fff;font-weight:500}.r-fix p{color:var(--mute)}.r-fix p b{font-weight:500;color:var(--ink)}
+.r-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px;margin:32px 0}.r-list ul{display:grid;gap:10px;margin-top:12px!important;font-size:15.5px;color:var(--mute)}.r-list a{color:var(--acc2)}
+.r-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}.r-cta>div:first-child{flex:1 1 320px}.r-cta p{color:var(--mute);margin-top:6px!important}.r-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.r-head{flex-direction:column;align-items:flex-start}.r-fix{gap:14px}.r-cta{padding:22px 18px}.r-btns,.r-btns .btn{width:100%}}
 footer{background:var(--navy2);color:#8ea3cc;font-size:15px;overflow:hidden}
 .foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:30px}
 @media(max-width:860px){.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.foot{grid-template-columns:minmax(0,1fr)}}
@@ -386,7 +399,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <h1 class="fx" style="animation-delay:.15s">Stop losing customers <span class="lt">to slow replies.</span></h1>
       <p class="lede fx" style="animation-delay:.3s">Our AI answers every call, WhatsApp and chat, books the appointment and follows up. We build it, run it and improve it, so your team only talks to customers who are ready.</p>
       <div class="ctas fx" style="animation-delay:.45s">
-        <a class="btn p" href="#contact">BOOK FREE AI AUDIT</a>
+        <a class="btn p" href="#contact">GET FREE AI AUDIT</a>
         <button class="btn o" type="button" data-open-chat>Talk to our AI</button>
       </div>
       <p class="vow fx" style="animation-delay:.52s">Pay half the setup fee to start. Pay the rest only after you have tested it and said yes.</p>
@@ -562,7 +575,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
     <div class="head rv"><div class="pill">How it works</div>
     <h2>From audit to autopilot. <span class="lt">Four steps.</span></h2></div>
     <div class="steps">
-      <div class="st rv"><div class="n">1</div><h3>Free AI audit</h3><p>We map how leads reach you today, test your reply speed and find what to automate first.</p><span class="when">Week 1</span></div>
+      <div class="st rv"><div class="n">1</div><h3>Free AI audit</h3><p>Answer a few questions and see your gaps on the spot. Then we plan the work together on a call.</p><span class="when">Week 1</span></div>
       <div class="st rv"><div class="n">2</div><h3>Design &amp; build</h3><p>We set up your AI automations with your team, connect your tools and test every path.</p><span class="when">Weeks 2–3</span></div>
       <div class="st rv"><div class="n">3</div><h3>Test &amp; approve</h3><p>You try it yourself with real questions. It goes live, and the second half of setup is due, only when you say yes.</p><span class="when">Week 4</span></div>
       <div class="st rv"><div class="n">4</div><h3>Optimise &amp; scale</h3><p>Weekly reviews improve replies and booking rates, then we add ads and content.</p><span class="when">Ongoing</span></div>
@@ -656,11 +669,11 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
 </section>
 
 <section class="band" id="contact">
-  <div class="wrap two" style="align-items:center">
+  <div class="wrap two">
     <div class="rv">
       <div class="pill">Free AI audit</div>
       <h2>See what AI can <span class="lt">automate for you.</span></h2>
-      <p class="lede">Within two business days you'll get a written audit: your reply speed, where customers slip away, and the three automations we'd build first. No sales script.</p>
+      <p class="lede">Answer a few quick questions and your audit appears on this page: a score, where customers slip away, and what to fix first. No waiting.</p>
       <ul class="clist">
         <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><a href="mailto:growth@brightlume.agency">growth@brightlume.agency</a></div></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>Phone / WhatsApp</b><a href="tel:+916303645689">+91 63036 45689</a></div></li>
@@ -674,12 +687,22 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Website *<input id="f-site" name="website" required placeholder="example.com"></label>
       <label>Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
       <label>Business type<select id="f-industry" name="industry"><option>B2B services</option><option>Clinic / healthcare</option><option>Real estate</option><option>E-commerce</option><option>Education</option><option>Local services</option><option>SaaS / tech</option><option>Other</option></select></label>
+      <div class="full a-sub"><b>Your business today</b><span>Eight quick questions. "Not sure" is fine.</span></div>
+      <label>Enquiries per month<select data-q="vol" data-label="enquiries_per_month"><option value="">Choose one</option><option value="low">Under 50</option><option value="mid">50 to 200</option><option value="busy">200 to 500</option><option value="high">Over 500</option><option value="unsure">Not sure</option></select></label>
+      <label>How fast do you usually reply?<select data-q="speed" data-label="reply_speed"><option value="">Choose one</option><option value="now">Within 5 minutes</option><option value="hour">Within an hour</option><option value="day">The same day</option><option value="late">Next day or later</option><option value="unsure">Not sure</option></select></label>
+      <label>What happens after hours?<select data-q="hours" data-label="after_hours"><option value="">Choose one</option><option value="yes">They get a real answer</option><option value="auto">Voicemail or auto-reply</option><option value="no">Nobody replies</option><option value="unsure">Not sure</option></select></label>
+      <label>Do you miss phone calls?<select data-q="calls" data-label="missed_calls"><option value="">Choose one</option><option value="rare">Rarely</option><option value="some">Sometimes</option><option value="often">Often</option><option value="none">We don't take calls</option><option value="unsure">Not sure</option></select></label>
+      <label>How do customers book or buy?<select data-q="book" data-label="booking"><option value="">Choose one</option><option value="self">Online, by themselves</option><option value="manual">We arrange it by hand</option><option value="na">Doesn't apply to us</option></select></label>
+      <label>If a lead goes quiet?<select data-q="follow" data-label="follow_up"><option value="">Choose one</option><option value="auto">Automatic follow-up</option><option value="manual">We chase by hand</option><option value="no">No follow-up</option><option value="unsure">Not sure</option></select></label>
+      <label>Where do you keep your leads?<select data-q="track" data-label="lead_tracking"><option value="">Choose one</option><option value="crm">In a CRM</option><option value="sheet">In a spreadsheet</option><option value="none">Inboxes, chats or notes</option></select></label>
+      <label>Your Google reviews<select data-q="rev" data-label="google_reviews"><option value="">Choose one</option><option value="fresh">20 or more, new ones monthly</option><option value="old">20 or more, few recent</option><option value="few">Fewer than 20</option><option value="na">Don't matter for us</option><option value="unsure">Not sure</option></select></label>
       <label class="full">What would you like to automate?<textarea id="f-msg" name="message" rows="3" placeholder="For example: we miss WhatsApp enquiries at night"></textarea></label>
       <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button></div>
+      <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button><p class="a-fine">You see your audit straight away. We also get a copy, so we can help if you want us to.</p></div>
       <div id="done" role="status"></div>
     </form>
   </div>
+  <div class="wrap"><div id="report" hidden></div></div>
 </section>
 
 </main>
@@ -865,30 +888,120 @@ document.querySelectorAll('#faqlist details').forEach(d => {
 const LEAD_INBOX = 'growth@brightlume.agency';
 const BOOKING_URL = 'https://calendar.app.google/woJK4RyA2WthFBVm6'; // Google Calendar booking page
 if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+/* instant audit: fixed rules that run in the visitor's browser. No AI service, no API.
+   It judges only the answers given in the form, and says so in the report. */
+const AUDIT_WORDS = { // who they serve, one event, several events
+  'Clinic / healthcare': ['patients', 'appointment', 'appointments'], 'Real estate': ['buyers', 'viewing', 'viewings'], 'E-commerce': ['shoppers', 'order', 'orders'],
+  'Education': ['students', 'counselling call', 'counselling calls'], 'Local services': ['customers', 'job', 'jobs'], 'SaaS / tech': ['prospects', 'demo', 'demos'],
+  'B2B services': ['prospects', 'discovery call', 'discovery calls'], 'Other': ['customers', 'booking', 'bookings']
+};
+/* each area: weight, score per answer (null = not relevant), words to look for in the note, and the advice */
+const AUDIT_AREAS = {
+  speed: { name: 'Reply speed', w: 22, score: { now: 100, hour: 70, day: 35, late: 10, unsure: 30 }, note: /slow|late|repl(y|ies)|respon|enquir|inquir|whats ?app|\bdms?\b|messag|instagram/i,
+    see: { hour: 'You usually reply within an hour. That is a good base, but {who} often contact more than one business at a time.', day: 'You usually reply the same day. By then, some {who} will have found another option.', late: 'Replies usually take until the next day or longer. That gives {who} plenty of time to choose someone else.', unsure: 'You are not sure how fast you reply, so nobody is measuring it yet.' },
+    good: 'You reply within 5 minutes.', why: 'People write when they are ready to act. Every hour of waiting makes it easier to go elsewhere.',
+    self: 'For one week, note when each enquiry arrives and when you reply. Save ready answers to your five most common questions.', build: 'AI replies on WhatsApp and website chat in under a minute, with hot leads passed to your team.' },
+  hours: { name: 'Evenings and weekends', w: 18, score: { yes: 100, auto: 45, no: 10, unsure: 30 }, note: /night|after.?hours|weekend|evening|24 ?\/ ?7|closed|holiday|sleep|round the clock/i,
+    see: { auto: 'After hours, {who} get a voicemail or an auto-reply. It is polite, but it does not answer their question.', no: 'Nobody answers after hours, so evening and weekend enquiries wait until you open.', unsure: 'You are not sure what happens to enquiries after hours. That is worth checking tonight.' },
+    good: 'Enquiries get a real answer after hours.', why: 'Many people only have time to look for a service after work.',
+    self: 'Write an away message that says when you will reply and includes a link to book. Test it yourself this evening.', build: 'An AI assistant that answers questions and books {events} day and night, using only information you approve.' },
+  calls: { name: 'Missed calls', w: 16, score: { rare: 100, some: 50, often: 10, none: null, unsure: 30 }, note: /miss\w*.{0,20}calls?|phone|voicemail|receptionist|unanswered|pick up/i,
+    see: { some: 'You miss calls at busy times.', often: 'You miss calls often. Each one could be a new customer.', unsure: 'You are not sure how many calls you miss. Your phone or call log can tell you.' },
+    good: 'You rarely miss a call.', why: 'A caller usually wants an answer now, and the next business is one tap away.',
+    self: 'Check your call log every evening and message back each missed number with a link to book.', build: 'An AI receptionist that says it is an AI, answers questions, books {events} and passes urgent calls to your team.' },
+  book: { name: 'Booking and buying', w: 12, score: { self: 100, manual: 45, na: null }, note: /book|appointment|schedul|calendar|no.?show|viewing/i,
+    see: { manual: 'You arrange {events} by hand, with messages going back and forth.' },
+    good: 'Customers can book or buy online by themselves.', why: 'Each extra message is another chance for someone to drop out.',
+    self: 'Add one clear link to book or buy to your website, WhatsApp profile and email signature.', build: 'Booking inside the chat or call, with a reminder before each {event} to cut no-shows.' },
+  follow: { name: 'Follow-up', w: 15, score: { auto: 100, manual: 45, no: 10, unsure: 30 }, note: /follow|quiet|ghost|cold lead|nurtur|remind|chas(e|ing)|win.?back|no repl/i,
+    see: { manual: 'You follow up by hand, when there is time. On busy weeks it is the first thing to slip.', no: 'You do not follow up when a lead goes quiet, so "not now" becomes "never".', unsure: 'You are not sure if quiet leads get a follow-up, so some are probably being forgotten.' },
+    good: 'Quiet leads get an automatic follow-up.', why: 'A quiet lead is often just busy. You already paid to win their attention once.',
+    self: 'Use one simple pattern for every open lead: a short message on day 2, day 7 and day 21.', build: 'Automatic follow-up that stops as soon as the person replies or books.' },
+  track: { name: 'Lead tracking', w: 9, score: { crm: 100, sheet: 55, none: 15 }, note: /crm|spreadsheet|excel|track|pipeline|data entry|manual|copy.?past|organi[sz]/i,
+    see: { sheet: 'Your leads are in a spreadsheet. It works while you are small, but it cannot remind you or spot a lead that has gone cold.', none: 'Your leads are spread across inboxes, chats and notes, so there is no single list to check.' },
+    good: 'Your leads are in a CRM.', why: 'If you cannot see every open lead in one place, you cannot tell which ones you are losing.',
+    self: 'Put every open lead in one sheet with four columns: name, source, next step, date. Check it daily.', build: 'A CRM that fills itself in from chats and calls, and shows leads, {events} and revenue on one screen.' },
+  rev: { name: 'Google reviews', w: 8, score: { fresh: 100, old: 50, few: 20, na: null, unsure: 40 }, note: /review|rating|google map|\bseo\b|rank|visib|found online|chat ?gpt/i,
+    see: { old: 'You have a good number of reviews, but few are recent.', few: 'You have fewer than 20 Google reviews, which can make new {who} hesitate.', unsure: 'You are not sure about your reviews. New {who} will look at them before they contact you.' },
+    good: 'You get new Google reviews every month.', why: 'Reviews are often the first thing a new customer checks, and recent ones count most.',
+    self: 'Ask every customer for a Google review the same day, with a direct link. Reply to each review you get.', build: 'A review request sent after each {event}, and an alert to you when someone is unhappy.' }
+};
+const AUDIT_TRENDS = {
+  hours: ['74% of consumers say AI has made them expect customer service to be available 24/7.', 'Zendesk CX Trends 2026', 'https://www.zendesk.com/newsroom/press-releases/contextual-intelligence-becomes-the-new-standard-for-exceptional-customer-experience-in-2026/'],
+  rev: ['45% of US consumers now use AI tools for local business recommendations, up from 6% a year earlier. 74% look for reviews from the last three months.', 'BrightLocal survey, 2026', 'https://www.brightlocal.com/research/local-consumer-review-survey/']
+};
+const AUDIT_EXTRA = [
+  [/\bads?\b|advert|marketing|content|social media|landing page|traffic/i, 'You also mentioned marketing. Fix your replies and follow-up first, so you do not pay for leads that go cold.'],
+  [/support|same question|\bfaqs?\b|order status|where is my order|returns?\b|refund/i, 'You also mentioned customer questions. List the ten you hear most. An AI assistant can answer those first.']
+];
+function runAudit(d) {
+  const [who, event, events] = AUDIT_WORDS[d.industry] || AUDIT_WORDS.Other;
+  const fill = t => t.replace(/\{who\}/g, who).replace(/\{events\}/g, events).replace(/\{event\}/g, event);
+  const areas = Object.entries(AUDIT_AREAS).map(([id, a]) => ({ id, a, ans: d[id], score: a.score[d[id]], asked: a.note.test(d.note) })).filter(x => x.score != null);
+  const total = areas.reduce((s, x) => s + x.a.w, 0), score = Math.round(areas.reduce((s, x) => s + x.a.w * x.score, 0) / total);
+  const gaps = areas.filter(x => x.score < 80 || x.asked)
+    .map(x => ({ id: x.id, name: x.a.name, score: x.score, asked: x.asked, rank: x.a.w * Math.max(100 - x.score, 25) * (x.asked ? 1.6 : 1),
+      see: fill(x.a.see[x.ans] || x.a.good + ' You still mentioned it in your note, so it is worth a closer look.'), why: fill(x.a.why), self: fill(x.a.self), build: fill(x.a.build) }))
+    .sort((p, q) => q.rank - p.rank);
+  const weak = id => areas.some(x => x.id === id && x.score < 80), chat = ['speed', 'hours', 'book', 'follow'].some(weak), calls = weak('calls'), sys = weak('track') && (d.track === 'none' ? weak('rev') || d.vol === 'busy' || d.vol === 'high' : d.vol === 'high'); /* the biggest plan only when leads are scattered or volume is high */
+  const plan = score >= 80 || (!chat && !calls) ? '' : calls ? (sys && d.vol !== 'low' ? 'full' : 'desk') : 'lead';
+  return {
+    score, plan, verdict: score >= 80 ? 'Strong. Only small gaps to close.' : score >= 50 ? 'A fair base, with gaps that cost you leads.' : 'Leads are likely slipping away.',
+    areas: areas.map(x => [x.a.name, x.score]), top: gaps.slice(0, 3), more: gaps.slice(3), good: areas.filter(x => x.score === 100 && !x.asked).map(x => x.a.good),
+    asked: gaps.filter(g => g.asked).map(g => g.name.toLowerCase()), extra: AUDIT_EXTRA.filter(([re]) => re.test(d.note)).map(x => x[1]),
+    trends: [AUDIT_TRENDS.hours, ...(d.rev === 'na' ? [] : [AUDIT_TRENDS.rev])],
+    tip: { low: 'You get fewer than 50 enquiries a month, so start with the free steps above. Add automation for one gap at a time.', high: 'With more than 500 enquiries a month, doing this by hand will not keep up. Automate the first fix soon.' }[d.vol] || '',
+    care: d.industry === 'Clinic / healthcare' ? 'For clinics: keep medical details out of chat. Use it for booking and general questions only, and check your local privacy rules.' : ''
+  };
+}
+const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids.filter(k => k != null && k !== '')); return n; };
+const linkTo = (href, text, cls) => { const a = el('a', cls, text); a.href = href; if (/^http/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+function showAudit(r, d) {
+  const box = $('report'), title = el('h3', 'r-title', 'Your audit: ' + d.company); title.tabIndex = -1;
+  const bars = el('ul', 'r-bars', ...r.areas.map(([n, s]) => { const i = el('i'); i.style.width = Math.max(s, 4) + '%'; const li = el('li', s < 50 ? 'lo' : s < 80 ? 'mid' : 'hi', el('span', '', n, el('b', '', s + '')), el('div', 'r-bar', i)); return li; }));
+  const fix = (g, i) => el('div', 'r-fix', el('div', 'r-n', i + 1 + ''), el('div', '', el('h4', '', g.name), el('p', '', g.see + ' ' + g.why),
+    el('p', '', el('b', '', 'Do this week: '), g.self), el('p', 'r-we', el('b', '', 'What we would build: '), g.build)));
+  const list = (head, items) => items.length ? el('div', 'r-list', el('h4', '', head), el('ul', '', ...items.map(t => el('li', '', t)))) : null;
+  const mail = mailLinks('My AI audit: ' + d.company, 'I ran the free audit on your website and would like your help.\n\nCompany: ' + d.company + '\nWebsite: ' + d.site + '\nScore: ' + r.score + ' out of 100\n\nFix first:\n' + (r.top.length ? r.top.map(g => '- ' + g.name).join('\n') : '- No urgent gaps') + (d.note ? '\n\nMy note: ' + d.note : '') + '\n\nMy name: ' + d.name + '\n');
+  const card = r.plan && document.querySelector('[data-mail=' + r.plan + ']').closest('.offer'), usd = q => card.querySelector(q).textContent.match(/\$[\d,]+/)[0]; /* prices come from the pricing cards */
+  const offer = card ? 'The closest match is ' + card.querySelector('h3').textContent + ': from ' + usd('.price') + ' a month, plus setup from ' + usd('.setup') + '. You get a fixed price in writing before you decide.' : 'You may not need a full plan. Tell us the one thing you want to fix, and we will quote only for that.';
+  box.replaceChildren(
+    el('div', 'r-head', el('div', '', title, el('p', 'r-verdict', r.verdict), el('p', 'r-small', 'This is an automated audit based only on your answers. We have not looked inside your website or systems.')), el('div', 'r-score', el('b', '', r.score + ''), el('span', '', 'out of 100'))),
+    bars,
+    ...(d.note && (r.asked.length || r.extra.length) ? [el('div', 'r-note', ...(r.asked.length ? [el('p', '', 'From your note, we gave extra weight to: ' + r.asked.join(', ') + '.')] : []), ...r.extra.map(t => el('p', '', t)))] : []),
+    el('h4', 'r-h', r.top.length ? 'Fix these first' : 'No urgent gaps'),
+    ...(r.top.length ? r.top.map(fix) : [el('p', 'r-small', 'Your answers show a solid setup. Check it again when your enquiries grow.')]),
+    ...(r.tip || r.care ? [el('div', 'r-note', ...[r.tip, r.care].filter(Boolean).map(t => el('p', '', t)))] : []),
+    el('div', 'r-cols', ...[list('Improve next', r.more.map(g => g.name + ': ' + g.self)), list('Already working', r.good)].filter(Boolean),
+      el('div', 'r-list', el('h4', '', 'What is changing now'), el('ul', '', ...r.trends.map(([t, s, u]) => el('li', '', t + ' ', linkTo(u, s)))))),
+    el('div', 'r-cta', el('div', '', el('h4', '', 'Want us to fix this for you?'), el('p', '', offer)), el('div', 'r-btns', linkTo(BOOKING_URL || '#contact', 'BOOK A FREE CALL', 'btn p'), linkTo(PHONE ? mail.app : mail.gmail, 'EMAIL US THIS AUDIT', 'btn o')))
+  );
+  box.hidden = false; box.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); title.focus({ preventScroll: true });
+}
+let auditSent = '';
 $('audit').addEventListener('submit', async e => {
   e.preventDefault();
-  const form = e.target, v = id => $(id).value.trim(), done = $('done'), btn = form.querySelector('button[type=submit]');
-  done.style.display = 'block';
+  const v = id => $(id).value.trim(), done = $('done'), say = t => { done.style.display = 'block'; done.textContent = t; };
   if ($('f-hp').value) return; // spam bot filled the hidden field
-  const miss = ['f-name', 'f-email', 'f-company', 'f-site'].filter(id => !v(id));
-  if (miss.length) { $(miss[0]).focus(); done.textContent = 'Please fill in the fields marked *.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) { $('f-email').focus(); done.textContent = 'Please check your email address.'; return; }
-  const label = btn.textContent; btn.disabled = true; btn.textContent = 'SENDING…'; done.textContent = 'Sending your request…';
-  const data = { name: v('f-name'), email: v('f-email'), company: v('f-company'), website: v('f-site'), phone: v('f-phone'), business_type: v('f-industry'), message: v('f-msg'),
-    _subject: 'AI audit request: ' + v('f-company'), _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
-  const first = data.name.split(' ')[0];
+  const miss = ['f-name', 'f-email', 'f-company', 'f-site'].find(id => !v(id));
+  if (miss) { $(miss).focus(); say('Please fill in the fields marked *.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) { $('f-email').focus(); say('Please check your email address.'); return; }
+  const qs = [...document.querySelectorAll('#audit [data-q]')], open = qs.find(q => !q.value);
+  if (open) { open.focus(); say('Please answer all the quick questions. "Not sure" is fine.'); return; }
+  const d = { name: v('f-name'), company: v('f-company'), site: v('f-site'), industry: v('f-industry'), note: v('f-msg') };
+  qs.forEach(q => { d[q.dataset.q] = q.value; });
+  const r = runAudit(d); say('Your audit is ready below.'); showAudit(r, d);
+  /* copy of the answers and result to our inbox, once per set of answers */
+  const data = { name: d.name, email: v('f-email'), company: d.company, website: d.site, phone: v('f-phone'), business_type: d.industry, message: d.note };
+  qs.forEach(q => { data[q.dataset.label] = q.selectedOptions[0].textContent; });
+  Object.assign(data, { audit_score: r.score + ' out of 100', fix_first: r.top.map(g => g.name).join(', ') || 'No urgent gaps', suggested_plan: r.plan ? PLAN_MAIL[r.plan][0] : 'Custom',
+    _subject: 'AI audit request: ' + d.company + ' (score ' + r.score + ')', _replyto: v('f-email'), _template: 'table', _captcha: 'false' });
+  const key = JSON.stringify(data); if (key === auditSent) return; auditSent = key;
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + LEAD_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-    form.reset();
-    done.textContent = `Thanks, ${first}! Your request is in. We'll send your audit within two business days.`;
-    if (BOOKING_URL) { const a = document.createElement('a'); a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Want to talk sooner? Pick a call time →'; a.style.fontWeight = '600'; done.appendChild(a); }
-  } catch (err) {
-    done.textContent = "Sorry, that didn't go through. Please email us at ";
-    const a = document.createElement('a'); a.href = 'mailto:' + LEAD_INBOX + '?subject=' + encodeURIComponent('AI audit request: ' + data.company); a.textContent = LEAD_INBOX; a.style.fontWeight = '600'; done.appendChild(a);
-    done.appendChild(document.createTextNode(' and we will reply within one business day.'));
-  } finally { btn.disabled = false; btn.textContent = label; }
+    const res = await fetch('https://formsubmit.co/ajax/' + LEAD_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: key });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || res.status);
+  } catch (err) { auditSent = ''; say('Your audit is ready below, but we did not receive your copy. To reach us, use the buttons under your audit.'); }
 });
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
@@ -942,17 +1055,17 @@ $('c-form').addEventListener('submit', e => {
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead: from $500/month + $1,200 setup\n• Front Desk (adds AI calls): from $800/month + $1,500 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Book free audit']],
-  [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled.', ['Pricing', 'Book free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead: from $500/month + $1,200 setup\n• Front Desk (adds AI calls): from $800/month + $1,500 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Get free audit']],
+  [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled.', ['Pricing', 'Get free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answers questions from your approved info, books appointments and transfers to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualifies the lead and books them onto your calendar.', ['Voice receptionist', 'Pricing']],
   [/automat|what do you|service|offer|do you do/i, 'We build:\n• AI chat & WhatsApp automation\n• AI voice receptionist\n• Workflow automation (n8n, Make, Zapier)\n• AI CRM & follow-up\n• AI-powered ads, landing pages and content\n• Reporting dashboards', ['Pricing', 'Who do you work with?']],
-  [/fast|long|time|launch|when|setup|weeks/i, 'Typical timeline: audit in week 1, build and test in weeks 2–3, live by week 4. We then review and improve every week.', ['Book free audit', 'Pricing']],
-  [/who|industr|b2b|b2c|clinic|real estate|commerce|store|business/i, 'Both B2B and B2C. Clinics, real estate, e-commerce, education, salons and fitness on the B2C side; agencies, SaaS, industrial and professional services on the B2B side.', ['What do you automate?', 'Book free audit']],
-  [/where|india|located|based|time ?zone|hours/i, 'We\'re based in Hyderabad, India, and work around your business hours in the US, UK or UAE. We reply within one business day.', ['Book free audit']],
-  [/case|result|proof|example|client/i, 'We\'re a young agency, so we don\'t publish numbers we can\'t back up. Our founding clients\' results will be published as they come in, and on a call we\'ll show you exactly how we\'d build your workflow.', ['Founding clients', 'Book free audit']],
-  [/found/i, 'We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish a case study.', ['Book free audit']],
-  [/safe|wrong|mistake|data|privacy|own/i, 'The AI only answers from information you approve, hands over when unsure, and every conversation is visible to you. Your own accounts and customer data stay yours. The AI calling and chat system runs on our accounts, because we manage it for you.', ['Pricing', 'Book free audit']],
+  [/fast|long|time|launch|when|setup|weeks/i, 'Typical timeline: the free audit is instant, we plan the work together in week 1, build and test in weeks 2–3, live by week 4. We then review and improve every week.', ['Get free audit', 'Pricing']],
+  [/who|industr|b2b|b2c|clinic|real estate|commerce|store|business/i, 'Both B2B and B2C. Clinics, real estate, e-commerce, education, salons and fitness on the B2C side; agencies, SaaS, industrial and professional services on the B2B side.', ['What do you automate?', 'Get free audit']],
+  [/where|india|located|based|time ?zone|hours/i, 'We\'re based in Hyderabad, India, and work around your business hours in the US, UK or UAE. We reply within one business day.', ['Get free audit']],
+  [/case|result|proof|example|client/i, 'We\'re a young agency, so we don\'t publish numbers we can\'t back up. Our founding clients\' results will be published as they come in, and on a call we\'ll show you exactly how we\'d build your workflow.', ['Founding clients', 'Get free audit']],
+  [/found/i, 'We are opening a small number of founding client spots. We ask for honest feedback and, if results are good, permission to publish a case study.', ['Get free audit']],
+  [/safe|wrong|mistake|data|privacy|own/i, 'The AI only answers from information you approve, hands over when unsure, and every conversation is visible to you. Your own accounts and customer data stay yours. The AI calling and chat system runs on our accounts, because we manage it for you.', ['Pricing', 'Get free audit']],
   [/\b(hi|hello|hey)\b|good (morning|evening|afternoon)/i, 'Hello! What would you like to automate: lead replies, bookings, support or follow-ups?', ['What do you automate?', 'Pricing', 'Voice receptionist']]
 ];
 const setQR = q => { qr.innerHTML = ''; q.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; qr.appendChild(b); }); };
@@ -961,12 +1074,12 @@ const bot = (t, q) => { const ty = document.createElement('div'); ty.className =
 const me = t => { const d = document.createElement('div'); d.className = 'cm me'; d.textContent = t; cm.appendChild(d); cm.scrollTop = cm.scrollHeight; };
 function toggle(open) {
   chat.classList.toggle('open', open); cbtn.setAttribute('aria-expanded', open); const dot = cbtn.querySelector('.dot'); if (dot) dot.remove();
-  if (open) { if (!greeted) { greeted = true; bot('Hi, I\'m the Brightlume assistant. I can explain how our AI automations work, what they cost and how fast we launch. What brings you here?', ['What do you automate?', 'Pricing', 'Voice receptionist', 'Book free audit']); } setTimeout(() => $('cin').focus({ preventScroll: true }), 300); }
+  if (open) { if (!greeted) { greeted = true; bot('Hi, I\'m the Brightlume assistant. I can explain how our AI automations work, what they cost and how fast we launch. What brings you here?', ['What do you automate?', 'Pricing', 'Voice receptionist', 'Get free audit']); } setTimeout(() => $('cin').focus({ preventScroll: true }), 300); }
 }
 function answer(t) {
-  if (/book|audit|meeting|talk|human|founder|contact|demo/i.test(t)) { bot('Great. I\'ll take you to the free AI audit form. Our founder will reply within one business day.', []); setTimeout(() => { toggle(false); $('contact').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => $('f-name').focus({ preventScroll: true }), 700); }, RM ? 300 : 2200); return; }
+  if (/book|audit|meeting|talk|human|founder|contact|demo/i.test(t)) { bot('Great. I\'ll take you to the free AI audit. You\'ll see your results right away. To talk to a person, use the email or phone number beside it.', []); setTimeout(() => { toggle(false); $('contact').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => $('f-name').focus({ preventScroll: true }), 700); }, RM ? 300 : 2200); return; }
   const hit = KB.find(([re]) => re.test(t));
-  if (hit) bot(hit[1], hit[2]); else bot('Good question. I\'m an automated assistant, so our founder will answer that one personally. Want me to open the audit form so you can ask?', ['Book free audit', 'What do you automate?']);
+  if (hit) bot(hit[1], hit[2]); else bot('Good question. I\'m an automated assistant, so our founder will answer that one personally. Want me to open the audit form so you can ask?', ['Get free audit', 'What do you automate?']);
 }
 qr.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { me(b.textContent); qr.innerHTML = ''; answer(b.textContent); } });
 $('cform').addEventListener('submit', e => { e.preventDefault(); const i = $('cin'), t = i.value.trim(); if (!t) return; i.value = ''; me(t); qr.innerHTML = ''; answer(t); });
