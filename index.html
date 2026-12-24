@@ -351,6 +351,10 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
 #cform button{flex:none;width:46px;border-radius:50%;border:0;cursor:pointer;background:var(--acc);display:grid;place-items:center}
 #cform svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ch-note{font-size:12px;color:var(--dim);text-align:center;padding:0 12px 10px}
+.film{position:relative;max-width:1080px;margin:clamp(28px,4vw,48px) auto 0;border-radius:clamp(14px,2vw,26px);overflow:hidden;background:var(--navy);box-shadow:0 0 0 1px var(--line),0 40px 80px -44px rgba(10,22,51,.45)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.film button{position:absolute;left:50%;top:50%;width:clamp(64px,8vw,96px);aspect-ratio:1;translate:-50% -50%;border:0;border-radius:50%;background:var(--acc);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 16px 40px -10px rgba(10,22,51,.6);transition:scale .25s,background .25s}
+.film button:hover{background:var(--acc2);scale:1.06}.film button svg{width:46%;fill:currentColor}.film button[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fx,.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -416,6 +420,19 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
   <p>Works with the tools you already use</p>
   <div class="tr" id="tools"></div>
 </div>
+
+<section class="band" id="video">
+  <div class="wrap">
+    <div class="head c rv"><div class="pill">Watch</div><h2>What we do, <span class="lt">in under a minute.</span></h2></div>
+    <div class="film rv" id="film">
+      <video id="filmv" controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/brightlume-intro.jpg" aria-label="Brightlume introduction video">
+        <source src="/assets/video/brightlume-intro.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/video/brightlume-intro.vtt" srclang="en" label="English">
+      </video>
+      <button type="button" id="filmp" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+    </div>
+  </div>
+</section>
 
 <section class="band alt" id="flow">
   <div class="wrap flowgrid">
@@ -691,6 +708,9 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const now = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
 
+{ const v = $('filmv'), b = $('filmp'); v.controls = false;
+  const go = () => { b.hidden = true; v.controls = true; };
+  b.onclick = () => { go(); v.focus({ preventScroll: true }); v.play().catch(() => {}); }; v.addEventListener('play', go); v.addEventListener('ended', () => { b.hidden = false; }); }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.rv').forEach(el => { const sib = [...el.parentElement.children].filter(c => c.classList.contains('rv')); el.style.transitionDelay = (sib.indexOf(el) % 6) * 80 + 'ms'; io.observe(el); });
 
