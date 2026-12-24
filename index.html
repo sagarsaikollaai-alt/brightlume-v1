@@ -690,7 +690,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <div><a class="logo" href="#top"><svg class="mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blf"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blf)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg>Brightlume</a><p style="margin-top:14px">An AI automation and growth agency. AI automations for chat, voice and workflows that capture every customer, plus the marketing that brings them in.</p><span class="sys-ok">All systems operational</span></div>
       <div><h4>Automations</h4><ul><li><a href="#services">AI chat &amp; WhatsApp</a></li><li><a href="#voice">AI voice receptionist</a></li><li><a href="#services">Workflow automation</a></li><li><a href="#services">AI CRM</a></li><li><a href="#services">AI ads &amp; content</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#process">How it works</a></li><li><a href="#industries">Who we help</a></li><li><a href="#engage">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:growth@brightlume.agency">growth@brightlume.agency</a></li><li><a href="mailto:contact@brightlume.agency">contact@brightlume.agency</a></li><li>+91 63036 45689</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:growth@brightlume.agency">growth@brightlume.agency</a></li><li><a href="mailto:contact@brightlume.agency">contact@brightlume.agency</a></li><li><a href="tel:+916303645689">+91 63036 45689</a></li></ul></div>
     </div>
     <div class="wordmark" aria-hidden="true">brightlume</div>
     <div class="legal"><span>© 2026 Brightlume Digital Media Private Limited. Brightlume Agency is a brand of Brightlume Digital Media Private Limited.</span><span><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds &amp; cancellation</a></span></div>
@@ -914,6 +914,10 @@ document.querySelectorAll('[data-mail]').forEach(a => {
     if (PHONE) h.replaceChildren(subject + ': your email app should open. Press Send to reach us. Nothing opened? Use ', link('gmail', 'Gmail'), ' or ', link('outlook', 'Outlook'), '.');
     else h.replaceChildren(subject + ': Gmail opens in a new tab. Log in if it asks, then press Send. Not on Gmail? Use ', link('outlook', 'Outlook'), ' or ', link('app', 'your email app'), '.');
   });
+});
+/* contact and footer addresses: computers open Gmail in a new tab, phones keep the normal mail app link */
+if (!PHONE) document.querySelectorAll('#contact a[href^="mailto:"], footer a[href^="mailto:"]').forEach(a => {
+  a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(a.getAttribute('href').slice(7)); a.target = '_blank'; a.rel = 'noopener';
 });
 /* custom plan pop-up: choices go into an email the visitor sends from their own account */
 const cust = $('custom'), picks = [...cust.querySelectorAll('input[type=checkbox]')];
