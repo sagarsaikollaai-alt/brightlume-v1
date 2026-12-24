@@ -697,7 +697,7 @@ footer .logo{color:#fff}footer .logo .mk{color:#fff;filter:drop-shadow(0 0 6px r
       <label>Where do you keep your leads?<select data-q="track" data-label="lead_tracking"><option value="">Choose one</option><option value="crm">In a CRM</option><option value="sheet">In a spreadsheet</option><option value="none">Inboxes, chats or notes</option></select></label>
       <label>Your Google reviews<select data-q="rev" data-label="google_reviews"><option value="">Choose one</option><option value="fresh">20 or more, new ones monthly</option><option value="old">20 or more, few recent</option><option value="few">Fewer than 20</option><option value="na">Don't matter for us</option><option value="unsure">Not sure</option></select></label>
       <label class="full">What would you like to automate?<textarea id="f-msg" name="message" rows="3" placeholder="For example: we miss WhatsApp enquiries at night"></textarea></label>
-      <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="full"><button class="btn p" type="submit">GET MY FREE AI AUDIT</button><p class="a-fine">You see your audit straight away. We also get a copy, so we can help if you want us to.</p></div>
       <div id="done" role="status"></div>
     </form>
@@ -883,8 +883,8 @@ document.querySelectorAll('#faqlist details').forEach(d => {
   });
 });
 
-/* audit form: delivered by FormSubmit (free, no account). The first submission
-   sends a one-time activation email to LEAD_INBOX; click it and the form is live. */
+/* audit form: delivered by Formspree. Leads go to the Formspree account and its notification email. */
+const LEAD_FORM = 'https://formspree.io/f/xlgkeqrl';
 const LEAD_INBOX = 'growth@brightlume.agency';
 const BOOKING_URL = 'https://calendar.app.google/woJK4RyA2WthFBVm6'; // Google Calendar booking page
 if (BOOKING_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
@@ -991,16 +991,16 @@ $('audit').addEventListener('submit', async e => {
   const d = { name: v('f-name'), company: v('f-company'), site: v('f-site'), industry: v('f-industry'), note: v('f-msg') };
   qs.forEach(q => { d[q.dataset.q] = q.value; });
   const r = runAudit(d); say('Your audit is ready below.'); showAudit(r, d);
-  /* copy of the answers and result to our inbox, once per set of answers */
+  /* copy of the answers and result to us, once per email address per visit (the free Formspree plan counts 50 a month) */
   const data = { name: d.name, email: v('f-email'), company: d.company, website: d.site, phone: v('f-phone'), business_type: d.industry, message: d.note };
   qs.forEach(q => { data[q.dataset.label] = q.selectedOptions[0].textContent; });
   Object.assign(data, { audit_score: r.score + ' out of 100', fix_first: r.top.map(g => g.name).join(', ') || 'No urgent gaps', suggested_plan: r.plan ? PLAN_MAIL[r.plan][0] : 'Custom',
-    _subject: 'AI audit request: ' + d.company + ' (score ' + r.score + ')', _replyto: v('f-email'), _template: 'table', _captcha: 'false' });
-  const key = JSON.stringify(data); if (key === auditSent) return; auditSent = key;
+    _subject: 'AI audit request: ' + d.company + ' (score ' + r.score + ')' });
+  const who = data.email.toLowerCase(); if (who === auditSent) return; auditSent = who;
   try {
-    const res = await fetch('https://formsubmit.co/ajax/' + LEAD_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: key });
+    const res = await fetch(LEAD_FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || res.status);
+    if (!res.ok || !j.ok) throw new Error(res.status);
   } catch (err) { auditSent = ''; say('Your audit is ready below, but we did not receive your copy. To reach us, use the buttons under your audit.'); }
 });
 
