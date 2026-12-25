@@ -466,10 +466,10 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
     <div class="head c rv"><h2>One missed customer <span class="lt">can cost more.</span></h2>
     <p class="lede">One setup fee, then one monthly fee. In US dollars, per location.</p></div>
     <div class="offers tiers">
-      <div class="offer rv"><h3>Never Miss a Lead</h3><div class="price"><i>from</i>$500<small>/ month</small></div><div class="setup">+ from $1,200 one-time setup</div><p>Messages only. For teams up to 10.</p>
+      <div class="offer rv"><h3>Never Miss a Lead</h3><div class="price"><i>from</i>$400<small>/ month</small></div><div class="setup">+ from $500 one-time setup</div><p>Messages only. For teams up to 10.</p>
         <ul><li>AI replies on WhatsApp and website chat</li><li>Qualifies leads and books appointments</li><li>Follow-up, and a weekly update from us</li></ul>
         <a class="btn o inq" href="mailto:growth@brightlume.agency?subject=Never%20Miss%20a%20Lead" data-mail="lead" aria-label="Inquire about Never Miss a Lead">INQUIRE</a></div>
-      <div class="offer main rv"><h3>Front Desk</h3><div class="price"><i>from</i>$800<small>/ month</small></div><div class="setup">+ from $1,500 one-time setup</div><p>Messages and calls. For teams of 11 to 50.</p>
+      <div class="offer main rv"><h3>Front Desk</h3><div class="price"><i>from</i>$700<small>/ month</small></div><div class="setup">+ from $800 one-time setup</div><p>Messages and calls. For teams of 11 to 50.</p>
         <ul><li><b>Everything in Never Miss a Lead</b></li><li>AI answers your phone, day and night</li><li>Books, reschedules and sums up every call</li></ul>
         <a class="btn p inq" href="mailto:growth@brightlume.agency?subject=Front%20Desk" data-mail="desk" aria-label="Inquire about Front Desk">INQUIRE</a></div>
       <div class="offer rv"><h3>Full System</h3><div class="price"><i>from</i>$1,300<small>/ month</small></div><div class="setup">+ from $2,500 one-time setup</div><p>For teams of 51 or more.</p>
@@ -924,8 +924,8 @@ $('audit').addEventListener('submit', async e => {
 
 /* plan emails: buttons open the visitor's own email with the details filled in */
 const PLAN_MAIL = {
-  lead: ['Never Miss a Lead', 'I would like to know more about Never Miss a Lead.\n\nPlan: from $500/month per location, plus setup from $1,200\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
-  desk: ['Front Desk', 'I would like to know more about Front Desk.\n\nPlan: from $800/month per location, plus setup from $1,500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
+  lead: ['Never Miss a Lead', 'I would like to know more about Never Miss a Lead.\n\nPlan: from $400/month per location, plus setup from $500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
+  desk: ['Front Desk', 'I would like to know more about Front Desk.\n\nPlan: from $700/month per location, plus setup from $800\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):'],
   full: ['Full System', 'I would like to know more about Full System.\n\nPlan: from $1,300/month per location, plus setup from $2,500\n\nNumber of locations:\nTeam size:\nEnquiries per month (calls and messages):']
 };
 const ABOUT = '\n\nMy name:\nCompany:\nWebsite:\nPhone / WhatsApp:\n';
@@ -980,7 +980,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.cont
 /* chat assistant */
 const chat = $('chat'), cbtn = $('cbtn'), cm = $('cmsgs'), qr = $('qr'); let greeted = false;
 const KB = [
-  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead (messages only): from $500/month + $1,200 setup\n• Front Desk (adds AI calls): from $800/month + $1,500 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Get free audit']],
+  [/price|cost|pricing|fee|charge|how much|budget|credit|recharge|top.?up|plan/i, 'Per location, in US dollars:\n\n• Never Miss a Lead (messages only): from $400/month + $500 setup\n• Front Desk (adds AI calls): from $700/month + $800 setup\n• Full System: from $1,300/month + $2,500 setup\n\nYou pay half the setup fee to start, and the rest only after you test it and approve it. You get a fixed price in writing first.', ['Who runs it?', 'Get free audit']],
   [/who runs|manage|run it|myself/i, 'We run it for you. A real person looks after your account, handles setup, checks, fixes and changes, and sends you a weekly update of the calls and chats handled.', ['Pricing', 'Get free audit']],
   [/voice|call|phone|receptionist/i, 'Our AI voice receptionist answers inbound calls 24/7, answers questions from your approved info, books appointments and transfers to a person when needed. We never make cold AI calls.', ['How fast to launch?', 'Pricing']],
   [/whatsapp|chat|instagram|\bdm|sms|message/i, 'Our AI chat automation replies on WhatsApp, Instagram, SMS, email and website chat in under a minute, qualifies the lead and books them onto your calendar.', ['Voice receptionist', 'Pricing']],
