@@ -188,7 +188,7 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=7";
+const V = "voice/", TAG = "?v=8";
 function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);
