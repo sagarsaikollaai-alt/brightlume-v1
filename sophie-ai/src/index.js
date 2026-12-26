@@ -20,6 +20,13 @@ function tooMany(ip) {
 }
 const clean = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
+function read(text, mode) {
+  const found = text.match(/\{[\s\S]*\}/);
+  if (found) return JSON.parse(found[0]);
+  if (mode === "chat" && text && !/[{}<>]/.test(text)) return { reply: text.slice(0, 500) }; // a good answer in plain words
+  throw new Error("no answer: " + text.slice(0, 80));
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -38,13 +45,16 @@ export default {
     if (!system || !turns.length || turns.at(-1).role !== "user") return send({ error: "Bad request" }, 400);
     const s = body.state || {}, now = `So far: time chosen: ${clean(s.slot, 12) || "none"}. Name: ${clean(s.name, 40) || "none"}. Booked: ${s.booked ? "yes" : "no"}.`;
     while (turns[0].role === "assistant" && turns.length > 1) turns.shift();
+    // Keep the history in the same shape as the reply we want, and repeat the format at the end.
+    if (mode === "chat") for (const t of turns) if (t.role === "assistant") t.content = JSON.stringify({ reply: t.content });
+    turns.at(-1).content += "\n\n(Reply with the JSON only.)";
     const messages = [{ role: "system", content: system + "\n\n" + now }, ...turns];
     const slow = ms => new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms));
     for (const [i, model] of set.models.entries()) {
       try {
         const out = await Promise.race([slow(mode === "call" ? 2000 : 4000), env.AI.run(model, { messages, max_tokens: 220, temperature: mode === "call" ? 0.2 : 0.4, chat_template_kwargs: { enable_thinking: false } })]);
         const text = out?.choices?.[0]?.message?.content ?? out?.response ?? "";
-        const json = typeof text === "object" ? text : JSON.parse(text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/)[0]);
+        const json = typeof text === "object" ? text : read(text.replace(/<think>[\s\S]*?<\/think>/g, "").trim(), mode);
         return send({ ...json, model });
       } catch (e) { console.log(model, String(e).slice(0, 200)); }
     }
