@@ -234,7 +234,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5p
 .r-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}.r-cta>div:first-child{flex:1 1 320px}.r-cta p{color:var(--mute);margin-top:6px!important}.r-btns{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){.r-head{flex-direction:column;align-items:flex-start}.r-fix{gap:14px}.r-cta{padding:22px 18px}.r-btns,.r-btns .btn{width:100%}}
 footer{background:var(--navy2);color:#8ea3cc;font-size:15px;overflow:hidden}
-.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:30px;padding-bottom:36px}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.05fr) minmax(0,1.1fr);gap:30px;padding-bottom:36px}
 @media(max-width:860px){.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.foot{grid-template-columns:minmax(0,1fr)}}
 footer h4{color:#fff;margin:0 0 12px;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none;transition:color .3s}footer a:hover{color:#fff}
@@ -333,6 +333,59 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
 .foot ul{align-content:start}.foot p{margin:12px 0 0}.foot address{font-style:normal;line-height:1.5}
 @media(max-width:560px){#audit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;padding:20px 16px}#audit select{padding-inline:10px}#audit .wide{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fx,.js .rv{opacity:1;transform:none}}
+
+/* menu with products */
+.dd{position:relative}.dd>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 0;transition:color .3s}.dd>button:hover,.dd>button[aria-expanded=true]{color:var(--ink)}
+.dd>button svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .3s}.dd>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd>button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.ddp{display:none;position:absolute;top:calc(100% + 18px);left:-24px;width:350px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh2);text-transform:none;letter-spacing:0;white-space:normal}
+.dd.open .ddp{display:block}.nav nav .ddp a{display:block;padding:11px 14px;border-radius:12px;font-size:16px;color:var(--ink)}.nav nav .ddp a::after{display:none}.nav nav .ddp a:hover{background:var(--accsoft)}.ddp small{display:block;font-size:14.5px;font-weight:400;color:var(--mute);line-height:1.4}
+@media(max-width:860px){.nav nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}.dd>button{display:none}.ddp{display:block;position:static;width:auto;padding:0;box-shadow:none}.nav nav .ddp a{padding:13px 0;border-radius:0}.nav nav .ddp a+a,.nav nav .dd+a{border-top:1px solid var(--line)}.ddp small{display:none}}
+/* ways it works */
+.ways{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line2)}
+.ways a{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 44px;gap:8px 32px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line2);text-decoration:none;transition:padding .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.ways b{font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.2;letter-spacing:-.015em}.ways span{color:var(--mute);font-size:17px;line-height:1.5}
+.ways i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2);transition:background .3s,color .3s}.ways i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ways a:hover{padding-inline:20px 12px;background:linear-gradient(90deg,var(--accsoft),transparent)}.ways a:hover i{background:var(--acc);color:#fff;box-shadow:none}
+@media(max-width:760px){.ways a{grid-template-columns:minmax(0,1fr) 44px}.ways span{grid-row:2;grid-column:1}.ways i{grid-row:1/3;grid-column:2}}
+/* describe your assistant */
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh2);margin-top:28px}
+.maker form{padding:clamp(22px,3vw,38px);display:grid;gap:18px;align-content:start}.maker label{display:grid;gap:8px;font-size:15px;font-weight:500;color:var(--mute)}.maker textarea{min-height:132px;resize:vertical;font-size:17px;line-height:1.5}
+.try{display:flex;flex-wrap:wrap;gap:8px}.try button{min-height:44px;padding:8px 15px;border:0;border-radius:999px;background:#fff;font:400 15px Outfit,sans-serif;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .25s,background .25s}.try button:hover{background:var(--accsoft);box-shadow:inset 0 0 0 1px #b9ccfb}
+.plan{padding:clamp(22px,3vw,38px);background:var(--bg2);box-shadow:-1px 0 0 var(--line);display:grid;align-content:start;gap:20px}.plan h3{margin:0}.plan p{margin:0}.plan dl{margin:0;display:grid;gap:16px}.plan dt{font-size:15px;color:var(--mute);margin-bottom:4px}.plan dd{margin:0;line-height:1.5}.plan .say{padding:12px 15px;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}.plan .fine{font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.maker{grid-template-columns:minmax(0,1fr)}.plan{box-shadow:0 -1px 0 var(--line)}}
+/* during and after the call */
+.work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:34px}
+.acts{list-style:none;margin:0;padding:0;position:relative}.acts::before{content:"";position:absolute;left:5px;top:16px;bottom:20px;width:2px;background:#d8e2f6}
+.acts li{position:relative;padding:12px 0 12px 34px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 16px;line-height:1.45}.acts li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px #fff}
+.acts time{font:500 14px/1.9 "JetBrains Mono",monospace;color:var(--dim)}.acts b{display:block;font-weight:500;font-size:18px}.acts span{color:var(--mute);font-size:16px;grid-column:2}
+.sum{border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh2);overflow:hidden}.sum>div{padding:22px 26px}.sum h3{margin:0}.sum .top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.pill{flex:none;padding:5px 12px;border-radius:999px;background:#ecfdf3;color:#15703a;font-size:14.5px;font-weight:500}.sum dl{margin:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:11px 18px}.sum dt{color:var(--mute)}.sum dd{margin:0;font-weight:500}.sum .to{background:var(--bg2);border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}.sum .to b{font-weight:500;color:var(--ink)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+/* call lists */
+.camp{border-radius:24px;background:#fff;color:var(--ink);box-shadow:var(--sh2);padding:clamp(20px,2.6vw,32px)}.camp .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center}.camp h3{margin:0}.camp small{display:block;font-size:15px;color:var(--mute)}
+.camp .ctlb{min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--accsoft);color:var(--acc2);font:500 15px Outfit,sans-serif;cursor:pointer}.cbar{height:10px;border-radius:9px;background:#e6ecf7;overflow:hidden;margin:20px 0 8px}.cbar i{display:block;height:100%;background:var(--acc);border-radius:inherit;transition:width .5s}
+.outs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}.outs li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) 52px;gap:14px;align-items:center;min-height:42px;font-size:16px}.outs em{height:8px;border-radius:9px;background:#e9eef8;overflow:hidden}.outs em u{display:block;height:100%;border-radius:inherit;background:#9db8f7;transition:width .5s}.outs li:first-child em u{background:var(--ok)}.outs b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:17px}.ticks li{position:relative;padding-left:30px}.ticks li::before{content:"";position:absolute;left:0;top:.42em;width:15px;height:8px;border:solid var(--acc);border-width:0 0 2px 2px;transform:rotate(-45deg) scale(.85)}.navy .ticks li::before{border-color:#8fb0ff}
+.navy .more{color:#fff}.navy .btn.o{color:var(--ink)}
+/* built in */
+.built{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:8px}.retry{padding:26px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh)}.retry ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}.retry li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:baseline}.retry time{font:500 14.5px "JetBrains Mono",monospace;color:var(--dim)}.retry li:last-child b{color:#15703a}.retry b{font-weight:500}
+.defs{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}.defs>div{padding:18px 0;border-top:1px solid var(--line2)}.defs dt{font-weight:500;font-size:18px;margin-bottom:3px}.defs dd{margin:0;color:var(--mute);font-size:16px;line-height:1.5}
+@media(max-width:900px){.built{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.defs{grid-template-columns:minmax(0,1fr)}}
+/* monthly cost */
+.est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);margin-top:44px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh)}.est>div{padding:clamp(22px,3vw,36px)}.est .in{display:grid;gap:24px;align-content:start}.est label{display:grid;gap:12px;color:var(--mute);font-size:16px}.est .row{display:flex;justify-content:space-between;gap:10px}.est output{font:500 16px "JetBrains Mono",monospace;color:var(--ink)}
+.est .out{background:var(--bg2);box-shadow:-1px 0 0 var(--line)}.est .big{font:300 clamp(44px,5vw,64px)/1 Outfit,sans-serif;letter-spacing:-.04em;color:var(--acc);margin:6px 0 14px}.est table{width:100%;border-collapse:collapse;font-size:16px}.est td{padding:9px 0;border-top:1px solid var(--line2)}.est td+td{text-align:right;font-weight:500}.est .fine{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr)}.est .out{box-shadow:0 -1px 0 var(--line)}}
+/* inner pages */
+.phero{padding-top:clamp(140px,15vw,190px);padding-bottom:clamp(44px,5vw,72px);background:radial-gradient(900px 420px at 100% 0%,rgba(47,107,255,.1),transparent 65%),#fff}.phero h1{font-size:clamp(38px,4.9vw,66px);max-width:15em}.phero .lede{max-width:56ch}.phero .wrap.sp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,76px);align-items:center}@media(max-width:940px){.phero .wrap.sp{grid-template-columns:minmax(0,1fr)}}
+.crumb{font-size:15px;color:var(--mute);margin:0 0 14px}.crumb a{text-underline-offset:4px}.tx.all{height:auto;margin-top:16px}.pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}@media(max-width:800px){.pcols{grid-template-columns:minmax(0,1fr)}}
+.ctaend{text-align:center}.ctaend .lede{margin-inline:auto}.ctaend .ctas{justify-content:center;margin-bottom:0}
+.cmpw{overflow-x:auto;margin-top:26px}.cmp{width:100%;min-width:620px;border-collapse:collapse;font-size:16.5px}.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}.cmp thead th{font-weight:500;font-size:18px}.cmp tbody th{font-weight:400;color:var(--mute)}
+.ilist{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}.ilist a{display:block;padding:20px 0;border-top:1px solid var(--line2);text-decoration:none}.ilist b{font-weight:500;font-size:21px;transition:color .25s}.ilist a:hover b{color:var(--acc2)}.ilist span{display:block;color:var(--mute)}@media(max-width:700px){.ilist{grid-template-columns:minmax(0,1fr)}}
+.qg{margin-top:46px}.qg:first-child{margin-top:0}.qg h2{font-size:clamp(24px,2.4vw,32px)}.gl{margin:0}.gl>div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:4px 40px;padding:18px 0;border-top:1px solid var(--line2)}.gl dt{font-weight:500;font-size:19px}.gl dd{margin:0;color:var(--mute)}@media(max-width:640px){.gl>div{grid-template-columns:minmax(0,1fr)}}
+.cform{padding:clamp(22px,3vw,36px);border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.cform label{display:grid;gap:7px;font-size:15px;font-weight:500;color:var(--mute)}.cform .full{grid-column:1/-1}.cform p{margin:0;font-size:15px;color:var(--mute)}.cform .st:empty{display:none}.cform .st{padding:13px 15px;border-radius:12px;background:var(--accsoft);color:#1a3a8f}.cform .st.bad{background:#fef2f2;color:#9f1c1c}@media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
+.head+.defs,.head+.built{margin-top:30px}.head+.cmpw{margin-top:20px}.retry h3+ol{margin-top:16px}.retry ol+h3{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -342,7 +395,7 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
 <header id="hdr">
   <div class="nav">
     <a class="logo" href="#top" aria-label="Brightlume home"><svg class="mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blh"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blh)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg><span class="t">Brightlume</span></a>
-    <nav id="mnav" aria-label="Main"><a href="#automations">Automations</a><a href="#voice">Voice AI</a><a href="#industries">Industries</a><a href="#engage">Pricing</a><a class="mo" href="#faq">FAQ</a><a class="mo" href="#contact">Free AI audit</a></nav>
+    <nav id="mnav" aria-label="Main"><div class="dd"><button type="button" aria-expanded="false" aria-controls="ddp">What it does<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="ddp" id="ddp"><a href="/answer-calls/">Answer calls<small>Picks up your phone, day and night</small></a><a href="/instant-callback/">Instant call-back<small>Calls new enquiries in under a minute</small></a><a href="/call-lists/">Call lists<small>Works through your list and finds who is interested</small></a><a href="/whatsapp-and-chat/">WhatsApp and website chat<small>Replies, answers and books by message</small></a><a href="/voice/">How it sounds<small>A natural voice that lets people interrupt</small></a></div></div><a href="/industries/">Industries</a><a href="/pricing/">Pricing</a><a href="/questions/">Questions</a><a href="/contact/">Contact</a><a class="mo" href="/#contact">Free AI audit</a></nav>
     <a class="btn w" href="#contact" data-book>Book a demo</a>
     <button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
@@ -380,6 +433,8 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
 
 <div class="marq" aria-label="Tools we connect"><div class="tr" id="tools"></div></div>
 
+<section class="band" id="ways"><div class="wrap"><div class="head rv"><h2>However they reach you, <span class="lt">it's covered.</span></h2></div><ul class="ways rv"><li><a href="/answer-calls/"><b>Someone calls you</b><span>The AI picks up, answers and books them in, even at midnight.</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="/instant-callback/"><b>Someone fills in your form</b><span>The AI calls them back in under a minute, while they still care.</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="/call-lists/"><b>You have a list to call</b><span>The AI works through it and gives you the people who are interested.</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="/whatsapp-and-chat/"><b>Someone sends a message</b><span>The AI replies on WhatsApp or your website, and books the visit.</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li></ul></div></section>
+
 <section class="band bg-sky" id="video">
   <div class="wrap">
     <div class="head c rv"><h2>What we do, <span class="lt">in under a minute.</span></h2></div>
@@ -404,6 +459,8 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   </div>
 </section>
 
+<section class="band bg-sky" id="plan"><div class="wrap"><div class="head rv"><h2>Tell us the job. <span class="lt">See how it would go.</span></h2><p class="lede">Write it in your own words, or pick an example.</p></div><div class="maker rv"><form id="maker"><label>What should it do?<textarea id="m-text" maxlength="400" data-first="Remind patients about tomorrow's appointments and find a new time if they can't come."></textarea></label><div class="try" id="m-try" role="group" aria-label="Examples"><button type="button" data-t="Remind patients about tomorrow's appointments and find a new time if they can't come.">Remind patients</button><button type="button" data-t="Call people who ask about a property and book a viewing.">Call new property leads</button><button type="button" data-t="Call customers whose policy renewal is due this month and send them the link.">Renewals due</button><button type="button" data-t="Call our past customers and see who would like to come back.">Win back old customers</button><button type="button" data-t="Answer WhatsApp messages about orders, delivery and returns.">Order questions</button></div><label>Your business name (optional)<input id="m-biz" maxlength="60" autocomplete="organization"></label><label>It should speak<select id="m-lang"><option>English</option><option>Arabic</option><option>Hindi</option><option>Spanish</option><option>French</option><option>Another language</option></select></label><button class="btn p" type="submit">SHOW ME THE PLAN</button></form><div class="plan" id="m-plan" aria-live="polite"></div></div></div></section>
+
 <section class="band navy" id="voice">
   <div class="wrap voice">
     <div class="rv">
@@ -421,9 +478,15 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   </div>
 </section>
 
+<section class="band" id="during"><div class="wrap"><div class="head rv"><h2>It works <span class="lt">while it talks.</span></h2><p class="lede">When the call ends, there's nothing left to type up.</p></div><div class="work"><ol class="acts rv"><li><time>0:04</time><b>Answers and listens</b><span>Says hello with your business name.</span></li><li><time>0:21</time><b>Looks things up</b><span>Checks your prices, hours and free times.</span></li><li><time>0:48</time><b>Books the visit</b><span>Puts it straight in your calendar.</span></li><li><time>1:02</time><b>Sends the details</b><span>By text or WhatsApp, during the call.</span></li><li><time>1:10</time><b>Knows its limits</b><span>Passes the insurance question to a person.</span></li></ol>
+<div class="rv"><div class="sum"><div class="top"><div><h3>Call summary</h3></div><span class="pill">Appointment booked</span></div><div><dl><dt>Caller</dt><dd>Daniel Price</dd><dt>Wanted</dt><dd>To see someone tomorrow</dd><dt>Booked</dt><dd>Tomorrow, 9:30 am</dd><dt>For your team</dt><dd>Check his insurance and call him</dd><dt>Call length</dt><dd>1 min 18 sec</dd></dl></div><div class="to">Sent to <b>your calendar</b>, <b>your CRM</b> and <b>the front desk</b>.</div></div><div class="cap">Sample call. The name and times are made up.</div></div></div></div></section>
+
+<section class="band navy" id="lists"><div class="wrap voice"><div class="rv"><h2>Hand over the list. <span class="lt">Get back the interested ones.</span></h2><ul class="ticks"><li>Calls many people at the same time</li><li>Tries again when nobody answers</li><li>Books the visit, or passes the person to you</li><li>Set up to follow the calling rules in your country</li></ul><a class="more" href="/call-lists/" style="margin-top:20px">See how call lists work</a></div><div class="rv"><div class="camp" id="camp"><div class="top"><div><h3>Check-up reminder calls</h3><small>Weekdays, 10 am to 6 pm</small></div><button type="button" class="ctlb" id="camp-b">Pause</button></div><div class="cbar"><i id="camp-i" style="width:62%"></i></div><small id="camp-n">150 of 240 people called</small><ul class="outs"><li><span>Interested</span><em><u style="width:13%"></u></em><b>19</b></li><li><span>Call back later</span><em><u style="width:19%"></u></em><b>28</b></li><li><span>Not interested</span><em><u style="width:27%"></u></em><b>40</b></li><li><span>No answer, tries again</span><em><u style="width:41%"></u></em><b>63</b></li></ul></div><div class="cap">Sample list. The numbers are made up.</div></div></div></section>
+
 <section class="band indsec" id="industries">
   <div class="head c rv"><h2>Any industry <span class="lt">that can't miss a customer.</span></h2></div>
   <div class="loop" id="inds" tabindex="0" role="region" aria-label="Industries we work with"></div>
+  <p class="under"><a href="/industries/">See how it works in your business</a></p>
 </section>
 
 <section class="band bg-sky" id="services">
@@ -443,7 +506,9 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   </div>
 </section>
 
-<section class="band" id="roi">
+<section class="band" id="built"><div class="wrap"><div class="head rv"><h2>The small things <span class="lt">are already done.</span></h2></div><div class="built"><div class="retry rv"><h3>You didn't pick up? It does.</h3><ol><li><time>7:58 pm</time><span>Your own phone rings first</span></li><li><time>7:58 pm</time><b>No answer after 20 seconds</b></li><li><time>7:58 pm</time><b>The AI answers and helps</b></li></ol><h3>They didn't pick up? It tries again.</h3><ol><li><time>10:05 am</time><b>No answer</b></li><li><time>10:05 am</time><span>Next try set for the evening</span></li><li><time>5:30 pm</time><b>Answered, visit booked</b></li></ol></div><dl class="defs rv"><div><dt>Your number stays yours</dt><dd>Your phone rings first. If nobody answers, the AI does.</dd></div><div><dt>Your customer's language</dt><dd>English, Arabic, Hindi, Spanish and more.</dd></div><div><dt>A person when it matters</dt><dd>Urgent or unusual calls go to your team.</dd></div><div><dt>Calls only at good times</dt><dd>You choose the days and hours.</dd></div><div><dt>Remembers people</dt><dd>It knows who has called before, and why.</dd></div><div><dt>Every call written down</dt><dd>Read any conversation, any time.</dd></div><div><dt>No surprise bills</dt><dd>It stops at your limit unless you say yes to more.</dd></div><div><dt>Only what you approve</dt><dd>It doesn't guess prices or make promises.</dd></div></dl></div></div></section>
+
+<section class="band bg-sky" id="roi">
   <div class="wrap roi rv">
     <div class="res">
       <h2>What are slow replies <span class="lt">costing you?</span></h2>
@@ -478,8 +543,9 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
     </div>
     <p class="mailhelp" id="mailhelp" role="status" hidden></p>
     <p class="promise rv" id="promise">Half the setup fee to start. <b>The other half only after you test it and approve it.</b></p>
-    <p class="under">Each plan includes a monthly allowance of call minutes and chats, written in your quote. A minute costs the same if the AI makes the call or answers it. Some numbers, such as UAE mobiles, cost more to call, and we tell you the rate first. Ad budgets and WhatsApp fees from Meta are separate.</p>
+    <p class="under">Never Miss a Lead includes 300 credits a month, and Front Desk 500. The Full System amount is in your quote. 1 credit is 1 call minute or 3 chats, and 100 more cost $30, only if you say yes. A minute costs the same if the AI makes the call or answers it. Some numbers, such as UAE mobiles, cost more to call, and we tell you the rate first. Ad budgets and WhatsApp fees from Meta are separate.</p>
     <p class="under"><a href="mailto:growth@brightlume.agency?subject=Custom%20plan" data-custom>Need something else? Build a custom plan</a></p>
+    <div class="est rv" id="est"><div class="in"><h3>What would a month cost?</h3><label for="e-calls"><span class="row">Calls a month<output id="eo-calls">150</output></span><input type="range" id="e-calls" min="0" max="1500" step="10" value="150"></label><label for="e-min"><span class="row">Length of one call<output id="eo-min">2 min</output></span><input type="range" id="e-min" min="1" max="8" step="1" value="2"></label><label for="e-chat"><span class="row">Chats a month<output id="eo-chat">300</output></span><input type="range" id="e-chat" min="0" max="3000" step="30" value="300"></label><p class="fine">1 credit is 1 call minute or 3 chats. No calls? Set calls to 0 to see the messages-only plan.</p></div><div class="out" aria-live="polite"><span>About, each month</span><div class="big" id="e-total">$700</div><table><tr><td>Plan</td><td id="e-plan">Front Desk</td></tr><tr><td>Monthly fee</td><td id="e-fee">$700</td></tr><tr><td>Credits you'd use</td><td id="e-need">400 of 500 included</td></tr><tr><td>Extra credits</td><td id="e-extra">None</td></tr><tr><td>Setup, paid once</td><td id="e-set">$800</td></tr></table><p class="fine" id="e-note">A guide, not a quote. You get your exact price in writing first.</p></div></div>
   </div>
 </section>
 <dialog class="cust" id="custom" aria-labelledby="c-title">
@@ -510,7 +576,7 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
 
 <section class="band" id="faq">
   <div class="wrap two">
-    <div class="sticky rv"><h2>Questions, <span class="lt">answered.</span></h2><p class="lede">Or ask our chat assistant, bottom right.</p></div>
+    <div class="sticky rv"><h2>Questions, <span class="lt">answered.</span></h2><p class="lede">Or ask our chat assistant, bottom right.</p><a class="more" href="/questions/">Read all the questions</a></div>
     <div class="faq rv" id="faqlist">
       <details><summary>Will customers know it's AI?<i></i></summary><div class="ans"><p>It talks naturally and uses a name you choose. If a customer asks, it says it's an AI. Where the law says callers must be told at the start, we add that to the greeting. It passes the customer to a person when they ask or when it isn't sure.</p></div></details>
       <details><summary>What if the AI gets something wrong?<i></i></summary><div class="ans"><p>It only answers from information you approve. You can read every conversation, and we review them weekly.</p></div></details>
@@ -566,7 +632,8 @@ h1,h2{text-wrap:balance}.indsec .head{max-width:900px}
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="#top"><svg class="mk" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" aria-hidden="true"><defs><clipPath id="blf"><rect x="4" y="4" width="112" height="56" rx="28"/></clipPath></defs><rect x="4" y="4" width="112" height="56" rx="28"/><path clip-path="url(#blf)" d="M1 31 C6 28.6 10.5 28.4 15 29.6 C24 32 30 41.5 40.8 41.5 C52.5 41.5 59.5 19.6 71.5 19.6 C83 19.6 92 34.2 102 34.2 C107 34.2 111 31.4 119 28"/></svg>Brightlume</a><p>AI that answers every customer, run for you.</p></div>
-      <ul><li><a href="#process">How it works</a></li><li><a href="#industries">Who we help</a></li><li><a href="#engage">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <ul><li><a href="/answer-calls/">Answer calls</a></li><li><a href="/instant-callback/">Instant call-back</a></li><li><a href="/call-lists/">Call lists</a></li><li><a href="/whatsapp-and-chat/">WhatsApp and chat</a></li><li><a href="/voice/">How it sounds</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+      <ul><li><a href="/industries/">Industries</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">AI words explained</a></li><li><a href="/about/">About us</a></li><li><a href="/partners/">Partners</a></li><li><a href="/contact/">Contact</a></li></ul>
       <ul><li><a href="mailto:growth@brightlume.agency">growth@brightlume.agency</a></li><li><a href="tel:+916303645689">+91 63036 45689</a></li><li><a href="https://wa.me/916303645689?text=Hi%20Brightlume%2C%20I%20would%20like%20to%20know%20more%20about%20your%20AI%20assistant." target="_blank" rel="noopener">WhatsApp us</a></li></ul>
       <address>1st Floor, H. No. 7-1-28/12/1, Lal Bungalow, Ameerpet, Hyderabad, Telangana 500016, India</address>
     </div>
@@ -1016,5 +1083,6 @@ document.querySelectorAll('[data-open-chat]').forEach(b => b.addEventListener('c
 addEventListener('keydown', e => { if (e.key === 'Escape' && chat.classList.contains('open')) toggle(false); });
 }
 </script>
+<script src="/assets/more.js" defer></script>
 </body>
 </html>
