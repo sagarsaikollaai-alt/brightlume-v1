@@ -1,0 +1,52 @@
+// The live AI behind brightlume.agency/demo. It runs on Cloudflare's free plan and needs no API key.
+// The instructions it follows are read from the website, so visitors can't use it for anything else.
+const PROMPTS = "https://brightlume.agency/demo/prompts.json";
+const ALLOWED = /^https:\/\/(www\.)?brightlume\.agency$/;
+let cache = { at: 0, data: null };
+const seen = new Map(); // visitor address -> times of recent messages
+
+async function prompts() {
+  if (cache.data && Date.now() - cache.at < 300000) return cache.data;
+  const res = await fetch(PROMPTS, { cf: { cacheTtl: 300 } });
+  if (res.ok) cache = { at: Date.now(), data: await res.json() };
+  if (!cache.data) throw new Error("no prompts");
+  return cache.data;
+}
+function tooMany(ip) {
+  const now = Date.now(), list = (seen.get(ip) || []).filter(t => now - t < 600000);
+  list.push(now); seen.set(ip, list);
+  if (seen.size > 5000) seen.clear();
+  return list.length > 60;
+}
+const clean = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const headers = { "Content-Type": "application/json", "Vary": "Origin", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST", "Access-Control-Max-Age": "86400" };
+    if (ALLOWED.test(origin)) headers["Access-Control-Allow-Origin"] = origin;
+    const send = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+    if (request.method === "GET") return send({ ok: true, service: "Sophie live AI" });
+    if (request.method !== "POST" || !ALLOWED.test(origin)) return send({ error: "Not allowed" }, 403);
+    if (tooMany(request.headers.get("CF-Connecting-IP") || "")) return send({ error: "Too many messages" }, 429);
+    let body, set;
+    try { body = await request.json(); } catch { return send({ error: "Bad request" }, 400); }
+    try { set = await prompts(); } catch { return send({ error: "Not ready" }, 503); }
+    const mode = body.mode === "call" ? "call" : "chat", system = Object.hasOwn(set[mode], body.kind) && set[mode][body.kind];
+    const turns = (Array.isArray(body.turns) ? body.turns : []).slice(-12).map(t => ({ role: t.who === "you" ? "user" : "assistant", content: clean(t.text, 400) })).filter(t => t.content);
+    if (!system || !turns.length || turns.at(-1).role !== "user") return send({ error: "Bad request" }, 400);
+    const s = body.state || {}, now = `So far: time chosen: ${clean(s.slot, 12) || "none"}. Name: ${clean(s.name, 40) || "none"}. Booked: ${s.booked ? "yes" : "no"}.`;
+    while (turns[0].role === "assistant" && turns.length > 1) turns.shift();
+    const messages = [{ role: "system", content: system + "\n\n" + now }, ...turns];
+    for (const model of set.models) {
+      try {
+        const out = await env.AI.run(model, { messages, max_tokens: 220, temperature: mode === "call" ? 0.2 : 0.6, chat_template_kwargs: { enable_thinking: false } });
+        const text = out?.choices?.[0]?.message?.content ?? out?.response ?? "";
+        const json = typeof text === "object" ? text : JSON.parse(text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/)[0]);
+        return send(json);
+      } catch (e) { console.log(model, String(e).slice(0, 200)); }
+    }
+    return send({ error: "The AI is busy" }, 503);
+  },
+};

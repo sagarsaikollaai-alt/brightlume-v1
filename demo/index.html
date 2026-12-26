@@ -86,13 +86,14 @@ input{font:400 16px Outfit,sans-serif;flex:1;min-height:48px;padding:8px 16px;bo
 <section class="team"><h2 id="cal"></h2><ul class="slots" id="slots"></ul><h2>For your team</h2><ul class="notes" id="notes"></ul></section>
 </div>
 <div class="cta"><h2>Want this for your business?</h2><p class="lede">It works for any business whose customers call or message. You pay half the setup fee to start, and the other half only after you've tested it and approved it.</p><a class="btn pri" href="https://calendar.app.google/woJK4RyA2WthFBVm6">Book a 15-minute call</a></div>
-<p class="fine">This is a sample. The businesses, people, prices and times are made up, and Sophie's answers here are prepared. Your own assistant answers from information you approve. On a call, your browser turns your speech into text and may use its maker's speech service to do it. We don't record or keep it.</p>
+<p class="fine" id="fine">This is a sample. The businesses, people, prices and times are made up, and Sophie's answers here are prepared. Your own assistant answers from information you approve. On a call, your browser turns your speech into text and may use its maker's speech service to do it. We don't record or keep it.</p>
 </div>
-<script src="brain.js"></script>
+<script src="brain.js?v=2"></script>
 <script>
 const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), { P, C, Sophie } = Brain;
 const custom = (Q.get("name") || Q.get("clinic") || "").slice(0, 48);
 let kind = P[Q.get("for")] ? Q.get("for") : Q.get("clinic") ? "dental" : "home";
+const LIVE = window.SOPHIE_LIVE || ""; // address of the live AI (see /sophie-ai). Empty: prepared answers only
 let S = null, run = null; // S: the assistant. run: the live session, replaced whenever a new one starts
 
 /* ---------- shared screen ---------- */
@@ -107,11 +108,11 @@ function board() {
   $("notes").replaceChildren(...(S.notes.length ? S.notes : ["Nothing waiting."]).map(n => { const l = document.createElement("li"); l.textContent = n; if (S.notes.length) l.className = "on"; return l; }));
 }
 function open(mode) {
-  quit(); S = new Sophie(kind, mode); const B = P[kind], r = run = { mode, timers: new Set() };
+  quit(); S = new Sophie(kind, mode); const B = P[kind], r = run = { mode, timers: new Set(), turns: [], name: "" };
   $("biz").textContent = custom || B.biz; $("list").replaceChildren(); board();
   $("live").hidden = mode !== "call"; $("f").hidden = mode === "call"; $("end").hidden = false; $("end").className = "end"; $("end").textContent = mode === "call" ? "End call" : "End chat";
   $("hint").textContent = mode === "call" ? "Not sure what to say? Tap one:" : "Try one of these, or type your own:";
-  $("chips").replaceChildren(...B.chips.map(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => heard(t, true); return b; })); $("chips").scrollLeft = 0; $("chips").hidden = $("hint").hidden = false;
+  $("chips").replaceChildren(...B.chips.map(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => heard(t); return b; })); $("chips").scrollLeft = 0; $("chips").hidden = $("hint").hidden = false;
   $("q").placeholder = mode === "call" ? "Type what you'd say" : "Type a message"; $("q").setAttribute("aria-label", $("q").placeholder); $("q").value = "";
   $("acts").hidden = true; $("stage").hidden = false; $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
   return r;
@@ -123,13 +124,49 @@ function over(text) {
   $("chips").hidden = $("hint").hidden = $("f").hidden = true; $("status").textContent = text;
   $("end").hidden = false; $("end").className = "pri"; $("end").textContent = again === "call" ? "Call again" : "Chat again"; $("end").onclick = () => again === "call" ? startCall() : startChat(); $("acts").hidden = false;
 }
-$("f").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); $("q").value = ""; if (t) heard(t, true); };
-function heard(text, shown) {
-  if (!run) return;
-  if (run.mode === "chat") { bubble("p", text); const x = S.reply(text); chatSay(x.say); return; }
-  if (!run.up) return;
-  shut(run); if (run.draft) { run.draft.remove(); run.draft = null; } bubble("p", text); clearTimeout(run.quiet); run.asked = false;
-  const x = S.reply(text); later(run, board, 500); speak(run, x.say, x.end);
+$("f").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); $("q").value = ""; if (t) heard(t); };
+async function heard(text) {
+  const r = run; if (!r) return;
+  if (r.mode === "call") { if (!r.up) return; shut(r); if (r.draft) { r.draft.remove(); r.draft = null; } clearTimeout(r.quiet); r.asked = false; }
+  bubble("p", text); const turn = r.asking = {}; let x = null, wait = null;
+  if (LIVE && Date.now() > rest && !S.B.urgent[0].test(Brain.normal(text))) {
+    if (r.mode === "chat") wait = bubble("a", null); else { $("status").textContent = "Sophie is thinking"; if (!r.full) deafen(r); }
+    x = await live(r, text); if (wait) wait.remove(); if (run !== r || r.asking !== turn) return;
+  }
+  if (!x) x = S.reply(text);
+  r.turns.push({ who: "you", text }, { who: "sophie", text: x.say.join(" ") });
+  if (r.mode === "chat") { if (wait) { bubble("a", x.say.join(" ")); board(); } else chatSay(x.say); return; }
+  later(r, board, 500); speak(r, x.say, x.end);
+}
+
+/* ---------- live AI ---------- */
+let rest = 0, slips = 0; // after two failures in a row, use the prepared answers for a while
+async function live(r, text) {
+  try {
+    const call = r.mode === "call", bank = call ? (await grab("bank.json" + TAG))[kind] : null;
+    const res = await fetch(LIVE, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(call ? 3500 : 8000),
+      body: JSON.stringify({ mode: r.mode, kind, turns: [...r.turns, { who: "you", text }], state: { slot: S.booking ? S.booking.slot : S.slot, name: S.booking ? S.booking.name : r.name, booked: !!S.booking } }) });
+    if (!res.ok) throw Error(res.status);
+    const x = take(r, await res.json(), bank); if (!x) throw Error("unusable"); slips = 0; return x;
+  } catch (e) { if (++slips > 1) { rest = Date.now() + 120000; slips = 0; } return null; }
+}
+/* check what the AI sent before using it */
+function take(r, a, bank) {
+  const B = S.B, word = (v, n) => typeof v === "string" && !/^(null|none)$/i.test(v.trim()) ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
+  const say = bank ? [...new Set((Array.isArray(a.say) ? a.say : []).map(n => bank[n]).filter(Boolean))].slice(0, 4) : [word(a.reply, 500)].filter(Boolean);
+  if (!say.length) return null;
+  const slot = B.slots.includes(a.slot) ? a.slot : S.slot, name = word(a.name, 40) || r.name || "", ready = !S.booking && slot && name;
+  if (bank) {
+    const sets = say.includes(C.allSet) || B.slots.some(s => say.includes(B.done(s)));
+    if (sets && !ready && !S.booking) return null; // never confirm a booking that isn't there
+    if (ready) say.splice(0, say.length, C.allSet, B.done(slot), C.remind, C.more);
+    for (const s of B.slots) if (s !== slot && (say.includes(C.works(s)) || say.includes(B.done(s)))) return null;
+  }
+  S.slot = slot; r.name = name; S.turns++; S.last = say; S.misses = 0;
+  if (ready) S.booking = { slot, name };
+  S.state = S.booking ? "idle" : slot ? "name" : say.includes(B.offerLine) ? "slot" : "idle"; S.asked = say.at(-1) === C.more;
+  const n = word(a.note, 160); if (n) S.note(n);
+  return { say, end: !!bank && a.end === true && say.some(t => C.bye.includes(t)) };
 }
 
 /* ---------- chat ---------- */
@@ -139,8 +176,8 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=1";
-function warm() { grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
+const V = "voice/", TAG = "?v=2";
+function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);
   await Promise.all(["common", kind].map(async k => { if (!buffers[k]) buffers[k] = await ctx.decodeAudioData((await grab(V + k + ".mp3" + TAG)).slice(0)); }));
@@ -208,6 +245,7 @@ function draw(r) {
   requestAnimationFrame(() => draw(r));
 }
 $("call").onclick = startCall; $("chat").onclick = startChat; choose(kind);
+if (LIVE) $("fine").textContent = "This is a sample. The businesses, people, prices and times are made up. In chat, an AI writes Sophie's replies. On calls, the AI chooses from her recorded lines. What you say is turned into text by your browser, which may use its maker's speech service, and sent to an AI service to get an answer. Please don't share private details. Your own assistant answers from information you approve.";
 </script>
 </body>
 </html>
