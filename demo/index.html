@@ -155,6 +155,10 @@ function take(r, a, bank) {
   const B = S.B, word = (v, n) => typeof v === "string" && !/^(null|none)$/i.test(v.trim()) ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
   const say = bank ? [...new Set((Array.isArray(a.say) ? a.say : []).map(n => bank[n]).filter(Boolean))].slice(0, 4) : [word(a.reply, 500)].filter(Boolean);
   if (!say.length) return null;
+  if (bank) { // facts first, then one question at most
+    const ask = say.filter(t => t.endsWith("?")), tell = say.filter(t => !t.endsWith("?")), one = ask.includes(C.name) ? C.name : ask[0];
+    say.splice(0, say.length, ...tell, ...(one ? [one] : []));
+  }
   const slot = B.slots.includes(a.slot) ? a.slot : S.slot, name = word(a.name, 40) || r.name || "", ready = !S.booking && slot && name;
   if (bank) {
     const sets = say.includes(C.allSet) || B.slots.some(s => say.includes(B.done(s)));
@@ -165,8 +169,8 @@ function take(r, a, bank) {
   S.slot = slot; r.name = name; S.turns++; S.last = say; S.misses = 0;
   if (ready) S.booking = { slot, name };
   if (!S.booking) S.name = name;
-  S.state = S.booking ? "idle" : slot ? "name" : say.includes(B.offerLine) ? "slot" : "idle"; S.asked = say.at(-1) === C.more;
-  const n = word(a.note, 160); if (n) S.note(n);
+  S.state = S.booking ? "idle" : slot ? "name" : say.some(t => t === B.offerLine || t === C.which || /The earliest I have/.test(t)) || (!bank && /\d[:.]\d\d/.test(say[0])) ? "slot" : "idle"; S.asked = say.at(-1) === C.more;
+  const n = word(a.note, 160); if (n && !(/^urgent/i.test(n) && S.notes.some(o => /^urgent/i.test(o)))) S.note(n);
   return { say, end: !!bank && a.end === true && say.some(t => C.bye.includes(t)) };
 }
 
@@ -177,7 +181,7 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=3";
+const V = "voice/", TAG = "?v=4";
 function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);
