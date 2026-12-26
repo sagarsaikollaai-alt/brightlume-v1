@@ -52,7 +52,7 @@ export default {
     const slow = ms => new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms));
     for (const [i, model] of set.models.entries()) {
       try {
-        const out = await Promise.race([slow(mode === "call" ? 2000 : 4000), env.AI.run(model, { messages, max_tokens: 220, temperature: mode === "call" ? 0.2 : 0.4, chat_template_kwargs: { enable_thinking: false } })]);
+        const out = await Promise.race([slow(mode === "call" ? (i ? 1400 : 2500) : 4000), env.AI.run(model, { messages, max_tokens: 220, temperature: mode === "call" ? 0.2 : 0.4, chat_template_kwargs: { enable_thinking: false } })]);
         const text = out?.choices?.[0]?.message?.content ?? out?.response ?? "";
         const json = typeof text === "object" ? text : read(text.replace(/<think>[\s\S]*?<\/think>/g, "").trim(), mode);
         return send({ ...json, model });

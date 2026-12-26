@@ -32,7 +32,7 @@ FACTS
 RULES
 ${rules(B)}
 - Ask one question at most, as the last line.
-- The lines above are also your facts. Choose lines that answer the question itself, not just something nearby. Don't repeat a line you have just said.
+- The lines above are also your facts. Before you answer, check that each line is true and answers exactly what was asked. A line on a similar topic is a wrong answer: "Can my husband come?" is not answered by a line about children, but "Absolutely." answers it. If no line fits, use "I don't have that information, but the team can tell you.". Don't repeat a line you have just said.
 - When they choose a time, say the "works" line and ask for the name. When you have both, say "You're all set.", the line confirming that time, and "Is there anything else I can help with?".
 
 Reply with JSON only:
