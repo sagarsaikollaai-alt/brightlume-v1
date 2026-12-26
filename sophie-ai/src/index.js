@@ -2,15 +2,16 @@
 // The instructions it follows are read from the website, so visitors can't use it for anything else.
 const PROMPTS = "https://brightlume.agency/demo/prompts.json";
 const ALLOWED = /^https:\/\/(www\.)?brightlume\.agency$/;
-let cache = { at: 0, data: null };
+const cache = new Map(); // page version -> instructions, so the page and the AI always use the same line numbers
 const seen = new Map(); // visitor address -> times of recent messages
 
-async function prompts() {
-  if (cache.data && Date.now() - cache.at < 300000) return cache.data;
-  const res = await fetch(PROMPTS, { cf: { cacheTtl: 300 } });
-  if (res.ok) cache = { at: Date.now(), data: await res.json() };
-  if (!cache.data) throw new Error("no prompts");
-  return cache.data;
+async function prompts(version) {
+  const v = /^\d{1,4}$/.test(version) ? String(version) : "0", old = cache.get(v);
+  if (old && Date.now() - old.at < 300000) return old.data;
+  const res = await fetch(`${PROMPTS}?v=${v}`, { cf: { cacheTtl: 300 } });
+  if (res.ok) { if (cache.size > 20) cache.clear(); cache.set(v, { at: Date.now(), data: await res.json() }); }
+  if (!cache.has(v)) throw new Error("no prompts");
+  return cache.get(v).data;
 }
 function tooMany(ip) {
   const now = Date.now(), list = (seen.get(ip) || []).filter(t => now - t < 600000);
@@ -39,7 +40,7 @@ export default {
     if (tooMany(request.headers.get("CF-Connecting-IP") || "")) return send({ error: "Too many messages" }, 429);
     let body, set;
     try { body = await request.json(); } catch { return send({ error: "Bad request" }, 400); }
-    try { set = await prompts(); } catch { return send({ error: "Not ready" }, 503); }
+    try { set = await prompts(body.v); } catch { return send({ error: "Not ready" }, 503); }
     const mode = body.mode === "call" ? "call" : "chat", system = Object.hasOwn(set[mode], body.kind) && set[mode][body.kind];
     const turns = (Array.isArray(body.turns) ? body.turns : []).slice(-12).map(t => ({ role: t.who === "you" ? "user" : "assistant", content: clean(t.text, 400) })).filter(t => t.content);
     if (!system || !turns.length || turns.at(-1).role !== "user") return send({ error: "Bad request" }, 400);

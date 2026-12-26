@@ -88,7 +88,7 @@ input{font:400 16px Outfit,sans-serif;flex:1;min-height:48px;padding:8px 16px;bo
 <div class="cta"><h2>Want this for your business?</h2><p class="lede">It works for any business whose customers call or message. You pay half the setup fee to start, and the other half only after you've tested it and approved it.</p><a class="btn pri" href="https://calendar.app.google/woJK4RyA2WthFBVm6">Book a 15-minute call</a></div>
 <p class="fine" id="fine">This is a sample. The businesses, people, prices and times are made up, and Sophie's answers here are prepared. Your own assistant answers from information you approve. On a call, your browser turns your speech into text and may use its maker's speech service to do it. We don't record or keep it.</p>
 </div>
-<script src="brain.js?v=3"></script>
+<script src="brain.js?v=4"></script>
 <script>
 const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), { P, C, Sophie } = Brain;
 const custom = (Q.get("name") || Q.get("clinic") || "").slice(0, 48);
@@ -145,7 +145,7 @@ async function live(r, text) {
   try {
     const call = r.mode === "call", bank = call ? (await grab("bank.json" + TAG))[kind] : null;
     const res = await fetch(LIVE, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(call ? 4000 : 10000),
-      body: JSON.stringify({ mode: r.mode, kind, turns: [...r.turns, { who: "you", text }], state: { slot: S.booking ? S.booking.slot : S.slot, name: S.booking ? S.booking.name : r.name, booked: !!S.booking } }) });
+      body: JSON.stringify({ v: TAG.slice(3), mode: r.mode, kind, turns: [...r.turns, { who: "you", text }], state: { slot: S.booking ? S.booking.slot : S.slot, name: S.booking ? S.booking.name : r.name, booked: !!S.booking } }) });
     if (!res.ok) throw Error(res.status);
     const x = take(r, await res.json(), bank); if (!x) throw Error("unusable"); slips = 0; return x;
   } catch (e) { if (++slips > 1) { rest = Date.now() + 120000; slips = 0; } return null; }
@@ -181,7 +181,7 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=4";
+const V = "voice/", TAG = "?v=5";
 function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);
