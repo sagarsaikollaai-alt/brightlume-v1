@@ -88,12 +88,12 @@ input{font:400 16px Outfit,sans-serif;flex:1;min-height:48px;padding:8px 16px;bo
 <div class="cta"><h2>Want this for your business?</h2><p class="lede">It works for any business whose customers call or message. You pay half the setup fee to start, and the other half only after you've tested it and approved it.</p><a class="btn pri" href="https://calendar.app.google/woJK4RyA2WthFBVm6">Book a 15-minute call</a></div>
 <p class="fine" id="fine">This is a sample. The businesses, people, prices and times are made up, and Sophie's answers here are prepared. Your own assistant answers from information you approve. On a call, your browser turns your speech into text and may use its maker's speech service to do it. We don't record or keep it.</p>
 </div>
-<script src="brain.js?v=2"></script>
+<script src="brain.js?v=3"></script>
 <script>
 const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), { P, C, Sophie } = Brain;
 const custom = (Q.get("name") || Q.get("clinic") || "").slice(0, 48);
 let kind = P[Q.get("for")] ? Q.get("for") : Q.get("clinic") ? "dental" : "home";
-const LIVE = window.SOPHIE_LIVE || ""; // address of the live AI (see /sophie-ai). Empty: prepared answers only
+const LIVE = window.SOPHIE_LIVE ?? "https://sophie-ai.sagarsaikollaai.workers.dev/"; // address of the live AI (see /sophie-ai). Empty: prepared answers only
 let S = null, run = null; // S: the assistant. run: the live session, replaced whenever a new one starts
 
 /* ---------- shared screen ---------- */
@@ -129,7 +129,7 @@ async function heard(text) {
   const r = run; if (!r) return;
   if (r.mode === "call") { if (!r.up) return; shut(r); if (r.draft) { r.draft.remove(); r.draft = null; } clearTimeout(r.quiet); r.asked = false; }
   bubble("p", text); const turn = r.asking = {}; let x = null, wait = null;
-  if (LIVE && Date.now() > rest && !S.B.urgent[0].test(Brain.normal(text))) {
+  if (LIVE && Date.now() > rest && !(r.mode === "call" && S.sure(text)) && !S.B.urgent[0].test(Brain.normal(text))) {
     if (r.mode === "chat") wait = bubble("a", null); else { $("status").textContent = "Sophie is thinking"; if (!r.full) deafen(r); }
     x = await live(r, text); if (wait) wait.remove(); if (run !== r || r.asking !== turn) return;
   }
@@ -144,7 +144,7 @@ let rest = 0, slips = 0; // after two failures in a row, use the prepared answer
 async function live(r, text) {
   try {
     const call = r.mode === "call", bank = call ? (await grab("bank.json" + TAG))[kind] : null;
-    const res = await fetch(LIVE, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(call ? 3500 : 8000),
+    const res = await fetch(LIVE, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(call ? 4000 : 10000),
       body: JSON.stringify({ mode: r.mode, kind, turns: [...r.turns, { who: "you", text }], state: { slot: S.booking ? S.booking.slot : S.slot, name: S.booking ? S.booking.name : r.name, booked: !!S.booking } }) });
     if (!res.ok) throw Error(res.status);
     const x = take(r, await res.json(), bank); if (!x) throw Error("unusable"); slips = 0; return x;
@@ -164,6 +164,7 @@ function take(r, a, bank) {
   }
   S.slot = slot; r.name = name; S.turns++; S.last = say; S.misses = 0;
   if (ready) S.booking = { slot, name };
+  if (!S.booking) S.name = name;
   S.state = S.booking ? "idle" : slot ? "name" : say.includes(B.offerLine) ? "slot" : "idle"; S.asked = say.at(-1) === C.more;
   const n = word(a.note, 160); if (n) S.note(n);
   return { say, end: !!bank && a.end === true && say.some(t => C.bye.includes(t)) };
@@ -176,7 +177,7 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=2";
+const V = "voice/", TAG = "?v=3";
 function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);

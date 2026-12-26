@@ -140,6 +140,14 @@ class Sophie {
     if (/^(yes|yeah|sure|ok(ay)?|any|whichever|either|you choose|doesn't matter)\b/.test(t)) return /any|whichever|either|choose|matter/.test(t) ? S[0] : "";
     return "";
   }
+  /* a plain time or name needs no live AI, so the reply is instant */
+  sure(raw) {
+    const x = normal(raw).trim(), n = x.split(/\s+/).length;
+    if (/^(my name is|the name is|this is) [^ ]+( [^ ]+){0,2}$/.test(x) && this.state === "name") return true;
+    if (/\?|\b(not|no|don't|sure|why|wait|maybe|later|what|how|who|which|when|where|can|could|is|are|do|does|but|if|because|think)\b/.test(x) && !/^(is|are) /.test(x)) return false;
+    if (this.state === "slot") return n < 7 && !!this.pick(x);
+    return this.state === "name" && (n < 4 || (n < 7 && /^(my name|it's|i'm|i am|this is|the name|put it|under)\b/.test(x))) && !/\b(hello|yes|yeah|okay|ok|sorry|thanks|thank|please|help|daughter|son|wife|husband|friend|for)\b/.test(x);
+  }
   reply(raw) { this.turns++; const r = this.think(raw); if (!r.again) this.last = r.say; return r; }
   think(raw) {
     const B = this.B, x = normal(raw).trim(), out = (...say) => { this.misses = 0; return { say }; };

@@ -1,7 +1,7 @@
 /* Run "node make-prompts.js" after changing brain.js. It writes prompts.json, which the live AI reads. */
 const fs = require("fs"), path = require("path"), { P, C, lines } = require("./brain.js"), L = lines();
 const skip = new Set([C.check, C.catch, C.another, C.unsure, C.passed, C.still, C.hello[1]]);
-const ids = {}, out = { models: ["@cf/daily-co/phonellm-mini-alpha-2", "@cf/google/gemma-4-26b-a4b-it"], call: {}, chat: {} };
+const ids = {}, out = { models: ["@cf/google/gemma-4-26b-a4b-it", "@cf/daily-co/phonellm-mini-alpha-2"], call: {}, chat: {} };
 const facts = B => `- ${[B.does, B.open, B.place, B.price, B.price2, ...B.prices.map(p => p[1]), ...B.more.filter(m => !/\?$/.test(m)), ...B.extra[2], ...B.expert[2]].join("\n- ")}
 - Free times tomorrow: ${B.slots.join(", ")}. This demo has no other days or times.`;
 const role = B => `You are Sophie, the AI assistant for a ${B.label.toLowerCase()} business. This is a public demo on the Brightlume website, and the visitor is pretending to be a customer.`;
