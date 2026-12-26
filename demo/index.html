@@ -166,6 +166,13 @@ function take(r, a, bank) {
     if (ready) say.splice(0, say.length, C.allSet, B.done(slot), C.remind, C.more);
     for (const s of B.slots) if (s !== slot && (say.includes(C.works(s)) || say.includes(B.done(s)))) return null;
   }
+  // on a call, always leave the customer with a next step
+  if (bank && !ready && !say.at(-1).endsWith("?") && !say.some(t => C.bye.includes(t) || t === C.wait)) {
+    if (S.booking || /^urgent/i.test(word(a.note, 160))) say.push(C.more);
+    else if (slot) say.push(C.name);
+    else if (say.includes(B.offerLine)) say.push(C.which);
+    else { r.nudge = (r.nudge || 0) + 1; say.push(...(r.nudge % 2 ? [B.book] : [B.offerLine, C.which])); }
+  }
   S.slot = slot; r.name = name; S.turns++; S.last = say; S.misses = 0;
   if (ready) S.booking = { slot, name };
   if (!S.booking) S.name = name;
@@ -181,7 +188,7 @@ function chatSay(say) { const r = run, d = bubble("a", null); later(r, () => { d
 /* ---------- voice clips ---------- */
 const files = {}; let index = null, ctx = null, buffers = {};
 const grab = u => files[u] || (files[u] = fetch(u).then(r => { if (!r.ok) throw Error(u); return u.includes(".json") ? r.json() : r.arrayBuffer(); }).catch(e => { delete files[u]; throw e; }));
-const V = "voice/", TAG = "?v=6";
+const V = "voice/", TAG = "?v=7";
 function warm() { if (LIVE) { grab("bank.json" + TAG).catch(() => {}); fetch(LIVE).catch(() => {}); } grab(V + "index.json" + TAG).catch(() => {}); grab(V + "common.mp3" + TAG).catch(() => {}); grab(V + kind + ".mp3" + TAG).catch(() => {}); }
 async function voices() {
   index = await grab(V + "index.json" + TAG);
