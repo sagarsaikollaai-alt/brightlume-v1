@@ -30,7 +30,7 @@ const C = {
   still: "Are you still there?", wait: "Of course, take your time.",
   well: "I'm doing well, thanks for asking.", hear: "Yes, I can hear you clearly.",
   lang: "This demo speaks English, but the real assistant can speak other languages too.",
-  who: "I'm a demo from Brightlume, an agency that sets up assistants like me.",
+  who: "I'm a demo from Brightlume, software that gives businesses an AI receptionist.",
   welcome: "You're welcome.", hi: "Hello!", sorry: "I'm sorry about that.", sure: "Sure.",
 };
 
